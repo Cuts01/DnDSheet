@@ -102,7 +102,7 @@ export const CatalogSchema = z.object({
   clubs: z.array(CatalogClubSchema).default([]),
   teams: z.array(CatalogTeamSchema).default([]),
   jobs: z.array(CatalogJobSchema).default([]),
-  guide: z.array(z.object({ title: str(120), text: str(6000) })).default([])
+  guide: z.array(z.object({ title: str(120), text: str(6000), image: str(500).describe('Ruta en el repo (images/mapa.png) o URL') })).default([])
 });
 export type Catalog = z.infer<typeof CatalogSchema>;
 export type CatalogCourse = z.infer<typeof CatalogCourseSchema>;
@@ -138,6 +138,11 @@ export const CampaignSchema = z.object({
     .default(() => ({ dayNames: DEFAULT_DAY_NAMES, term: '', start: null, monthDays: 30, monthNames: [], week: 1, day: 1 })),
   events: z.array(CampaignEventSchema).default([]),
   catalog: CatalogSchema.nullable().default(null),
+  /* Link al campaign.json publicado (ej. raw de GitHub): la app lo revisa al abrirse y se actualiza sola. */
+  sourceUrl: z.string().max(500).default(''),
+  /* updatedAt de la última versión bajada del link, y cuándo se revisó. */
+  sourceVersion: z.string().default(''),
+  lastSync: z.string().default(''),
   updatedAt: z.string().default('')
 });
 export type Campaign = z.infer<typeof CampaignSchema>;
@@ -162,4 +167,26 @@ export function dateOf(cal: Campaign['calendar'], week: number, day: number): { 
   month = month % months;
   const name = cal.monthNames[month] ?? String(month + 1);
   return { day: d, month: month + 1, year, label: `${d} de ${name}` };
+}
+
+/* Convierte una ruta del repo (images/mapa.png) en URL usando la carpeta del link de actualización. */
+export function assetUrl(path: string, sourceUrl: string): string {
+  if (!path) return '';
+  if (/^(https?:|data:)/.test(path)) return path;
+  if (!sourceUrl) return '';
+  try {
+    return new URL(path, sourceUrl).href;
+  } catch {
+    return '';
+  }
+}
+
+/* Acepta el link del repo, de la página del archivo o el raw, y devuelve el raw. */
+export function normalizeSourceUrl(url: string): string {
+  const u = url.trim();
+  const blob = u.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/);
+  if (blob) return `https://raw.githubusercontent.com/${blob[1]}/${blob[2]}/${blob[3]}/${blob[4]}`;
+  const repo = u.match(/^https:\/\/github\.com\/([^/]+)\/([^/#?]+?)(?:\.git)?\/?$/);
+  if (repo) return `https://raw.githubusercontent.com/${repo[1]}/${repo[2]}/main/campaign.json`;
+  return u;
 }

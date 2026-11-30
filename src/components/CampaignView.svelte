@@ -4,7 +4,7 @@
   import { store } from '../lib/store.svelte';
   import { campaigns } from '../lib/campaigns.svelte';
   import { uid } from '../lib/model/character';
-  import { dateOf } from '../lib/model/campaign';
+  import { assetUrl, dateOf, normalizeSourceUrl } from '../lib/model/campaign';
   import StrixCourses from './StrixCourses.svelte';
   import ScheduleSelector from './ScheduleSelector.svelte';
   import { clashes, fmtSpan, scheduleOf } from '../lib/rules/schedule';
@@ -86,6 +86,16 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+
+  /* ---------- Link de actualización ---------- */
+  const status = $derived(camp ? campaigns.syncStatus[camp.id] : undefined);
+  async function syncNow() {
+    if (!camp) return;
+    camp.sourceUrl = normalizeSourceUrl(camp.sourceUrl);
+    await campaigns.save(camp.id);
+    await campaigns.sync(camp.id, true);
+  }
+  const fmtDate = (iso: string) => (iso ? new Date(iso).toLocaleString() : '');
 
   /* ---------- Horario del catálogo en el calendario ---------- */
   const cat = $derived(camp?.catalog ?? null);
@@ -200,6 +210,22 @@
         <label class="field"><span>{t('Nombre')}</span><input bind:value={camp.name} /></label>
         <label class="field"><span>DM</span><input bind:value={camp.dm} /></label>
       </div>
+      <label class="field">
+        <span>{t('Link de actualización')}</span>
+        <input bind:value={camp.sourceUrl} placeholder="https://github.com/usuario/repo" inputmode="url" autocomplete="off" />
+      </label>
+      {#if camp.sourceUrl}
+        <div class="row sync">
+          <button onclick={syncNow} disabled={status === 'checking'}>{status === 'checking' ? t('Buscando...') : t('Buscar actualización')}</button>
+          <span class="small muted">
+            {#if status === 'updated'}{t('Actualizada.')}
+            {:else if status === 'same'}{t('Ya tienes la última versión.')}
+            {:else if status === 'error'}{t('No se pudo bajar el link; sigues con la versión que tenías.')}
+            {:else if camp.lastSync}{t('Última revisión: {date}', { date: fmtDate(camp.lastSync) })}{/if}
+          </span>
+        </div>
+        <p class="small muted">{t('Al abrir la app con internet se actualiza sola desde este link. Tu horario, notas y día actual no se tocan.')}</p>
+      {/if}
       <label class="check">
         <input type="checkbox" checked={camp.strixhaven} onchange={(e) => setStrix(e.currentTarget.checked)} />
         {t('Campaña de Strixhaven (calendario de 10 días y clases)')}
@@ -335,6 +361,9 @@
         {#each cat.guide as g, i (i)}
           <details class="guide">
             <summary>{g.title}</summary>
+            {#if g.image && assetUrl(g.image, normalizeSourceUrl(camp.sourceUrl))}
+              <img class="guide-img" src={assetUrl(g.image, normalizeSourceUrl(camp.sourceUrl))} alt={g.title} loading="lazy" />
+            {/if}
             {#each g.text.split('\n') as line, k (k)}<p class="small">{line}</p>{/each}
           </details>
         {/each}
@@ -525,6 +554,16 @@
   .guide summary {
     cursor: pointer;
     font-weight: 600;
+  }
+  .guide-img {
+    display: block;
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 6px 0;
+  }
+  .sync {
+    align-items: center;
+    gap: 8px;
   }
   .guide p {
     margin: 4px 0;

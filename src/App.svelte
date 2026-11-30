@@ -69,14 +69,28 @@
     };
     document.addEventListener('visibilitychange', onHide);
     window.addEventListener('pagehide', onHide);
+    // Al volver a la app o recuperar internet, revisa los links de las campañas (como mucho cada 2 minutos).
+    let lastSync = 0;
+    const onShow = () => {
+      if (document.visibilityState === 'hidden' || Date.now() - lastSync < 120000) return;
+      lastSync = Date.now();
+      void campaigns.syncAll();
+    };
+    document.addEventListener('visibilitychange', onShow);
+    window.addEventListener('online', onShow);
 
     compendium.load().then(() => autoSyncLocal());
     store.load();
-    void campaigns.load();
+    void campaigns.load().then(() => {
+      lastSync = Date.now();
+      return campaigns.syncAll();
+    });
     return () => {
       mq.removeEventListener('change', onMq);
       document.removeEventListener('visibilitychange', onHide);
       window.removeEventListener('pagehide', onHide);
+      document.removeEventListener('visibilitychange', onShow);
+      window.removeEventListener('online', onShow);
     };
   });
 

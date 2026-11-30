@@ -678,6 +678,14 @@ const en: Record<string, string> = {
   "Sin media proficiency": "No half proficiency",
   "Beca del equipo de Mage Tower": "Mage Tower team scholarship",
   "Beca de otros deportes": "Other sports scholarship",
+  "Link de actualización": "Update link",
+  "Buscando...": "Checking...",
+  "Buscar actualización": "Check for update",
+  "Actualizada.": "Updated.",
+  "Ya tienes la última versión.": "You already have the latest version.",
+  "No se pudo bajar el link; sigues con la versión que tenías.": "Couldn't download the link; you keep the version you had.",
+  "Última revisión: {date}": "Last check: {date}",
+  "Al abrir la app con internet se actualiza sola desde este link. Tu horario, notas y día actual no se tocan.": "When you open the app online it updates itself from this link. Your schedule, notes and current day aren't touched.",
 };
 
 export default en;

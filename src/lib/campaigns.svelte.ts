@@ -1,8 +1,18 @@
 import { db } from './db';
-import { CampaignFileSchema, CampaignSchema, blankCampaign, type Campaign } from './model/campaign';
+import { CampaignFileSchema, CampaignSchema, blankCampaign, normalizeSourceUrl, type Campaign } from './model/campaign';
 import { uid } from './model/character';
 
 const ENABLED_KEY = 'hoja5e:campaigns';
+
+/* Huella del archivo bajado (FNV-1a): detecta cambios aunque nadie actualice updatedAt. */
+function hashText(text: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16);
+}
 const readEnabled = () => {
   try {
     return localStorage.getItem(ENABLED_KEY) === '1';
@@ -82,6 +92,7 @@ class CampaignStore {
     }
     const merged: Campaign = {
       ...$state.snapshot(have),
+      sourceUrl: have.sourceUrl || incoming.sourceUrl,
       catalog: incoming.catalog,
       strixhaven: incoming.strixhaven || have.strixhaven,
       calendar: {
@@ -98,6 +109,53 @@ class CampaignStore {
     };
     const c = await this.upsert(merged);
     return c ? { ok: true, campaign: c, updated: true } : { ok: false, error: 'invalid' };
+  }
+
+  /* Estado de la última revisión del link, por campaña (solo en memoria). */
+  syncStatus = $state<Record<string, string>>({});
+
+  /*
+   * Baja la campaña de su link de actualización y la aplica si cambió.
+   * Si el archivo no se puede bajar o viene roto, se queda con la versión que ya tenías.
+   */
+  async sync(id: string, force = false): Promise<'updated' | 'same' | 'error' | 'none'> {
+    const have = this.get(id);
+    if (!have?.sourceUrl) return 'none';
+    const url = normalizeSourceUrl(have.sourceUrl);
+    this.syncStatus = { ...this.syncStatus, [id]: 'checking' };
+    try {
+      const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      const text = await res.text();
+      const version = hashText(text);
+      const raw = JSON.parse(text);
+      const file = CampaignFileSchema.safeParse(raw);
+      const incoming = file.success ? file.data.campaign : CampaignSchema.parse((raw as { campaign?: unknown })?.campaign ?? raw);
+      if (incoming.id !== id) throw new Error('id');
+      if (!force && version === have.sourceVersion) {
+        have.lastSync = new Date().toISOString();
+        await this.save(id);
+        this.syncStatus = { ...this.syncStatus, [id]: 'same' };
+        return 'same';
+      }
+      const r = await this.importFile({ format: 'dndsheet-campaign', version: 1, campaign: incoming });
+      if (!r.ok) throw new Error('invalid');
+      const now = this.get(id)!;
+      now.sourceVersion = version;
+      now.lastSync = new Date().toISOString();
+      await this.save(id);
+      this.syncStatus = { ...this.syncStatus, [id]: 'updated' };
+      return 'updated';
+    } catch {
+      this.syncStatus = { ...this.syncStatus, [id]: 'error' };
+      return 'error';
+    }
+  }
+
+  /* Revisa todas las campañas con link (al abrir la app y al volver la conexión). */
+  async syncAll() {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    await Promise.all(this.list.filter((x) => x.sourceUrl).map((x) => this.sync(x.id)));
   }
 
   /* Programa el guardado de una campaña editada en el formulario. */

@@ -72,3 +72,12 @@ describe('media proficiency', () => {
     expect(skillBonus(c, arcana)).toBe(base + 3);
   });
 });
+
+describe('link de actualización', () => {
+  it('acepta el link del repo o del archivo y devuelve el raw; resuelve imágenes relativas', async () => {
+    const { normalizeSourceUrl, assetUrl } = await import('../model/campaign');
+    expect(normalizeSourceUrl('https://github.com/Cuts01/strixhaven-campaign')).toBe('https://raw.githubusercontent.com/Cuts01/strixhaven-campaign/main/campaign.json');
+    expect(normalizeSourceUrl('https://github.com/a/b/blob/main/x/campaign.json')).toBe('https://raw.githubusercontent.com/a/b/main/x/campaign.json');
+    expect(assetUrl('images/mapa.png', 'https://raw.githubusercontent.com/a/b/main/campaign.json')).toBe('https://raw.githubusercontent.com/a/b/main/images/mapa.png');
+  });
+});
