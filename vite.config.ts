@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   base: './',
   // Versión visible en Datos para saber qué código está corriendo.
-  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · campaña se vuelve a aplicar al actualizar la app') },
+  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · ocultar trabajos y turnos que chocan') },
   plugins: [
     svelte(),
     VitePWA({

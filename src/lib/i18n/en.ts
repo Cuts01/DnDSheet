@@ -745,6 +745,9 @@ const en: Record<string, string> = {
   "Salir de pantalla completa": "Exit full screen",
   "Cargando el panel...": "Loading the panel...",
   "No se pudo bajar el panel. Ábrelo una vez con internet y después se ve también sin conexión.": "Couldn't download the panel. Open it once online and afterwards it also works offline.",
+  "Ocultar los trabajos y turnos que chocan con mi horario": "Hide jobs and shifts that clash with my schedule",
+  "{n} de {m} turnos no chocan con tu horario": "{n} of {m} shifts don't clash with your schedule",
+  "Todos sus turnos chocan con tu horario": "All its shifts clash with your schedule",
 };
 
 export default en;

@@ -79,6 +79,11 @@
   const shiftGroups = (j: CatalogJob) => groupBy(j.shifts, (x) => `${x.label}|${x.start ?? ''}|${x.end ?? ''}`);
   const shiftClash = (sh: CatalogJob['shifts'][number]) =>
     !sch.shifts.includes(sh.id) && sh.start !== null && sh.end !== null && clashNames([{ day: sh.day, start: sh.start, end: sh.end }], `job:${sh.id}`, plan.timed).length > 0;
+  /* Turnos que puedes tomar (los que ya marcaste cuentan aunque choquen). Un trabajo sin ninguno libre choca entero. */
+  const freeShifts = (j: CatalogJob) => j.shifts.filter((sh) => sch.shifts.includes(sh.id) || !shiftClash(sh));
+  const jobBlocked = (j: CatalogJob) => j.shifts.length > 0 && freeShifts(j).length === 0;
+  const shownJobs = $derived(cat.jobs.filter((j) => !(hideClash && sch.job !== j.id && jobBlocked(j))));
+  const shownShifts = (list: CatalogJob['shifts']) => (hideClash ? list.filter((sh) => sch.shifts.includes(sh.id) || !shiftClash(sh)) : list);
   /* Clases que llevas (obligatorias + optativas) con su DC y el dado de estudio ganado. */
   const myCourses = $derived.by(() => {
     const p = picked(store.c, cat);
@@ -238,6 +243,7 @@
       {t('Un trabajo como máximo.')}{rules.pay ? ` ${t('Paga')}: ${rules.pay}.` : ''}
       {t('Elige el lugar y marca los turnos que acuerdes.')}
     </p>
+    <label class="check small"><input type="checkbox" bind:checked={hideClash} /> {t('Ocultar los trabajos y turnos que chocan con mi horario')}</label>
     <label class="check small"><input type="checkbox" checked={sch.scholarship} onchange={(e) => update((s) => (s.scholarship = e.currentTarget.checked))} /> {t('Tengo media beca por otro deporte')}{rules.otherScholarship ? ` (${rules.otherScholarship})` : ''}</label>
     <ul class="items">
       <li>
@@ -246,8 +252,9 @@
           <span class="body"><span class="nm">{t('Sin trabajo')}</span></span>
         </button>
       </li>
-      {#each cat.jobs as x (x.id)}
+      {#each shownJobs as x (x.id)}
         {@const on = sch.job === x.id}
+        {@const free = freeShifts(x).length}
         <li>
           <button class="item" class:on aria-pressed={on} disabled={!on && rules.maxJobs < 1} onclick={() => setJob(x.id)}>
             <span class="box round" aria-hidden="true">{on ? '●' : ''}</span>
@@ -256,6 +263,9 @@
               <span class="meta">{t('Turnos')}: {x.when}</span>
               <span class="meta">{t('Responde ante')}: {x.boss}</span>
               {#if x.desc}<span class="desc">{x.desc}</span>{/if}
+              {#if x.shifts.length && free < x.shifts.length}
+                <span class="why" class:soft={free > 0}>{free ? t('{n} de {m} turnos no chocan con tu horario', { n: free, m: x.shifts.length }) : t('Todos sus turnos chocan con tu horario')}</span>
+              {/if}
             </span>
           </button>
           {#if on && job}
@@ -269,12 +279,12 @@
                   </select>
                 </label>
               {/if}
-              {#each shiftGroups(job) as [k, list] (k)}
+              {#each shiftGroups(job).filter(([, list]) => shownShifts(list).length) as [k, list] (k)}
                 {@const f = list[0]}
                 <div class="turns">
                   <span class="small muted">{f.label} · {f.start !== null && f.end !== null ? fmtSpan(f.start, f.end) : t('hora a convenir')}</span>
                   <div class="turn-days">
-                    {#each list as sh (sh.id)}
+                    {#each shownShifts(list) as sh (sh.id)}
                       <button class="day" class:on={sch.shifts.includes(sh.id)} class:x={shiftClash(sh)} aria-pressed={sch.shifts.includes(sh.id)} title={shiftClash(sh) ? t('Choca con tu horario') : days[sh.day - 1]} onclick={() => toggleShift(sh.id)}>
                         {days[sh.day - 1]?.slice(0, 3) ?? sh.day}
                       </button>
@@ -492,6 +502,9 @@
   .why {
     font-size: 0.8rem;
     color: var(--bad);
+  }
+  .why.soft {
+    color: var(--muted);
   }
   .item.clashy:not(.on) .nm {
     color: var(--muted);
