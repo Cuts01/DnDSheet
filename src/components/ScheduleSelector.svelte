@@ -68,6 +68,7 @@
   const clashOf = (blocks: { day: number; start: number; end: number }[], key: string, on: boolean) => (on ? [] : clashNames(blocks, key, plan.timed));
 
   const electives = $derived(cat.courses.filter((x) => !x.required));
+  const requiredShown = $derived(cat.courses.filter((x) => x.required && match(x.code, x.name, x.prof, x.room, x.desc, x.college)));
   const shownElectives = $derived(
     electives.filter((x) => match(x.code, x.name, x.prof, x.room, x.desc, x.college) && !(hideClash && !sch.electives.includes(x.id) && clashOf(x.blocks, `course:${x.id}`, false).length))
   );
@@ -130,8 +131,25 @@
       {rules.maxLevel2 >= rules.maxElectives
         ? t('Elige de {min} a {max} optativas. Las de Nivel 2.º año se dan con alumnos de 2.º y son más difíciles: se permiten, pero no se recomiendan.', { min: rules.minElectives, max: rules.maxElectives })
         : t('Elige de {min} a {max} optativas. Como mucho {l2} de Nivel 2.º año. Las obligatorias ya están en tu calendario.', { min: rules.minElectives, max: rules.maxElectives, l2: rules.maxLevel2 })}
-      {#if rules.classDC}{t('Checks de clase: DC {dc}; Nivel 2.º año: DC {dc2}.', { dc: rules.classDC, dc2: rules.level2DC || rules.classDC })}{/if}
+      {#if rules.classDC}{t('Cada optativa muestra el DC de sus checks de clase.')}{/if}
     </p>
+    {#if requiredShown.length}
+      <h3>{t('Obligatorias (ya están en tu horario)')}</h3>
+      <ul class="items">
+        {#each requiredShown as x (x.id)}
+          <li>
+            <div class="item on fixed">
+              <span class="box" aria-hidden="true">✓</span>
+              <span class="body">
+                <span class="top"><b class="code">{x.code}</b> <span class="nm">{x.name}</span>{#if classDC(cat, x)}<span class="dc">DC {classDC(cat, x)}</span>{/if}</span>
+                <span class="meta">{whenText(x.blocks, days)}{x.room ? ` · ${x.room}` : ''}{x.prof ? ` · ${x.prof}` : ''}</span>
+                {#if x.desc}<span class="desc">{x.desc}</span>{/if}
+              </span>
+            </div>
+          </li>
+        {/each}
+      </ul>
+    {/if}
     {#each groupBy(shownElectives, (x) => x.college || t('Otras')) as [college, list] (college)}
       <h3>{college}</h3>
       <ul class="items">
@@ -143,7 +161,7 @@
               <span class="box" aria-hidden="true">{on ? '✓' : ''}</span>
               <span class="body">
                 <span class="top"><b class="code">{x.code}</b> <span class="nm">{x.name}</span>{#if x.level2}<span class="lvl">{t('Nivel 2.º año')}</span>{/if}{#if classDC(cat, x)}<span class="dc">DC {classDC(cat, x)}</span>{/if}</span>
-                <span class="meta">{whenText(x.blocks, days)} · {x.room} · {x.prof}</span>
+                <span class="meta">{whenText(x.blocks, days)}{x.room ? ` · ${x.room}` : ''}{x.prof ? ` · ${x.prof}` : ''}</span>
                 {#if x.desc}<span class="desc">{x.desc}</span>{/if}
                 {#if cl.length}<span class="why">{t('Choca con {list}', { list: cl.join(', ') })}</span>{/if}
               </span>
@@ -408,6 +426,11 @@
   }
   .item.on {
     border-color: var(--accent);
+  }
+  .item.fixed {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
   }
   .item:disabled {
     opacity: 0.45;

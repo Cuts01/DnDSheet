@@ -17,6 +17,14 @@ const str = (max = 2000) => z.string().max(max).default('');
 /* Bloque de horario: día 1-10 y minutos desde las 0:00 (end puede pasar de 1440: madrugada). */
 export const BlockSchema = z.object({ day: z.number().int().min(1).max(10), start: z.number().int().min(0), end: z.number().int().min(0) });
 export type Block = z.infer<typeof BlockSchema>;
+/* Fila de la cuadrícula: lo que empieza o pasa entre start y end (minutos) cae en ella. */
+export const BandSchema = z.object({
+  label: str(40),
+  hint: str(40).describe('Texto bajo el nombre, ej. 9:00–10:30'),
+  start: z.number().int().min(0),
+  end: z.number().int().min(0)
+});
+export type Band = z.infer<typeof BandSchema>;
 const DayEventSchema = z.object({ day: z.number().int().min(1).max(10), text: str(200) });
 
 export const CatalogCourseSchema = z.object({
@@ -90,11 +98,24 @@ export const CatalogRulesSchema = z.object({
   teamPerk: str(300).describe('Lo que da el equipo en lugar del dado (ej. un favor)'),
   classDC: z.number().int().min(0).default(0).describe('DC de los checks de clase (2d6); 0: sin checks'),
   level2DC: z.number().int().min(0).default(0),
+  collegeDC: z.number().int().min(0).default(0).describe('DC de las optativas de un colegio (no de Estudios Generales); 0: igual que classDC'),
   checkDice: str(40).describe('Dados del check de clase, ej. 2d6'),
   studyDice: z.array(z.string().max(10)).default(['d4', 'd6', 'd8']).describe('Dados que se ganan estudiando'),
   pay: str(80)
 });
 export type CatalogRules = z.infer<typeof CatalogRulesSchema>;
+export const MapSchema = z.object({
+  title: str(120),
+  image: str(500).describe('Ruta en el repo (images/mapas/campus.jpg) o URL'),
+  text: str(3000),
+  places: z.array(z.object({ key: str(8).describe('Número o letra en el mapa'), name: str(200), desc: str(1500) })).default([])
+});
+export type CampaignMap = z.infer<typeof MapSchema>;
+export const DocSchema = z.object({
+  title: str(120),
+  desc: str(500),
+  path: str(500).describe('Ruta en el repo (documentos/.../x.html) o URL')
+});
 export const CatalogSchema = z.object({
   dayTypes: z.array(z.string().max(30)).length(10).default(['', '', '', '', '', '', '', '', '', '']),
   rules: CatalogRulesSchema.default(() => CatalogRulesSchema.parse({})),
@@ -102,7 +123,11 @@ export const CatalogSchema = z.object({
   clubs: z.array(CatalogClubSchema).default([]),
   teams: z.array(CatalogTeamSchema).default([]),
   jobs: z.array(CatalogJobSchema).default([]),
-  guide: z.array(z.object({ title: str(120), text: str(6000), image: str(500).describe('Ruta en el repo (images/mapa.png) o URL') })).default([])
+  guide: z.array(z.object({ title: str(120), text: str(6000), image: str(500).describe('Ruta en el repo (images/mapa.png) o URL') })).default([]),
+  /* Mapas (campus, colegios...): se ven en Info, con zoom y la lista de lugares numerados. */
+  maps: z.array(MapSchema).default([]),
+  /* Documentos del DM (HTML o PDF en el repo): la app los abre en el navegador. */
+  docs: z.array(DocSchema).default([])
 });
 export type Catalog = z.infer<typeof CatalogSchema>;
 export type CatalogCourse = z.infer<typeof CatalogCourseSchema>;
@@ -133,9 +158,11 @@ export const CampaignSchema = z.object({
       monthDays: z.number().int().min(10).max(60).default(30),
       monthNames: z.array(z.string().max(30)).default(['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']),
       week: z.number().int().min(1).default(1),
-      day: z.number().int().min(1).max(10).default(1)
+      day: z.number().int().min(1).max(10).default(1),
+      /* Filas de la cuadrícula semanal (Mi decena). Vacío: una fila por hora. */
+      bands: z.array(BandSchema).default([])
     })
-    .default(() => ({ dayNames: DEFAULT_DAY_NAMES, term: '', start: null, monthDays: 30, monthNames: [], week: 1, day: 1 })),
+    .default(() => ({ dayNames: DEFAULT_DAY_NAMES, term: '', start: null, monthDays: 30, monthNames: [], week: 1, day: 1, bands: [] })),
   events: z.array(CampaignEventSchema).default([]),
   catalog: CatalogSchema.nullable().default(null),
   /* Link al campaign.json publicado (ej. raw de GitHub): la app lo revisa al abrirse y se actualiza sola. */
@@ -189,4 +216,42 @@ export function normalizeSourceUrl(url: string): string {
   const repo = u.match(/^https:\/\/github\.com\/([^/]+)\/([^/#?]+?)(?:\.git)?\/?$/);
   if (repo) return `https://raw.githubusercontent.com/${repo[1]}/${repo[2]}/main/campaign.json`;
   return u;
+}
+
+/* Filas de la cuadrícula: las de la campaña o, si no tiene, una por hora alrededor de lo que hay. */
+export function gridBands(cal: Campaign['calendar'], blocks: Block[]): Band[] {
+  if (cal.bands.length) return cal.bands;
+  const lo = blocks.length ? Math.min(...blocks.map((b) => Math.floor(b.start / 60))) : 8;
+  const hi = blocks.length ? Math.max(...blocks.map((b) => Math.ceil(b.end / 60))) : 20;
+  const out: Band[] = [];
+  const first = Math.min(lo, 8);
+  const last = Math.max(hi, 20);
+  for (let h = first; h < last; h++) out.push({ label: `${h}:00`, hint: '', start: h * 60, end: (h + 1) * 60 });
+  return out;
+}
+
+/* El link al revés: del raw de GitHub (main/campaign.json) al link del repo, más corto para compartir. */
+export function shortSourceUrl(url: string): string {
+  const u = url.trim();
+  const raw = u.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/main\/campaign\.json$/);
+  return raw ? `https://github.com/${raw[1]}/${raw[2]}` : u;
+}
+
+/* Link de la app que agrega la campaña al abrirlo: base + ?campaign=<link>. */
+export function shareLink(base: string, sourceUrl: string): string {
+  const src = shortSourceUrl(sourceUrl);
+  if (!src) return '';
+  return `${base}?campaign=${/[?&#\s]/.test(src) ? encodeURIComponent(src) : src}`;
+}
+
+/*
+ * Link para abrir un documento del repo en el navegador. GitHub sirve los .html del raw como texto,
+ * así que en repos de GitHub se usa su página (GitHub Pages: usuario.github.io/repo/...).
+ */
+export function docUrl(path: string, sourceUrl: string): string {
+  if (!path) return '';
+  if (/^https?:/.test(path)) return path;
+  const raw = normalizeSourceUrl(sourceUrl).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\//);
+  if (raw) return `https://${raw[1].toLowerCase()}.github.io/${raw[2]}/${path.replace(/^\.?\//, '')}`;
+  return assetUrl(path, normalizeSourceUrl(sourceUrl));
 }

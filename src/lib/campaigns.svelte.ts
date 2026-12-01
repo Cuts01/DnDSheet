@@ -13,6 +13,21 @@ function hashText(text: string): string {
   }
   return (h >>> 0).toString(16);
 }
+/* Baja y valida un campaign.json publicado (sin caché, para ver siempre lo último). */
+async function fetchCampaign(link: string): Promise<{ incoming: Campaign; version: string }> {
+  const url = normalizeSourceUrl(link);
+  const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(String(res.status));
+  const text = await res.text();
+  const raw = JSON.parse(text);
+  const file = CampaignFileSchema.safeParse(raw);
+  const incoming = file.success ? file.data.campaign : CampaignSchema.parse((raw as { campaign?: unknown })?.campaign ?? raw);
+  return { incoming, version: hashText(text) };
+}
+
+/* Campaña que maneja un DM desde un link: sus datos se actualizan solos y no se editan en la app. */
+export const managed = (c: Campaign | null | undefined) => !!c?.sourceUrl;
+
 const readEnabled = () => {
   try {
     return localStorage.getItem(ENABLED_KEY) === '1';
@@ -85,6 +100,8 @@ class CampaignStore {
     const r = f.success ? { success: true as const, data: f.data.campaign } : CampaignSchema.safeParse((raw as { campaign?: unknown })?.campaign ?? raw);
     if (!r.success) return { ok: false, error: 'invalid' };
     const incoming = r.data;
+    // Con una campaña en la app, la pestaña Campaña aparece sola.
+    this.setEnabled(true);
     const have = this.get(incoming.id);
     if (!have) {
       const c = await this.upsert({ ...incoming, updatedAt: new Date().toISOString() });
@@ -92,6 +109,10 @@ class CampaignStore {
     }
     const merged: Campaign = {
       ...$state.snapshot(have),
+      // Lo que escribe el DM (nombre, house rules, catálogo, calendario) manda; lo tuyo (día actual, eventos propios) se queda.
+      name: incoming.name || have.name,
+      dm: incoming.dm || have.dm,
+      notes: incoming.notes || have.notes,
       sourceUrl: have.sourceUrl || incoming.sourceUrl,
       catalog: incoming.catalog,
       strixhaven: incoming.strixhaven || have.strixhaven,
@@ -101,7 +122,8 @@ class CampaignStore {
         term: incoming.calendar.term || have.calendar.term,
         start: incoming.calendar.start ?? have.calendar.start,
         monthDays: incoming.calendar.monthDays,
-        monthNames: incoming.calendar.monthNames
+        monthNames: incoming.calendar.monthNames,
+        bands: incoming.calendar.bands
       },
       // Los eventos del DM se actualizan por id; los que agregaste tú se quedan.
       events: [...have.events.filter((x) => !incoming.events.some((e) => e.id === x.id)), ...incoming.events],
@@ -121,16 +143,9 @@ class CampaignStore {
   async sync(id: string, force = false): Promise<'updated' | 'same' | 'error' | 'none'> {
     const have = this.get(id);
     if (!have?.sourceUrl) return 'none';
-    const url = normalizeSourceUrl(have.sourceUrl);
     this.syncStatus = { ...this.syncStatus, [id]: 'checking' };
     try {
-      const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(String(res.status));
-      const text = await res.text();
-      const version = hashText(text);
-      const raw = JSON.parse(text);
-      const file = CampaignFileSchema.safeParse(raw);
-      const incoming = file.success ? file.data.campaign : CampaignSchema.parse((raw as { campaign?: unknown })?.campaign ?? raw);
+      const { incoming, version } = await fetchCampaign(have.sourceUrl);
       if (incoming.id !== id) throw new Error('id');
       if (!force && version === have.sourceVersion) {
         have.lastSync = new Date().toISOString();
@@ -149,6 +164,23 @@ class CampaignStore {
     } catch {
       this.syncStatus = { ...this.syncStatus, [id]: 'error' };
       return 'error';
+    }
+  }
+
+  /* Agrega (o actualiza) la campaña publicada en un link y lo deja como su link de actualización. */
+  async importFromUrl(url: string): Promise<Campaign | null> {
+    try {
+      const { incoming, version } = await fetchCampaign(url);
+      const r = await this.importFile({ format: 'dndsheet-campaign', version: 1, campaign: { ...incoming, sourceUrl: incoming.sourceUrl || normalizeSourceUrl(url) } });
+      if (!r.ok) return null;
+      const c = this.get(r.campaign.id)!;
+      if (!c.sourceUrl) c.sourceUrl = normalizeSourceUrl(url);
+      c.sourceVersion = version;
+      c.lastSync = new Date().toISOString();
+      await this.save(c.id);
+      return c;
+    } catch {
+      return null;
     }
   }
 

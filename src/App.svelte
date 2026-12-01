@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, i18n } from './lib/i18n.svelte';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { store } from './lib/store.svelte';
   import { classSummary, totalLevel } from './lib/rules/derive';
   import CombatView from './components/CombatView.svelte';
@@ -50,7 +50,7 @@
           campaignTab,
           { id: 'data' as View, label: t('Datos'), icon: '⇅' }
         ]
-    ).filter((x) => (x.id !== 'spells' || showSpells) && (x.id !== 'campaign' || campaigns.enabled))
+    ).filter((x) => (x.id !== 'spells' || showSpells) && (x.id !== 'campaign' || campaigns.enabled || !!store.c.campaignId))
   );
   const isActive = (id: View) => view === id || (wide && id === 'combat' && view === 'sheet');
 
@@ -80,9 +80,10 @@
     window.addEventListener('online', onShow);
 
     compendium.load().then(() => autoSyncLocal());
-    store.load();
-    void campaigns.load().then(() => {
+    const shared = takeSharedLink();
+    void Promise.all([store.load(), campaigns.load()]).then(async () => {
       lastSync = Date.now();
+      if (shared) await openShared(shared);
       return campaigns.syncAll();
     });
     return () => {
@@ -117,6 +118,59 @@
     if (store.loaded && store.hasCharacter) store.queueSave(snap);
   });
 
+  /*
+   * Link para compartir una campaña: …/DnDSheet/?campaign=<link del repo o del campaign.json>.
+   * La app la agrega, la conecta al PJ abierto (si no tiene campaña) y abre la pestaña Campaña.
+   */
+  let pendingCampaign = $state<string | null>(null);
+  let sharedMsg = $state('');
+  function takeSharedLink(): string | null {
+    const params = new URLSearchParams(location.search);
+    const link = params.get('campaign');
+    if (!link) return null;
+    params.delete('campaign');
+    const q = params.toString();
+    history.replaceState(null, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
+    return link;
+  }
+  async function openShared(link: string) {
+    sharedMsg = t('Agregando la campaña...');
+    const k = await campaigns.importFromUrl(link);
+    if (!k) {
+      sharedMsg = t('No se pudo bajar la campaña del link. Revisa tu internet y vuelve a abrirlo.');
+      return;
+    }
+    sharedMsg = '';
+    if (!store.hasCharacter) {
+      pendingCampaign = k.id;
+      return;
+    }
+    if (!store.c.campaignId) store.c.campaignId = k.id;
+    if (store.c.campaignId === k.id && k.strixhaven) store.c.strixhaven.enabled = true;
+    go('campaign');
+  }
+  let justLinked = false;
+  function linkPending(): boolean {
+    if (!pendingCampaign || !store.hasCharacter) return false;
+    justLinked = true;
+    const k = campaigns.get(pendingCampaign);
+    if (!store.c.campaignId) store.c.campaignId = pendingCampaign;
+    if (k?.strixhaven && store.c.campaignId === k.id) store.c.strixhaven.enabled = true;
+    pendingCampaign = null;
+    go('campaign');
+    return true;
+  }
+  function created() {
+    // El $effect de abajo puede haber conectado la campaña antes de que llegue aquí.
+    if (linkPending() || justLinked) go('campaign');
+    else go('edit');
+    justLinked = false;
+  }
+  // También si el PJ llega importando un respaldo.
+  $effect(() => {
+    if (pendingCampaign && store.hasCharacter) untrack(linkPending);
+  });
+
   function go(id: View) {
     view = id;
     window.scrollTo({ top: 0 });
@@ -124,7 +178,8 @@
 </script>
 
 {#if store.loaded && !store.hasCharacter}
-  <CreateView oncreated={() => go('edit')} />
+  {#if pendingCampaign}<p class="banner info">{t('Campaña {name} agregada. Crea tu personaje y queda conectado a ella.', { name: campaigns.get(pendingCampaign)?.name ?? '' })}</p>{/if}
+  <CreateView oncreated={created} />
 {:else}
 <div class="app">
   <header class="top">
@@ -137,6 +192,7 @@
     </button>
   </header>
   <CharacterSwitcher bind:open={switching} />
+  {#if sharedMsg}<p class="banner info">{sharedMsg}</p>{/if}
 
   {#if store.loadError}
     <p class="banner">{store.loadError}</p>
@@ -241,6 +297,10 @@
     border: 1px solid var(--bad);
     border-radius: 10px;
     color: var(--bad);
+  }
+  .banner.info {
+    border-color: var(--accent);
+    color: var(--text);
   }
   main {
     padding: 8px 12px calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 20px);

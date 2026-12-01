@@ -9,6 +9,7 @@ export interface TimedEntry extends Block {
   kind: ItemKind;
   label: string;
   detail: string;
+  college: string;
 }
 export interface DayNote {
   key: string;
@@ -68,23 +69,23 @@ export function scheduleOf(c: Character, cat: Catalog): { timed: TimedEntry[]; n
   const timed: TimedEntry[] = [];
   const notes: DayNote[] = [];
   const addCourse = (x: CatalogCourse, kind: ItemKind) =>
-    x.blocks.forEach((b) => timed.push({ ...b, key: `course:${x.id}`, kind, label: x.code || x.name, detail: x.name }));
+    x.blocks.forEach((b) => timed.push({ ...b, key: `course:${x.id}`, kind, label: x.code || x.name, detail: x.name, college: x.college }));
   p.required.forEach((x) => addCourse(x, 'required'));
   p.electives.forEach((x) => addCourse(x, 'elective'));
   for (const x of p.clubs) {
-    x.blocks.forEach((b) => timed.push({ ...b, key: `club:${x.id}`, kind: 'club', label: x.name, detail: x.where || x.when }));
+    x.blocks.forEach((b) => timed.push({ ...b, key: `club:${x.id}`, kind: 'club', label: x.name, detail: x.where || x.when, college: '' }));
     x.events.forEach((e) => notes.push({ key: `club:${x.id}`, kind: 'club', day: e.day, label: x.name, text: e.text }));
   }
   if (p.team) {
     const t = p.team;
-    t.blocks.forEach((b) => timed.push({ ...b, key: `team:${t.id}`, kind: 'team', label: t.name, detail: t.when }));
+    t.blocks.forEach((b) => timed.push({ ...b, key: `team:${t.id}`, kind: 'team', label: t.name, detail: t.when, college: '' }));
     t.events.forEach((e) => notes.push({ key: `team:${t.id}`, kind: 'team', day: e.day, label: t.name, text: e.text }));
   }
   if (p.job) {
     const j = p.job;
     for (const sh of p.shifts) {
       if (sh.start !== null && sh.end !== null)
-        timed.push({ day: sh.day, start: sh.start, end: sh.end, key: `job:${j.id}`, kind: 'job', label: j.name, detail: sh.label });
+        timed.push({ day: sh.day, start: sh.start, end: sh.end, key: `job:${j.id}`, kind: 'job', label: j.name, detail: sh.label, college: '' });
       else notes.push({ key: `job:${j.id}`, kind: 'job', day: sh.day, label: j.name, text: `${sh.label} (hora a convenir)` });
     }
   }
@@ -176,5 +177,37 @@ export function syncFromSchedule(c: Character, cat: Catalog) {
   c.strixhaven.job = p.job ? `${p.job.name}${pos ? `: ${pos}` : ''}` : '';
 }
 
-/* DC del check de clase de un curso (0 si la campaña no usa checks). */
-export const classDC = (cat: Catalog, x: CatalogCourse) => (x.level2 ? cat.rules.level2DC || cat.rules.classDC : cat.rules.classDC);
+/* DC del check de clase de un curso (0 si la campaña no usa checks): Estudios Generales, optativa de colegio o Nivel 2.º año. */
+export function classDC(cat: Catalog, x: CatalogCourse): number {
+  const r = cat.rules;
+  if (x.level2) return r.level2DC || r.classDC;
+  const general = x.required || !x.college.trim() || /generales/i.test(x.college);
+  return general ? r.classDC : r.collegeDC || r.classDC;
+}
+
+/* Colores del calendario: obligatorias en dorado, optativas con el color de su colegio. */
+const COLLEGE_COLORS: Record<string, string> = {
+  lorehold: '#e0564f',
+  prismari: '#f06fae',
+  quandrix: '#4fc3a1',
+  silverquill: '#c3c7d4',
+  witherbloom: '#b5cf3a'
+};
+export function slotColor(kind: ItemKind, college = ''): string {
+  if (kind === 'required') return 'var(--accent)';
+  if (kind === 'elective') return COLLEGE_COLORS[college.trim().toLowerCase()] ?? 'var(--temp)';
+  if (kind === 'club') return 'var(--pact)';
+  if (kind === 'team') return '#ff8a3d';
+  return 'var(--good)';
+}
+export const COLLEGE_LEGEND = Object.entries(COLLEGE_COLORS).map(([k, color]) => ({ name: k[0].toUpperCase() + k.slice(1), color }));
+
+/* Tipo de día ("Clases", "Sin clase", "Libre") para colorear la columna. */
+export function dayTone(type: string): 'class' | 'off' | 'free' | '' {
+  const x = type.trim().toLowerCase();
+  if (!x) return '';
+  if (x.startsWith('sin')) return 'off';
+  if (x.startsWith('libre') || x.includes('descanso') || x.includes('fiesta')) return 'free';
+  if (x.startsWith('clase')) return 'class';
+  return '';
+}

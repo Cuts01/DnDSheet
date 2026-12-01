@@ -81,3 +81,42 @@ describe('link de actualización', () => {
     expect(assetUrl('images/mapa.png', 'https://raw.githubusercontent.com/a/b/main/campaign.json')).toBe('https://raw.githubusercontent.com/a/b/main/images/mapa.png');
   });
 });
+
+describe('Mi decena y links', () => {
+  it('usa las franjas de la campaña o arma una por hora', async () => {
+    const { gridBands, blankCampaign } = await import('../model/campaign');
+    const k = blankCampaign('x');
+    const hourly = gridBands(k.calendar, [{ day: 1, start: 540, end: 630 }, { day: 2, start: 1260, end: 1350 }]);
+    expect(hourly[0]).toMatchObject({ label: '8:00', start: 480, end: 540 });
+    expect(hourly.at(-1)).toMatchObject({ start: 1320, end: 1380 });
+    k.calendar.bands = [{ label: 'Mañana', hint: '9:00–10:30', start: 525, end: 645 }];
+    expect(gridBands(k.calendar, [])).toEqual(k.calendar.bands);
+  });
+  it('arma el link para invitar con el link corto del repo', async () => {
+    const { shareLink, shortSourceUrl } = await import('../model/campaign');
+    expect(shortSourceUrl('https://raw.githubusercontent.com/Cuts01/strixhaven-campaign/main/campaign.json')).toBe('https://github.com/Cuts01/strixhaven-campaign');
+    expect(shareLink('https://cuts01.github.io/DnDSheet/', 'https://raw.githubusercontent.com/Cuts01/strixhaven-campaign/main/campaign.json')).toBe(
+      'https://cuts01.github.io/DnDSheet/?campaign=https://github.com/Cuts01/strixhaven-campaign'
+    );
+    expect(new URL(shareLink('https://a.io/', 'https://x.io/c.json?v=2')).searchParams.get('campaign')).toBe('https://x.io/c.json?v=2');
+  });
+  it('colorea por tipo de día y por colegio', async () => {
+    const { dayTone, slotColor } = await import('./schedule');
+    expect(['Clases', 'Sin clase', 'Libre', ''].map(dayTone)).toEqual(['class', 'off', 'free', '']);
+    expect(slotColor('elective', 'Quandrix')).toBe('#4fc3a1');
+    expect(slotColor('elective', 'Otra')).toBe('var(--temp)');
+  });
+});
+
+describe('DC de clase', () => {
+  it('Estudios Generales, optativa de colegio y Nivel 2.º año', async () => {
+    const { classDC } = await import('./schedule');
+    const k = CatalogSchema.parse({ rules: { classDC: 3, collegeDC: 5, level2DC: 7 } });
+    const c = (x: object) => ({ id: 'x', code: '', name: '', college: '', required: false, level2: false, desc: '', room: '', prof: '', blocks: [], ...x });
+    expect(classDC(k, c({ college: 'Estudios Generales' }))).toBe(3);
+    expect(classDC(k, c({ college: 'Quandrix' }))).toBe(5);
+    expect(classDC(k, c({ college: 'Quandrix', level2: true }))).toBe(7);
+    k.rules.collegeDC = 0;
+    expect(classDC(k, c({ college: 'Quandrix' }))).toBe(3);
+  });
+});

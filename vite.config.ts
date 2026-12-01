@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   base: './',
   // Versión visible en Datos para saber qué código está corriendo.
-  define: { __APP_VERSION__: JSON.stringify('2026-11-29 · campañas con link de actualización') },
+  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · Mi decena en cuadrícula, Info y mapas, link para invitar') },
   plugins: [
     svelte(),
     VitePWA({
@@ -33,7 +33,19 @@ export default defineConfig({
         // Solo se cachea el codigo de la app. El contenido (personaje, compendium) vive en IndexedDB.
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,webmanifest}'],
         navigateFallback: 'index.html',
-        cleanupOutdatedCaches: true
+        cleanupOutdatedCaches: true,
+        // Imágenes de las campañas (mapas, guía) bajadas de GitHub: se guardan para verlas sin internet.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.hostname === 'raw.githubusercontent.com' && /\.(png|jpe?g|webp|gif|svg)$/i.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'campaign-images',
+              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              cacheableResponse: { statuses: [0, 200] }
+            }
+          }
+        ]
       }
     })
   ]
