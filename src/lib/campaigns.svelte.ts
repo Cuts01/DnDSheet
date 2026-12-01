@@ -13,6 +13,8 @@ function hashText(text: string): string {
   }
   return (h >>> 0).toString(16);
 }
+const appVersion = () => (typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '');
+
 /* Baja y valida un campaign.json publicado (sin caché, para ver siempre lo último). */
 async function fetchCampaign(link: string): Promise<{ incoming: Campaign; version: string }> {
   const url = normalizeSourceUrl(link);
@@ -22,7 +24,8 @@ async function fetchCampaign(link: string): Promise<{ incoming: Campaign; versio
   const raw = JSON.parse(text);
   const file = CampaignFileSchema.safeParse(raw);
   const incoming = file.success ? file.data.campaign : CampaignSchema.parse((raw as { campaign?: unknown })?.campaign ?? raw);
-  return { incoming, version: hashText(text) };
+  // La versión de la app entra en la huella: si la app se actualiza (y entiende campos nuevos), vuelve a aplicar el archivo.
+  return { incoming, version: `${hashText(text)}|${appVersion()}` };
 }
 
 /* Campaña que maneja un DM desde un link: sus datos se actualizan solos y no se editan en la app. */

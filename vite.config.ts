@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   base: './',
   // Versión visible en Datos para saber qué código está corriendo.
-  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · Panel del Alumno dentro de Campaña') },
+  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · campaña se vuelve a aplicar al actualizar la app') },
   plugins: [
     svelte(),
     VitePWA({
