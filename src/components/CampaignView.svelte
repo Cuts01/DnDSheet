@@ -9,6 +9,7 @@
   import ScheduleSelector from './ScheduleSelector.svelte';
   import DecenaGrid from './DecenaGrid.svelte';
   import ImageViewer from './ImageViewer.svelte';
+  import PanelFrame from './PanelFrame.svelte';
   import { COLLEGE_LEGEND, clashes, fmtSpan, scheduleOf, slotColor } from '../lib/rules/schedule';
 
   /* Pestaña Campaña (opcional): campaña del PJ abierto, sus datos y, si es Strixhaven, calendario y clases. */
@@ -16,14 +17,17 @@
   const members = $derived(camp ? store.list.filter((x) => x.campaignId === camp.id) : []);
   // Si la maneja un DM desde un link, lo suyo se ve pero no se edita (se pisaría en la próxima actualización).
   const isManaged = $derived(managed(camp));
+  // Panel del alumno: HTML del repo (raw), se muestra dentro de la app.
+  const panelUrl = $derived(camp?.catalog?.panel ? assetUrl(camp.catalog.panel, normalizeSourceUrl(camp.sourceUrl)) : '');
 
   /* Sub-pestañas: Calendario y Horario solo en Strixhaven. */
-  type Tab = 'cal' | 'sched' | 'info' | 'set';
+  type Tab = 'cal' | 'sched' | 'panel' | 'info' | 'set';
   let tab = $state<Tab | null>(null);
   const tabs = $derived<{ id: Tab; label: string }[]>(
     camp
       ? [
           ...(camp.strixhaven ? [{ id: 'cal' as Tab, label: t('Calendario') }, { id: 'sched' as Tab, label: t('Horario') }] : []),
+          ...(panelUrl ? [{ id: 'panel' as Tab, label: t('Panel') }] : []),
           { id: 'info', label: t('Info') },
           { id: 'set', label: t('Ajustes') }
         ]
@@ -398,6 +402,10 @@
       {/if}
     {/if}
 
+    {#if cur === 'panel' && panelUrl}
+      <PanelFrame url={panelUrl} title={t('Panel del Alumno')} />
+    {/if}
+
     {#if cur === 'info'}
       {#if cat && cat.maps.length && map}
         <div class="card stack">
@@ -691,8 +699,21 @@
   .ctabs button {
     flex: 1;
     min-width: 0;
-    padding: 8px 4px;
+    padding: 8px 2px;
     font-size: 0.88rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @container (max-width: 440px) {
+    .ctabs {
+      gap: 3px;
+    }
+    .ctabs button {
+      font-size: 0.74rem;
+      letter-spacing: -0.01em;
+      padding: 8px 0;
+    }
   }
   .ctabs button.on {
     background: var(--accent);

@@ -738,6 +738,13 @@ const en: Record<string, string> = {
   "Checks de clase: {dice} contra DC {dc} en Estudios Generales, {dc1} en las optativas de colegio y {dc2} en las de Nivel 2.º año.": "Class checks: {dice} against DC {dc} in General Studies, {dc1} in college electives and {dc2} in 2nd-year level ones.",
   "DC optativas de colegio": "College electives DC",
   "Cada optativa muestra el DC de sus checks de clase.": "Each elective shows the DC of its class checks.",
+  "Panel": "Panel",
+  "Panel del Alumno": "Student Panel",
+  "Actualizar": "Refresh",
+  "Pantalla completa": "Full screen",
+  "Salir de pantalla completa": "Exit full screen",
+  "Cargando el panel...": "Loading the panel...",
+  "No se pudo bajar el panel. Ábrelo una vez con internet y después se ve también sin conexión.": "Couldn't download the panel. Open it once online and afterwards it also works offline.",
 };
 
 export default en;

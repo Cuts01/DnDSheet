@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   base: './',
   // Versión visible en Datos para saber qué código está corriendo.
-  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · Mi decena en cuadrícula, Info y mapas, link para invitar') },
+  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · Panel del Alumno dentro de Campaña') },
   plugins: [
     svelte(),
     VitePWA({
@@ -42,6 +42,16 @@ export default defineConfig({
             options: {
               cacheName: 'campaign-images',
               expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              cacheableResponse: { statuses: [0, 200] }
+            }
+          },
+          {
+            // Panel del alumno (HTML del repo): se ve sin internet con la última versión bajada.
+            urlPattern: ({ url }) => url.hostname === 'raw.githubusercontent.com' && /\.html?$/i.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'campaign-pages',
+              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 90 },
               cacheableResponse: { statuses: [0, 200] }
             }
           }

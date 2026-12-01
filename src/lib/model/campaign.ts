@@ -126,6 +126,8 @@ export const CatalogSchema = z.object({
   guide: z.array(z.object({ title: str(120), text: str(6000), image: str(500).describe('Ruta en el repo (images/mapa.png) o URL') })).default([]),
   /* Mapas (campus, colegios...): se ven en Info, con zoom y la lista de lugares numerados. */
   maps: z.array(MapSchema).default([]),
+  /* Panel del alumno: una página HTML del repo que la app muestra dentro, en su propia pestaña. */
+  panel: str(500).describe('Ruta en el repo del HTML del panel (documentos/panel-del-alumno/panel-del-alumno.html)'),
   /* Documentos del DM (HTML o PDF en el repo): la app los abre en el navegador. */
   docs: z.array(DocSchema).default([])
 });
