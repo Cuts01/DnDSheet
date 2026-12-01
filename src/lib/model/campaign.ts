@@ -100,6 +100,12 @@ export const CatalogRulesSchema = z.object({
   level2DC: z.number().int().min(0).default(0),
   collegeDC: z.number().int().min(0).default(0).describe('DC de las optativas de un colegio (no de Estudios Generales); 0: igual que classDC'),
   checkDice: str(40).describe('Dados del check de clase, ej. 2d6'),
+  prepPoints: z.boolean().default(false).describe('Cada prueba superada da Puntos de Preparación (PP) para el examen final'),
+  ppStep: z.number().int().min(1).default(3).describe('PP por cada +1 en el examen final'),
+  ppMax: z.number().int().min(0).default(3).describe('Bonus máximo de PP en el examen final'),
+  finalDC: z.number().int().min(0).default(0).describe('DC del examen final en Estudios Generales; 0: no se muestra'),
+  collegeFinalDC: z.number().int().min(0).default(0),
+  level2FinalDC: z.number().int().min(0).default(0),
   studyDice: z.array(z.string().max(10)).default(['d4', 'd6', 'd8']).describe('Dados que se ganan estudiando'),
   pay: str(80)
 });
@@ -114,7 +120,8 @@ export type CampaignMap = z.infer<typeof MapSchema>;
 export const DocSchema = z.object({
   title: str(120),
   desc: str(500),
-  path: str(500).describe('Ruta en el repo (documentos/.../x.html) o URL')
+  path: str(500).describe('Ruta en el repo (documentos/.../x.html) o URL'),
+  group: str(20).describe('Pestaña de Campaña donde sale: inicio, horario, calendario, clubes o gente')
 });
 export const CatalogSchema = z.object({
   dayTypes: z.array(z.string().max(30)).length(10).default(['', '', '', '', '', '', '', '', '', '']),
@@ -128,7 +135,9 @@ export const CatalogSchema = z.object({
   maps: z.array(MapSchema).default([]),
   /* Panel del alumno: una página HTML del repo que la app muestra dentro, en su propia pestaña. */
   panel: str(500).describe('Ruta en el repo del HTML del panel (documentos/panel-del-alumno/panel-del-alumno.html)'),
-  /* Documentos del DM (HTML o PDF en el repo): la app los abre en el navegador. */
+  /* Novedades del DM, la más reciente primero. */
+  news: z.array(z.object({ date: str(40), text: str(1000) })).default([]),
+  /* Documentos del DM (HTML del repo): la app los muestra dentro, en la pestaña de su `group`. */
   docs: z.array(DocSchema).default([])
 });
 export type Catalog = z.infer<typeof CatalogSchema>;

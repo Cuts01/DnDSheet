@@ -59,9 +59,12 @@ export const StrixhavenSchema = z.object({
       /* Dado de estudio ganado en cada clase (id del curso -> 'd4', 'd6'...). */
       study: z.record(z.string(), z.string()).default({}),
       /* Media proficiency ganada en una clase (id del curso -> id de la skill). */
-      halfProf: z.record(z.string(), z.string()).default({})
+      halfProf: z.record(z.string(), z.string()).default({}),
+      /* Puntos de Preparación por curso y cómo llega a la próxima prueba ('racha' | 'atrasado'). */
+      pp: z.record(z.string(), z.number().int().min(0).max(99)).default({}),
+      streak: z.record(z.string(), z.string()).default({})
     })
-    .default(() => ({ electives: [], clubs: [], team: '', job: '', position: '', shifts: [], scholarship: false, study: {}, halfProf: {} })),
+    .default(() => ({ electives: [], clubs: [], team: '', job: '', position: '', shifts: [], scholarship: false, study: {}, halfProf: {}, pp: {}, streak: {} })),
   notes: z.string().max(4000).default('')
 });
 export type Strixhaven = z.infer<typeof StrixhavenSchema>;

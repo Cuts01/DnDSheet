@@ -3,7 +3,7 @@
   import { store } from '../lib/store.svelte';
   import type { Campaign, CatalogClub, CatalogCourse, CatalogJob, CatalogTeam } from '../lib/model/campaign';
   import { SKILLS } from '../lib/rules/tables';
-  import { classDC, clashNames, courseLabel, fmtSpan, picked, scheduleOf, syncFromSchedule, tally, whenText } from '../lib/rules/schedule';
+  import { classDC, finalDC, ppBonus, clashNames, courseLabel, fmtSpan, picked, scheduleOf, syncFromSchedule, tally, whenText } from '../lib/rules/schedule';
 
   /* Elegir optativas, clubes, equipo de Mage Tower y trabajo del catálogo de la campaña. */
   let { camp }: { camp: Campaign } = $props();
@@ -94,6 +94,15 @@
     if (v) h[id] = v;
     else delete h[id];
     store.c.strixhaven.schedule.halfProf = h;
+  }
+  function setPP(id: string, v: number) {
+    store.c.strixhaven.schedule.pp = { ...store.c.strixhaven.schedule.pp, [id]: Math.max(0, Math.min(99, v)) };
+  }
+  function setStreak(id: string, v: string) {
+    const st = { ...store.c.strixhaven.schedule.streak };
+    if (v) st[id] = v;
+    else delete st[id];
+    store.c.strixhaven.schedule.streak = st;
   }
   function setStudy(id: string, v: string) {
     const st = { ...store.c.strixhaven.schedule.study };
@@ -303,17 +312,39 @@
 {#if myCourses.length}
   <div class="card stack">
     <h2>{t('Mis clases y checks')}</h2>
-    {#if rules.classDC}<p class="small muted">{t('Cada clase tiene checks de {dice}, igual que los exámenes. Estudiando y yendo bien en clase ganas un dado de estudio; anótalo aquí.', { dice: rules.checkDice || '2d6' })}</p>{/if}
+    {#if rules.prepPoints}
+      <p class="small muted">{t('Pruebas menores con {dice}: cada éxito te da Puntos de Preparación (PP). Cada {step} PP suman +1 al examen final, hasta +{max}.', { dice: rules.checkDice || '2d6', step: rules.ppStep, max: rules.ppMax })}</p>
+    {:else if rules.classDC && rules.studyDice.length}
+      <p class="small muted">{t('Cada clase tiene checks de {dice}, igual que los exámenes. Estudiando y yendo bien en clase ganas un dado de estudio; anótalo aquí.', { dice: rules.checkDice || '2d6' })}</p>
+    {/if}
     <p class="small muted">{t('Algunas clases dan media proficiency en una skill si te va bien: elígela y se suma a tu hoja (◐).')}</p>
     <ul class="study">
       {#each myCourses as x (x.id)}
+        {@const pp = sch.pp[x.id] ?? 0}
         <li>
           <span class="s-name"><b class="code">{x.code}</b> {x.name}</span>
-          {#if classDC(cat, x)}<span class="dc">DC {classDC(cat, x)}</span>{:else}<span></span>{/if}
-          <select aria-label={t('Dado de estudio de {name}', { name: x.code || x.name })} value={sch.study[x.id] ?? ''} onchange={(e) => setStudy(x.id, e.currentTarget.value)}>
-            <option value="">{t('Sin dado')}</option>
-            {#each rules.studyDice as d (d)}<option value={d}>{d}</option>{/each}
-          </select>
+          <span class="dcs">
+            {#if classDC(cat, x)}<span class="dc" title={t('DC de las pruebas menores')}>DC {classDC(cat, x)}</span>{/if}
+            {#if finalDC(cat, x)}<span class="dc" title={t('DC del examen final')}>{t('Final')} {finalDC(cat, x)}</span>{/if}
+          </span>
+          {#if rules.prepPoints}
+            <div class="pp">
+              <button aria-label={t('Restar PP en {name}', { name: x.code || x.name })} disabled={pp <= 0} onclick={() => setPP(x.id, pp - 1)}>−</button>
+              <span class="pp-n"><b>{pp}</b> PP</span>
+              <button aria-label={t('Sumar PP en {name}', { name: x.code || x.name })} onclick={() => setPP(x.id, pp + 1)}>+</button>
+              <span class="pp-b" class:on={ppBonus(cat, pp) > 0}>{t('Final')} +{ppBonus(cat, pp)}</span>
+              <select aria-label={t('Próxima prueba de {name}', { name: x.code || x.name })} value={sch.streak[x.id] ?? ''} onchange={(e) => setStreak(x.id, e.currentTarget.value)}>
+                <option value="">{t('Próxima prueba: normal')}</option>
+                <option value="racha">{t('En racha: +1d6')}</option>
+                <option value="atrasado">{t('Atrasado: −1')}</option>
+              </select>
+            </div>
+          {:else if rules.studyDice.length}
+            <select aria-label={t('Dado de estudio de {name}', { name: x.code || x.name })} value={sch.study[x.id] ?? ''} onchange={(e) => setStudy(x.id, e.currentTarget.value)}>
+              <option value="">{t('Sin dado')}</option>
+              {#each rules.studyDice as d (d)}<option value={d}>{d}</option>{/each}
+            </select>
+          {/if}
           <select class="half" aria-label={t('Media proficiency de {name}', { name: x.code || x.name })} value={sch.halfProf[x.id] ?? ''} onchange={(e) => setHalf(x.id, e.currentTarget.value)}>
             <option value="">{t('Sin media proficiency')}</option>
             {#each SKILLS as k (k.id)}<option value={k.id}>◐ {k.name}</option>{/each}
@@ -342,7 +373,7 @@
   }
   .study li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto 96px;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
     align-items: center;
     border-bottom: 1px solid var(--line);
@@ -352,8 +383,45 @@
     font-size: 0.85rem;
     min-width: 0;
   }
-  .study .half {
+  .study .half,
+  .study > li > select,
+  .pp {
     grid-column: 1 / -1;
+  }
+  .dcs {
+    display: flex;
+    gap: 4px;
+  }
+  .pp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .pp button {
+    width: 40px;
+    padding: 0;
+    min-height: 40px;
+  }
+  .pp-n {
+    min-width: 48px;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  .pp-b {
+    font-size: 0.78rem;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .pp-b.on {
+    color: var(--good);
+    border-color: var(--good);
+  }
+  .pp select {
+    flex: 1;
+    min-width: 150px;
   }
   .counts {
     display: flex;

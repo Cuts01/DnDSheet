@@ -6,6 +6,9 @@
   import { SKILLS } from '../lib/rules/tables';
   import { campaigns } from '../lib/campaigns.svelte';
   import StrixCourses from './StrixCourses.svelte';
+  import StrixExams from './StrixExams.svelte';
+  import StrixRelations from './StrixRelations.svelte';
+  import { campaignPeople } from '../lib/rules/schedule';
 
   /* Editar > Strixhaven: college, año, extracurriculars, job, exámenes y relaciones. */
   const s = $derived(store.c.strixhaven);
@@ -35,20 +38,8 @@
   }
   const ecSkills = (name: string) => EXTRACURRICULARS.find((e) => e.name === name)?.skills.join(', ') ?? '';
 
-  function addExam() {
-    store.c.strixhaven.exams.push({ id: uid(), year: s.year, name: '', skills: '', result: '' });
-  }
-  function addRel() {
-    store.c.strixhaven.relationships.push({ id: uid(), name: '', points: 0, beloved: false, boon: '', bane: '', notes: '' });
-  }
-  function bump(i: number, d: number) {
-    const r = store.c.strixhaven.relationships[i];
-    r.points = Math.max(-20, Math.min(20, r.points + d));
-    if (r.points < 1) r.beloved = false; // el Beloved termina si baja de 1
-  }
-  const statusLabel = { beloved: 'Beloved', friend: 'Friend', rival: 'Rival', neutral: 'Neutral' } as const;
-  const resultLabel: Record<string, string> = { '': '-', failed: 'Failed', passed: 'Passed', aced: 'Aced' };
-  const skillNames = SKILLS.map((x) => x.name);
+  // Nombres para sugerir en Relaciones: la gente del catálogo de la campaña y los otros PJs.
+  const people = $derived(catalog ? campaignPeople(catalog, store.list.filter((x) => x.campaignId && x.campaignId === store.c.campaignId && x.id !== store.currentId).map((x) => x.name)) : []);
 </script>
 
 <div class="card stack">
@@ -122,64 +113,9 @@
 
 {/if}
 
-<div class="card stack">
-  <div class="title-row">
-    <h2>{t('Exámenes (report card)')}</h2>
-    <button class="ghost" onclick={addExam}>+ {t('Examen')}</button>
-  </div>
-  <p class="small muted">{t('Cada examen son dos pruebas. Una acertada: Passed (1 Student Die). Dos: Aced (2). Ninguna: Failed (tutorías). Los dados de exámenes se pierden al terminar el año.')}</p>
-  <datalist id="strix-skills">{#each skillNames as n (n)}<option value={n}></option>{/each}</datalist>
-  {#each store.c.strixhaven.exams as ex, i (ex.id)}
-    <div class="exam">
-      <select class="ey" bind:value={ex.year} aria-label={t('Año')}>
-        {#each [1, 2, 3, 4] as y (y)}<option value={y}>{t('Año')} {y}</option>{/each}
-      </select>
-      <input class="en" bind:value={ex.name} placeholder={t('Examen')} aria-label={t('Nombre del examen')} />
-      <input class="es" bind:value={ex.skills} list="strix-skills" placeholder={t('Skills (ej. Arcana, History)')} aria-label={t('Skills del examen')} />
-      <select class="er" bind:value={ex.result} aria-label={t('Resultado')}>
-        {#each Object.entries(resultLabel) as [v, l] (v)}<option value={v}>{l}</option>{/each}
-      </select>
-      <button class="ghost danger ex-x" aria-label={t('Quitar examen')} onclick={() => store.c.strixhaven.exams.splice(i, 1)}>✕</button>
-    </div>
-  {:else}
-    <p class="small muted">{t('Sin exámenes todavía.')}</p>
-  {/each}
-</div>
+<StrixExams />
 
-<div class="card stack">
-  <div class="title-row">
-    <h2>{t('Relaciones')}</h2>
-    <button class="ghost" onclick={addRel}>+ {t('Relación')}</button>
-  </div>
-  <p class="small muted">{t('Relationship Points con otros estudiantes: con 2 o más es Friend (Bond Boon); con −2 o menos, Rival (Bond Bane). Un Friend puede ser tu Beloved; termina si baja de 1 punto. Cada Beloved da un uso de Beloved Inspiration por Long Rest.')}</p>
-  {#each store.c.strixhaven.relationships as r, i (r.id)}
-    {@const st = relStatus(r)}
-    <div class="rel">
-      <div class="rel-head">
-        <input bind:value={r.name} placeholder={t('Nombre del estudiante')} aria-label={t('Nombre del estudiante')} />
-        <span class="chip {st}">{statusLabel[st]}</span>
-        <button class="ghost danger" aria-label={t('Quitar relación')} onclick={() => store.c.strixhaven.relationships.splice(i, 1)}>✕</button>
-      </div>
-      <div class="rel-pts">
-        <button aria-label={t('Restar punto')} onclick={() => bump(i, -1)}>−</button>
-        <b>{r.points > 0 ? `+${r.points}` : r.points}</b>
-        <button aria-label={t('Sumar punto')} onclick={() => bump(i, 1)}>+</button>
-        <label class="check">
-          <input type="checkbox" bind:checked={r.beloved} disabled={!r.beloved && r.points < 2} />
-          <span>Beloved</span>
-        </label>
-      </div>
-      {#if st === 'friend' || st === 'beloved'}
-        <input bind:value={r.boon} placeholder="Bond Boon" aria-label="Bond Boon" />
-      {:else if st === 'rival'}
-        <input bind:value={r.bane} placeholder="Bond Bane" aria-label="Bond Bane" />
-      {/if}
-      <input bind:value={r.notes} placeholder={t('Notas')} aria-label={t('Notas de la relación')} />
-    </div>
-  {:else}
-    <p class="small muted">{t('Sin relaciones todavía.')}</p>
-  {/each}
-</div>
+<StrixRelations people={people} />
 
 <div class="card stack">
   <h2>{t('Notas de Strixhaven')}</h2>
@@ -189,89 +125,10 @@
 {#if !catalog}<StrixCourses dayNames={campaigns.get(store.c.campaignId)?.calendar.dayNames} />{/if}
 
 <style>
-  .title-row button {
-    white-space: nowrap;
-    flex: none;
-  }
   .grid2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-  }
-  .exam {
-    display: grid;
-    grid-template-columns: 110px 1fr 44px;
-    grid-template-areas: 'ey en en' 'es es es' 'er er ex';
-    gap: 6px;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .ey {
-    grid-area: ey;
-  }
-  .en {
-    grid-area: en;
-  }
-  .es {
-    grid-area: es;
-  }
-  .er {
-    grid-area: er;
-  }
-  .ex-x {
-    grid-area: ex;
-  }
-  .rel {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .rel-head {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .rel-head input {
-    flex: 1;
-    min-width: 0;
-  }
-  .rel-pts {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .rel-pts button {
-    width: 40px;
-    padding: 0;
-  }
-  .rel-pts b {
-    min-width: 28px;
-    text-align: center;
-  }
-  .check {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    margin-left: auto;
-  }
-  .chip {
-    font-size: 0.75rem;
-    padding: 3px 8px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .chip.friend,
-  .chip.beloved {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .chip.rival {
-    color: var(--bad);
-    border-color: var(--bad);
   }
   textarea {
     width: 100%;

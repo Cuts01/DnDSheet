@@ -177,6 +177,16 @@ export function syncFromSchedule(c: Character, cat: Catalog) {
   c.strixhaven.job = p.job ? `${p.job.name}${pos ? `: ${pos}` : ''}` : '';
 }
 
+/* DC del examen final de un curso (0 si la campaña no lo da). */
+export function finalDC(cat: Catalog, x: CatalogCourse): number {
+  const r = cat.rules;
+  if (x.level2) return r.level2FinalDC || r.finalDC;
+  const general = x.required || !x.college.trim() || /generales/i.test(x.college);
+  return general ? r.finalDC : r.collegeFinalDC || r.finalDC;
+}
+/* Bonus del examen final por Puntos de Preparación: +1 cada ppStep, hasta ppMax. */
+export const ppBonus = (cat: Catalog, pp: number) => Math.min(cat.rules.ppMax, Math.floor(pp / Math.max(1, cat.rules.ppStep)));
+
 /* DC del check de clase de un curso (0 si la campaña no usa checks): Estudios Generales, optativa de colegio o Nivel 2.º año. */
 export function classDC(cat: Catalog, x: CatalogCourse): number {
   const r = cat.rules;
@@ -210,4 +220,51 @@ export function dayTone(type: string): 'class' | 'off' | 'free' | '' {
   if (x.startsWith('libre') || x.includes('descanso') || x.includes('fiesta')) return 'free';
   if (x.startsWith('clase')) return 'class';
   return '';
+}
+
+/*
+ * Gente que ya sale en el catálogo (profesores, presidencias, capitanes, jefes) para sugerir en Relaciones.
+ * Los textos son libres ("Profesor X · ayudante: Y", "Nombre (Silverquill · 3.º)"), así que se limpian por encima.
+ */
+const TITLES = /^(profesor(?:a|es|as)?|decan[oa]s?|instructor(?:a)?|entrenador(?:a)?|bibliotecaria|director(?:a)?)\s+/i;
+export function campaignPeople(cat: Catalog, pcs: string[] = []): { name: string; tag: string }[] {
+  const people = new Map<string, string[]>();
+  const add = (raw: string, role: string) => {
+    const name = raw.replace(/\s+/g, ' ').replace(TITLES, '').trim().replace(/[.;,]+$/, '');
+    if (name.length < 3 || name.length > 50 || !/^[A-ZÁÉÍÓÚÑ«]/.test(name) || /\d/.test(name)) return;
+    const r = people.get(name) ?? [];
+    if (!r.includes(role)) r.push(role);
+    people.set(name, r);
+  };
+  // "Profesora Breena · ayudante: X", "Isabough, bibliotecaria jefa", "A y B"
+  const staff = (txt: string, role: string) => {
+    for (const [i, part] of txt.split(/\s+·\s+ayudante:\s+/).entries())
+      for (const n of part.split(' · ')[0].split(/[,;(]| es | que /)[0].replace(TITLES, '').split(/\s+y\s+(?:la |el )?/))
+        add(n, i ? role.replace('Profesorado', 'Ayudante') : role);
+  };
+  const student = (txt: string, role: string) => txt && add(txt.split('(')[0], role);
+  for (const n of pcs) add(n, 'Personaje jugador');
+  for (const c of cat.courses) staff(c.prof, `Profesorado · ${c.code || c.name}`);
+  for (const c of cat.clubs) {
+    student(c.president, `Presidencia · ${c.name}`);
+    student(c.vice, `Vicepresidencia · ${c.name}`);
+    staff(c.sponsor, `Patrocina · ${c.name}`);
+  }
+  for (const x of cat.teams) {
+    student(x.captain, `Capitanía · ${x.name}`);
+    student(x.vice, `Cocapitanía · ${x.name}`);
+    staff(x.coach, `Entrena · ${x.name}`);
+  }
+  for (const j of cat.jobs) staff(j.boss, `Jefatura · ${j.name}`);
+  // "Shaile" y "Shaile Talonrook" son la misma persona.
+  for (const short of [...people.keys()].filter((n) => !n.includes(' '))) {
+    const long = [...people.keys()].filter((n) => n !== short && n.startsWith(`${short} `));
+    if (long.length === 1) {
+      people.set(long[0], [...new Set([...people.get(long[0])!, ...people.get(short)!])]);
+      people.delete(short);
+    }
+  }
+  return [...people]
+    .map(([name, r]) => ({ name, tag: r.slice(0, 2).join(' / ') + (r.length > 2 ? ' …' : '') }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 }

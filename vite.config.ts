@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   base: './',
   // Versión visible en Datos para saber qué código está corriendo.
-  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · ocultar trabajos y turnos que chocan') },
+  define: { __APP_VERSION__: JSON.stringify('2026-11-30 · panel del alumno con el formato de la app') },
   plugins: [
     svelte(),
     VitePWA({
@@ -46,12 +46,12 @@ export default defineConfig({
             }
           },
           {
-            // Panel del alumno (HTML del repo): se ve sin internet con la última versión bajada.
+            // Documentos del DM (HTML del repo): se ven sin internet con la última versión bajada.
             urlPattern: ({ url }) => url.hostname === 'raw.githubusercontent.com' && /\.html?$/i.test(url.pathname),
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'campaign-pages',
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 90 },
               cacheableResponse: { statuses: [0, 200] }
             }
           }

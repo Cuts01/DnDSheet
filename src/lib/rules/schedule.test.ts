@@ -120,3 +120,24 @@ describe('DC de clase', () => {
     expect(classDC(k, c({ college: 'Quandrix' }))).toBe(3);
   });
 });
+
+describe('Evaluación y gente', () => {
+  it('bonus de PP y DC del final', async () => {
+    const { ppBonus, finalDC } = await import('./schedule');
+    const k = CatalogSchema.parse({ rules: { ppStep: 3, ppMax: 3, finalDC: 12, collegeFinalDC: 15, level2FinalDC: 17 } });
+    expect([0, 2, 3, 7, 9, 20].map((n) => ppBonus(k, n))).toEqual([0, 0, 1, 2, 3, 3]);
+    const c = (x: object) => ({ id: 'x', code: '', name: '', college: '', required: false, level2: false, desc: '', room: '', prof: '', blocks: [], ...x });
+    expect([finalDC(k, c({ college: 'Estudios Generales' })), finalDC(k, c({ college: 'Lorehold' })), finalDC(k, c({ level2: true }))]).toEqual([12, 15, 17]);
+  });
+  it('saca nombres del catálogo para Relaciones', async () => {
+    const { campaignPeople } = await import('./schedule');
+    const k = CatalogSchema.parse({
+      courses: [{ id: 'a', code: 'SIL 110', prof: 'Profesora Breena · ayudante: Xyla Langnig' }],
+      clubs: [{ id: 'c', name: 'Debate', president: 'Mila Rook (Silverquill · 3.º)', sponsor: 'Breena, la Demagoga' }],
+      jobs: [{ id: 'j', name: 'Biblioplex', boss: 'Isabough, bibliotecaria jefa' }]
+    });
+    const p = campaignPeople(k, ['Fern Berry']);
+    expect(p.map((x) => x.name)).toEqual(['Breena', 'Fern Berry', 'Isabough', 'Mila Rook', 'Xyla Langnig']);
+    expect(p.find((x) => x.name === 'Breena')?.tag).toBe('Profesorado · SIL 110 / Patrocina · Debate');
+  });
+});

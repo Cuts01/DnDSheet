@@ -4,40 +4,43 @@
   import { store } from '../lib/store.svelte';
   import { campaigns, managed } from '../lib/campaigns.svelte';
   import { uid } from '../lib/model/character';
-  import { assetUrl, dateOf, docUrl, normalizeSourceUrl, shareLink } from '../lib/model/campaign';
+  import { assetUrl, dateOf, normalizeSourceUrl, shareLink } from '../lib/model/campaign';
   import StrixCourses from './StrixCourses.svelte';
   import ScheduleSelector from './ScheduleSelector.svelte';
   import DecenaGrid from './DecenaGrid.svelte';
   import ImageViewer from './ImageViewer.svelte';
-  import PanelFrame from './PanelFrame.svelte';
-  import { COLLEGE_LEGEND, clashes, fmtSpan, scheduleOf, slotColor } from '../lib/rules/schedule';
+  import DocView from './DocView.svelte';
+  import StrixExams from './StrixExams.svelte';
+  import StrixRelations from './StrixRelations.svelte';
+  import { COLLEGE_LEGEND, campaignPeople, clashes, fmtSpan, scheduleOf, slotColor } from '../lib/rules/schedule';
 
   /* Pestaña Campaña (opcional): campaña del PJ abierto, sus datos y, si es Strixhaven, calendario y clases. */
   const camp = $derived(campaigns.get(store.c.campaignId));
   const members = $derived(camp ? store.list.filter((x) => x.campaignId === camp.id) : []);
   // Si la maneja un DM desde un link, lo suyo se ve pero no se edita (se pisaría en la próxima actualización).
   const isManaged = $derived(managed(camp));
-  // Panel del alumno: HTML del repo (raw), se muestra dentro de la app.
-  const panelUrl = $derived(camp?.catalog?.panel ? assetUrl(camp.catalog.panel, normalizeSourceUrl(camp.sourceUrl)) : '');
-
-  /* Sub-pestañas: Calendario y Horario solo en Strixhaven. */
-  type Tab = 'cal' | 'sched' | 'panel' | 'info' | 'set';
+  /* Sub-pestañas, como las del panel del alumno: lo de Strixhaven solo sale en campañas de Strixhaven. */
+  type Tab = 'home' | 'sched' | 'cal' | 'clubs' | 'people' | 'maps' | 'set';
   let tab = $state<Tab | null>(null);
-  const tabs = $derived<{ id: Tab; label: string }[]>(
-    camp
-      ? [
-          ...(camp.strixhaven ? [{ id: 'cal' as Tab, label: t('Calendario') }, { id: 'sched' as Tab, label: t('Horario') }] : []),
-          ...(panelUrl ? [{ id: 'panel' as Tab, label: t('Panel') }] : []),
-          { id: 'info', label: t('Info') },
-          { id: 'set', label: t('Ajustes') }
-        ]
-      : []
-  );
+  // Documentos del DM que se leen dentro de la app, repartidos por pestaña (los PDF no).
+  const docsIn = (g: string) => (camp?.catalog?.docs ?? []).filter((d) => (d.group || 'inicio') === g && !/\.pdf$/i.test(d.path));
+  const tabs = $derived.by<{ id: Tab; label: string }[]>(() => {
+    if (!camp) return [];
+    const out: { id: Tab; label: string }[] = [{ id: 'home', label: t('Inicio') }];
+    if (camp.strixhaven) out.push({ id: 'sched', label: t('Horario') }, { id: 'cal', label: t('Calendario') });
+    if (docsIn('clubes').length) out.push({ id: 'clubs', label: t('Clubes') });
+    if (camp.strixhaven || docsIn('gente').length) out.push({ id: 'people', label: t('Relaciones') });
+    if (camp.catalog?.maps.length) out.push({ id: 'maps', label: t('Mapas') });
+    out.push({ id: 'set', label: t('Ajustes') });
+    return out;
+  });
   const cur = $derived<Tab>(tab && tabs.some((x) => x.id === tab) ? tab : (tabs[0]?.id ?? 'set'));
   function goTab(id: Tab) {
     tab = id;
     window.scrollTo({ top: 0 });
   }
+
+  let allNews = $state(false);
 
   /* Visor de mapas e imágenes de la guía. */
   let viewing = $state<{ src: string; alt: string } | null>(null);
@@ -73,6 +76,13 @@
         r.collegeDC && r.collegeDC !== r.classDC
           ? t('Checks de clase: {dice} contra DC {dc} en Estudios Generales, {dc1} en las optativas de colegio y {dc2} en las de Nivel 2.º año.', { dice: r.checkDice || '2d6', dc: r.classDC, dc1: r.collegeDC, dc2: r.level2DC || r.classDC })
           : t('Checks de clase: {dice} contra DC {dc}; Nivel 2.º año, DC {dc2}.', { dice: r.checkDice || '2d6', dc: r.classDC, dc2: r.level2DC || r.classDC })
+      );
+    if (r.prepPoints) out.push(t('Cada prueba superada da 1 Punto de Preparación (PP); cada {step} PP suman +1 al examen final, hasta +{max}.', { step: r.ppStep, max: r.ppMax }));
+    if (r.finalDC)
+      out.push(
+        r.collegeFinalDC || r.level2FinalDC
+          ? t('Exámenes finales: d20 contra DC {a} en Estudios Generales, {b} en las optativas de colegio y {c} en las de Nivel 2.º año.', { a: r.finalDC, b: r.collegeFinalDC || r.finalDC, c: r.level2FinalDC || r.finalDC })
+          : t('Exámenes finales: d20 contra DC {a}.', { a: r.finalDC })
       );
     if (r.studyDice.length) out.push(t('Dados de estudio: {list}.', { list: r.studyDice.join(', ') }));
     const sentence = (x: string) => x.trim().replace(/\.+$/, '').replace(/^./, (ch) => ch.toUpperCase());
@@ -167,6 +177,9 @@
 
   /* ---------- Horario del catálogo en el calendario ---------- */
   const cat = $derived(camp?.catalog ?? null);
+  // Nombres para sugerir en Relaciones: gente del catálogo y los otros PJs de la campaña.
+  const people = $derived(cat ? campaignPeople(cat, members.filter((m) => m.id !== store.currentId).map((m) => m.name)) : []);
+  const courseNames = $derived(cat ? cat.courses.map((x) => (x.code ? `${x.code} · ${x.name}` : x.name)) : []);
   /* Mapas: uno a la vez, con su lista de lugares. */
   let mapIdx = $state(0);
   const map = $derived(cat?.maps[Math.min(mapIdx, (cat?.maps.length ?? 1) - 1)] ?? null);
@@ -394,19 +407,101 @@
       </div>
     {/if}
 
+    {#if cur === 'home'}
+      {#if cat && cat.news.length}
+        <div class="card stack">
+          <h2>{t('Novedades')}</h2>
+          <ul class="up-list">
+            {#each allNews ? cat.news : cat.news.slice(0, 4) as n, i (i)}
+              <li><span class="up-when">{n.date}</span><span>{n.text}</span></li>
+            {/each}
+          </ul>
+          {#if cat.news.length > 4}<button class="ghost small" onclick={() => (allNews = !allNews)}>{allNews ? t('Ver menos') : t('Ver todas ({n})', { n: cat.news.length })}</button>{/if}
+        </div>
+      {/if}
+      <div class="card stack">
+        <h2>{t('Detalles y house rules')}</h2>
+        {#if camp.notes.trim()}
+          {#each camp.notes.split('\n') as line, k (k)}
+            {#if line.trim()}<p class="para">{line}</p>{/if}
+          {/each}
+        {:else}
+          <p class="small muted">{isManaged ? t('Tu DM todavía no escribió detalles.') : t('Escríbelos en Ajustes: reglas de la mesa, level inicial, contenido permitido...')}</p>
+        {/if}
+      </div>
+
+
+      {#if camp.strixhaven && cal && upcoming.length}
+        <div class="card stack">
+          <h2>{t('Próximos eventos')}</h2>
+          <ul class="up-list">
+            {#each upcoming as e (e.id)}
+              <li><span class="up-when">{t('Semana')} {e.week} · {cal.dayNames[e.day - 1]}{dateOf(cal, e.week, e.day) ? ` · ${dateOf(cal, e.week, e.day)?.label}` : ''}</span><b>{e.title}</b></li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
+
+      {#if ruleLines.length}
+        <div class="card stack">
+          <h2>{t('Reglas de la campaña')}</h2>
+          <ul class="rule-list">{#each ruleLines as r (r)}<li>{r}</li>{/each}</ul>
+        </div>
+      {/if}
+
+      {#if cat && cat.guide.length}
+        <div class="card stack">
+          <h2>{t('Guía')}</h2>
+          {#each cat.guide as g, i (i)}
+            <details class="guide">
+              <summary>{g.title}</summary>
+              {#if g.image && img(g.image)}
+                <button class="map-btn" aria-label={t('Ver {name} en grande', { name: g.title })} onclick={() => (viewing = { src: img(g.image), alt: g.title })}>
+                  <img class="guide-img" src={img(g.image)} alt={g.title} loading="lazy" />
+                </button>
+              {/if}
+              {#each g.text.split('\n') as line, k (k)}<p class="small">{line}</p>{/each}
+            </details>
+          {/each}
+        </div>
+      {/if}
+      {#each docsIn('inicio') as d, i (d.path)}
+        <DocView title={d.title} desc={d.desc} path={d.path} sourceUrl={camp.sourceUrl} />
+      {/each}
+    {/if}
+
     {#if cur === 'sched' && cal}
       {#if cat && cat.courses.length}
         <ScheduleSelector {camp} />
       {:else}
         <StrixCourses dayNames={cal.dayNames} />
       {/if}
+      <StrixExams courses={courseNames} />
+      {#each docsIn('horario') as d, i (d.path)}
+        <DocView title={d.title} desc={d.desc} path={d.path} sourceUrl={camp.sourceUrl} />
+      {/each}
     {/if}
 
-    {#if cur === 'panel' && panelUrl}
-      <PanelFrame url={panelUrl} title={t('Panel del Alumno')} />
+    {#if cur === 'cal'}
+      {#each docsIn('calendario') as d, i (d.path)}
+        <DocView title={d.title} desc={d.desc} path={d.path} sourceUrl={camp.sourceUrl} />
+      {/each}
     {/if}
 
-    {#if cur === 'info'}
+    {#if cur === 'clubs'}
+      {#each docsIn('clubes') as d, i (d.path)}
+        <DocView title={d.title} desc={d.desc} path={d.path} sourceUrl={camp.sourceUrl} />
+      {/each}
+    {/if}
+
+    {#if cur === 'people'}
+      {#each docsIn('gente') as d, i (d.path)}
+        <DocView title={d.title} desc={d.desc} path={d.path} sourceUrl={camp.sourceUrl} />
+      {/each}
+      <StrixRelations {people} />
+    {/if}
+
+    {#if cur === 'maps'}
       {#if cat && cat.maps.length && map}
         <div class="card stack">
           <h2>{t('Mapas')}</h2>
@@ -416,7 +511,10 @@
                 <button role="tab" class:on={mapIdx === i} aria-selected={mapIdx === i} onclick={() => (mapIdx = i)}>{m.title || t('Mapa {n}', { n: i + 1 })}</button>
               {/each}
             </div>
-          {/if}
+            {#each docsIn('mapas') as d (d.path)}
+        <DocView title={d.title} desc={d.desc} path={d.path} sourceUrl={camp.sourceUrl} />
+      {/each}
+    {/if}
           <div class="map-view">
             <div class="map-main">
               {#if img(map.image)}
@@ -440,61 +538,6 @@
         </div>
       {/if}
 
-      {#if cat && cat.docs.length}
-        <div class="card stack">
-          <h2>{t('Documentos del DM')}</h2>
-          <ul class="docs">
-            {#each cat.docs as d, i (i)}
-              {@const url = docUrl(d.path, camp.sourceUrl)}
-              {#if url}
-                <li>
-                  <a href={url} target="_blank" rel="noopener">
-                    <b>{d.title}</b>{#if /\.pdf$/i.test(d.path)}<span class="pdf">PDF</span>{/if}
-                    {#if d.desc}<span class="small muted">{d.desc}</span>{/if}
-                  </a>
-                </li>
-              {/if}
-            {/each}
-          </ul>
-          <p class="small muted">{t('Se abren en el navegador y necesitan internet.')}</p>
-        </div>
-      {/if}
-
-      <div class="card stack">
-        <h2>{t('Detalles y house rules')}</h2>
-        {#if camp.notes.trim()}
-          {#each camp.notes.split('\n') as line, k (k)}
-            {#if line.trim()}<p class="para">{line}</p>{/if}
-          {/each}
-        {:else}
-          <p class="small muted">{isManaged ? t('Tu DM todavía no escribió detalles.') : t('Escríbelos en Ajustes: reglas de la mesa, level inicial, contenido permitido...')}</p>
-        {/if}
-      </div>
-
-      {#if ruleLines.length}
-        <div class="card stack">
-          <h2>{t('Reglas de la campaña')}</h2>
-          <ul class="rule-list">{#each ruleLines as r (r)}<li>{r}</li>{/each}</ul>
-          {#if camp.strixhaven}<p class="small muted">{t('Los cursos, clubes, equipos y trabajos, con su descripción, horario y quién los lleva, están en Horario.')}</p>{/if}
-        </div>
-      {/if}
-
-      {#if cat && cat.guide.length}
-        <div class="card stack">
-          <h2>{t('Guía')}</h2>
-          {#each cat.guide as g, i (i)}
-            <details class="guide">
-              <summary>{g.title}</summary>
-              {#if g.image && img(g.image)}
-                <button class="map-btn" aria-label={t('Ver {name} en grande', { name: g.title })} onclick={() => (viewing = { src: img(g.image), alt: g.title })}>
-                  <img class="guide-img" src={img(g.image)} alt={g.title} loading="lazy" />
-                </button>
-              {/if}
-              {#each g.text.split('\n') as line, k (k)}<p class="small">{line}</p>{/each}
-            </details>
-          {/each}
-        </div>
-      {/if}
     {/if}
 
     {#if cur === 'set'}
@@ -876,32 +919,25 @@
     display: block;
     margin-top: 2px;
   }
-  .docs {
+  .ctabs {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  }
+  .up-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     gap: 6px;
   }
-  .docs a {
+  .up-list li {
     display: grid;
-    gap: 2px;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface-2);
-    color: var(--text);
-    text-decoration: none;
+    gap: 1px;
+    border-left: 3px solid var(--accent);
+    padding-left: 8px;
   }
-  .docs a b {
-    color: var(--accent);
-  }
-  .pdf {
-    margin-left: 6px;
-    font-size: 0.65rem;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 0 4px;
+  .up-when {
+    font-size: 0.78rem;
     color: var(--muted);
   }
   .invite {
