@@ -4,7 +4,7 @@
 1 | Expertise | Gain Expertise in two skills; two more at 6th level. {skillpick 2@1,4@6 upgrade}
 1 | Sneak Attack | Once per turn, deal extra damage with a Finesse or Ranged weapon hit if you have advantage or an ally is next to the target. The dice grow every odd level.
 1 | Thieves' Cant | You know Thieves' Cant and one other language. {lang Thieves' Cant} {langpick 1}
-1 | Weapon Mastery | Use the mastery properties of two kinds of weapons, changeable after a Long Rest.
+1 | Weapon Mastery | Use the mastery properties of two kinds of weapons, changeable after a Long Rest. {pick weapon-mastery 2 Weapon Mastery}
 2 | Cunning Action | Take the Dash, Disengage or Hide action as a Bonus Action.
 3 | Steady Aim | As a Bonus Action, gain advantage on your next attack this turn if you haven't moved; your Speed becomes 0 until the end of the turn.
 4 | Ability Score Improvement | Take the Ability Score Improvement feat (raise ability scores) or another feat you qualify for.

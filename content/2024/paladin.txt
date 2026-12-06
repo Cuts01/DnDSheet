@@ -3,7 +3,7 @@
 @mc armor light, medium, shields | weapons simple, martial
 1 | Lay On Hands | A healing pool of five times your Paladin level, spent by touch as a Bonus Action; 5 points remove the Poisoned condition. Refills on a Long Rest. {res long level*5 Lay On Hands}
 1 | Spellcasting | Prepare Paladin spells cast with Charisma, using a Holy Symbol as a focus.
-1 | Weapon Mastery | Use the mastery properties of two kinds of weapons, changeable after a Long Rest.
+1 | Weapon Mastery | Use the mastery properties of two kinds of weapons, changeable after a Long Rest. {pick weapon-mastery 2 Weapon Mastery}
 2 | Fighting Style | Gain a Fighting Style feat, or Blessed Warrior to learn two Cleric cantrips. {pick feat:fighting-style 1 Fighting Style}
 2 | Paladin's Smite | Divine Smite is always prepared, and you can cast it once per Long Rest without a slot. {res long 1 Divine Smite (free)}
 3 | Channel Divinity | Two uses that return on a Short or Long Rest, starting with Divine Sense, plus your Oath's options. {res short1 2@3,3@11 Channel Divinity}

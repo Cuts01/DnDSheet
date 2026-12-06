@@ -188,7 +188,37 @@ export interface ChoiceOption {
   effects?: PackEffect[];
 }
 
+/* Qué hace cada mastery property (PHB 2024), para mostrarlo al elegir el arma. */
+export const MASTERY_TEXT: Record<string, string> = {
+  Cleave: 'Si golpeas a una criatura, puedes hacer un ataque más con la misma arma contra otra criatura a 5 ft de ella y a tu alcance. Sin sumar tu modificador al daño, salvo que sea negativo. Una vez por turno.',
+  Graze: 'Si fallas, la criatura recibe daño igual al modificador que usaste en el ataque, del mismo tipo que el arma.',
+  Nick: 'El ataque extra de la propiedad Light lo haces como parte de la acción Attack, no con tu Bonus Action. Una vez por turno.',
+  Push: 'Si golpeas, puedes empujar a la criatura hasta 10 ft en línea recta si es Large o más pequeña.',
+  Sap: 'Si golpeas, la criatura tiene Disadvantage en su próxima attack roll antes de tu siguiente turno.',
+  Slow: 'Si golpeas y haces daño, su Speed baja 10 ft hasta el inicio de tu siguiente turno (no se acumula).',
+  Topple: 'Si golpeas, la criatura hace un Constitution saving throw (DC 8 + el modificador del ataque + tu PB) o queda Prone.',
+  Vex: 'Si golpeas y haces daño, tienes Advantage en tu siguiente ataque contra esa criatura antes del final de tu siguiente turno.'
+};
+
+/* Armas con mastery property del ruleset (Weapon Mastery elige "tipos de arma"). "weapon-mastery:melee": solo cuerpo a cuerpo. */
+function masteryOptions(packs: Pack[], ruleset: string, melee: boolean): ChoiceOption[] {
+  const seen = new Set<string>();
+  return packs
+    .filter((p) => p.pack.ruleset === ruleset)
+    .flatMap((p) => p.items)
+    .filter((i) => i.weapon?.mastery && (!melee || i.weapon.range === 'melee') && !seen.has(i.name) && seen.add(i.name))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((i) => ({
+      name: i.name,
+      text: `${i.weapon!.mastery}: ${MASTERY_TEXT[i.weapon!.mastery!] ?? ''}`.trim(),
+      prerequisite: i.weapon!.mastery!,
+      minLevel: 1,
+      grants: null
+    }));
+}
+
 export function optionList(packs: Pack[], ruleset: string, list: string): { name: string; options: ChoiceOption[] } {
+  if (list === 'weapon-mastery' || list === 'weapon-mastery:melee') return { name: 'Weapon Mastery', options: masteryOptions(packs, ruleset, list.endsWith(':melee')) };
   const sorted = [...packs].sort((a, b) => Number(b.pack.ruleset === ruleset) - Number(a.pack.ruleset === ruleset));
   if (list.startsWith('feat:')) {
     const cat = list.slice(5).replace(/-/g, ' ').toLowerCase();
@@ -234,6 +264,13 @@ export function featureChoiceSlots(c: Character, packs: Pack[]): FeatureChoiceSl
     });
   }
   return out;
+}
+
+/* Tipos de arma con mastery elegidos (features de clase y feat Weapon Master). null: el PJ no tiene Weapon Mastery. */
+export function masteredWeapons(c: Character, packs: Pack[]): Set<string> | null {
+  const slots = featureChoiceSlots(c, packs).filter((s) => s.options.length && choosers(c, packs).some((ch) => ch.id === s.featureId && ch.choose.list.startsWith('weapon-mastery')));
+  if (!slots.length) return null;
+  return new Set(slots.flatMap((s) => s.chosen.map((x) => x.toLowerCase())));
 }
 
 /* Lo fijo que da cada feature y cada opción elegida de su lista (Divine Order: Protector da Heavy armor...). */

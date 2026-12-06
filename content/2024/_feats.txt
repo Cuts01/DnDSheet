@@ -102,7 +102,7 @@ Telepathy 60 feet, and cast Detect Thoughts once per Long Rest without a slot.
 @feat War Caster | cat general | prereq Level 4+, Spellcasting or Pact Magic | level 4 | asi int, wis, cha | source PHB 2024
 Advantage on concentration saves, perform somatic components with full hands, and cast a spell as an opportunity attack.
 @feat Weapon Master | cat general | prereq Level 4+ | level 4 | asi str, dex | source PHB 2024
-Use the mastery property of one weapon kind, changeable after a Long Rest.
+Use the mastery property of one weapon kind, changeable after a Long Rest. {pick weapon-mastery 1 Weapon Mastery}
 @feat Archery | cat fighting style | prereq Fighting Style feature | source PHB 2024
 +2 to attack rolls with Ranged weapons. {atkranged +2}
 @feat Blind Fighting | cat fighting style | prereq Fighting Style feature | source PHB 2024

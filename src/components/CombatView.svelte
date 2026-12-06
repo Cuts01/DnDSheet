@@ -26,7 +26,7 @@
   import ShortRestDialog from './ShortRestDialog.svelte';
   import { featSpells, spellAttacks, subclassSpells } from '../lib/rules/spells';
   import { moveAttack, orderAttacks } from '../lib/rules/attackOrder';
-  import { featureChoiceSlots, featureResources, resistances } from '../lib/rules/grants';
+  import { featureChoiceSlots, featureResources, masteredWeapons, resistances } from '../lib/rules/grants';
 
   const c = $derived(store.c);
   const pact = $derived(pactSlots(c));
@@ -40,7 +40,7 @@
   const granted = $derived(grantedEffects(c, compendium.packs));
   const ac = $derived(armorClassInfo(c, granted, { spells: true }));
   const acSpells = $derived(activeAcSpells(c));
-  const atk = $derived(attacks(c, proficiencies(c, compendium.packs).weapons, granted));
+  const atk = $derived(attacks(c, proficiencies(c, compendium.packs).weapons, granted, masteredWeapons(c, compendium.packs)));
   const splitDmg = (d: string): [string, string] => {
     const m = /^(\d+d\d+(?:\s*[+-]\s*\d+)?)\s*(.*)$/.exec(d);
     return m ? [m[1], m[2]] : [d, ''];

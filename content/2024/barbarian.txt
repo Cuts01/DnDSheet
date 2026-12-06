@@ -3,7 +3,7 @@
 @mc armor shields | weapons simple, martial
 1 | Rage | As a Bonus Action, rage: resistance to Bludgeoning, Piercing and Slashing, extra Strength damage and advantage on Strength checks and saves. You can't cast or concentrate. Limited uses per rest. {res short1 2@1,3@3,4@6,5@12,6@17 Rage}
 1 | Unarmored Defense | Without armor, your AC is 10 + Dexterity modifier + Constitution modifier. Shields still apply.
-1 | Weapon Mastery | Use the mastery properties of two kinds of melee weapons, changeable after a Long Rest; more kinds at higher levels.
+1 | Weapon Mastery | Use the mastery properties of two kinds of melee weapons, changeable after a Long Rest; more kinds at higher levels. {pick weapon-mastery:melee 2@1,3@4,4@10 Weapon Mastery}
 2 | Danger Sense | Advantage on Dexterity saving throws unless you are Incapacitated.
 2 | Reckless Attack | On your first attack of a turn, gain advantage on Strength attacks, but attacks against you have advantage until your next turn.
 3 | Primal Knowledge | Gain another skill proficiency, and while raging you can use Strength for some Dexterity, Wisdom and Charisma skill checks. {skillpick 1 prof Animal Handling, Athletics, Intimidation, Nature, Perception, Survival}

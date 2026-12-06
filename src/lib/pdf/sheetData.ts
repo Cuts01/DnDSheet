@@ -36,7 +36,7 @@ import {
   findSpecies,
   proficiencies
 } from '../rules/features';
-import { featureChoiceSlots, featureResources, resistances } from '../rules/grants';
+import { featureChoiceSlots, featureResources, masteredWeapons, resistances } from '../rules/grants';
 import { featSpells, findSpell, isReady, spellAttacks, spellKey, subclassSpells } from '../rules/spells';
 import { ABILITY_LABEL, SKILLS } from '../rules/tables';
 import { orderAttacks } from '../rules/attackOrder';
@@ -159,7 +159,7 @@ export function sheetData(c: Character, packs: Pack[], extra: { campaign?: strin
     return w.properties.some((x) => x.toLowerCase() === 'reach') ? '10 ft' : '5 ft';
   };
   const atkAll = [
-    ...attacks(c, profs.weapons, granted).map((a) => ({
+    ...attacks(c, profs.weapons, granted, masteredWeapons(c, packs)).map((a) => ({
       key: `w:${a.id}`,
       name: a.name,
       hit: fmt(a.toHit),

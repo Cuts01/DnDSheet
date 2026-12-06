@@ -593,7 +593,17 @@ export function proficientWith(weaponName: string, category: string, weaponProfs
   });
 }
 
-export function attacks(c: Character, weaponProfs: string[], granted: Effect[] = []): Attack[] {
+/* ¿El arma es de un tipo elegido? "Longsword +1" o "Javelin of Lightning" cuentan como su tipo. */
+const masters = (set: Set<string> | null, name: string) => {
+  const n = name.toLowerCase();
+  return !!set && [...set].some((k) => n === k || new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`).test(n));
+};
+
+/*
+ * `mastered`: tipos de arma con Weapon Mastery elegidos (null si el PJ no tiene Weapon Mastery). La mastery
+ * property solo sale en las armas elegidas; sin pasarlo (undefined) sale en todas, como antes.
+ */
+export function attacks(c: Character, weaponProfs: string[], granted: Effect[] = [], mastered?: Set<string> | null): Attack[] {
   const out: Attack[] = [];
   const str = abilityMod(c, 'str');
   const dex = abilityMod(c, 'dex');
@@ -629,7 +639,7 @@ export function attacks(c: Character, weaponProfs: string[], granted: Effect[] =
     const notes: string[] = [];
     if (w.normalRange) notes.push(`${w.normalRange}/${w.longRange ?? w.normalRange} ft`);
     if (w.properties.length) notes.push(w.properties.join(', '));
-    if (w.mastery) notes.push(`Mastery: ${w.mastery}`);
+    if (w.mastery && (mastered === undefined || masters(mastered, it.name))) notes.push(`Mastery: ${w.mastery}`);
     if (!proficient) notes.push(tr('sin proficiency'));
     let hit = 0;
     let dmgBonus = 0;

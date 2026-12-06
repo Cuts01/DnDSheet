@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CLASS_PRESETS, blankCharacter, classFromPreset, type Character } from '../model/character';
+import { CLASS_PRESETS, ItemEntrySchema, blankCharacter, classFromPreset, type Character } from '../model/character';
 import { parsePack, type Pack } from '../model/pack';
 import { asiSlots, passive } from './derive';
 import { allGrantedEffects, applyBackground, characterFeatures, featByName, findRef } from './features';
@@ -421,5 +421,29 @@ describe.skipIf(!p14 || !p24)('prerequisites de feats', () => {
     const k = { ...c24, classes: [cls('Fighter', 4)] };
     expect(featPrereqFails(k, f('Keen Mind', p24!, '2024'), [p24!]).length).toBe(1);
     expect(featPrereqFails(k, f('Archery', p24!, '2024'), [p24!])).toEqual([]);
+  });
+});
+
+describe.skipIf(!p24)('Weapon Mastery (2024)', () => {
+  it('el Paladin elige dos tipos de arma y la mastery solo sale en esas', async () => {
+    const { featureChoiceSlots, masteredWeapons } = await import('./grants');
+    const { attacks } = await import('./derive');
+    const c: Character = { ...blankCharacter(), ruleset: '2024', classes: [cls('Paladin', 1)] };
+    const slot = featureChoiceSlots(c, [p24!]).find((s) => s.featureName === 'Weapon Mastery')!;
+    expect(slot.count).toBe(2);
+    expect(slot.options.map((o) => o.name)).toContain('Longsword');
+    expect(slot.options.find((o) => o.name === 'Longsword')?.text).toMatch(/^Sap: /);
+    c.featureChoices[slot.featureId] = ['Longsword'];
+    const sword = (n: string) => ({ ...ItemEntrySchema.parse({ id: n, name: n, kind: 'weapon' }), equipped: true, weapon: { category: 'martial' as const, range: 'melee' as const, damage: '1d8', damageType: 'slashing', versatile: '1d10', properties: ['versatile'], normalRange: null, longRange: null, mastery: n.includes('Long') ? 'Sap' : 'Topple' } });
+    c.inventory.push(sword('Longsword +1'), sword('Battleaxe'));
+    const atk = attacks(c, ['simple', 'martial'], [], masteredWeapons(c, [p24!]));
+    expect(atk.find((a) => a.name === 'Longsword +1')?.notes).toContain('Mastery: Sap');
+    expect(atk.find((a) => a.name === 'Battleaxe')?.notes.some((n: string) => n.startsWith('Mastery'))).toBe(false);
+  });
+  it('Barbarian solo puede elegir armas cuerpo a cuerpo', async () => {
+    const { optionList } = await import('./grants');
+    const names = optionList([p24!], '2024', 'weapon-mastery:melee').options.map((o) => o.name);
+    expect(names).toContain('Greataxe');
+    expect(names).not.toContain('Longbow');
   });
 });
