@@ -73,7 +73,7 @@
 @sub Oath of the Watchers | TCoE
 3 | Oath Spells | Always prepared. 3rd: Alarm, Detect Magic. 5th: Moonbeam, See Invisibility. 9th: Counterspell, Nondetection. 13th: Aura of Purity, Banishment. 17th: Hold Monster, Scrying.
 3 | Channel Divinity | Watcher's Will (advantage on mental saves for you and allies for 1 minute) or Abjure the Extraplanar (turn aberrations, celestials, elementals, fey and fiends). {res short 1 Channel Divinity}
-7 | Aura of the Sentinel | You and allies within 10 feet add your proficiency bonus to initiative (30 feet at 18th).
+7 | Aura of the Sentinel | You and allies within 10 feet add your proficiency bonus to initiative (30 feet at 18th). {init +1 pb}
 15 | Vigilant Rebuke | When you or an ally within 30 feet succeeds on an Intelligence, Wisdom or Charisma save, deal 2d8 + Charisma modifier force damage to the source.
 20 | Mortal Bulwark | For 1 minute: truesight 120 feet, advantage against aberrations, celestials, elementals, fey and fiends, and banish them on a hit. Once per long rest. {res long 1 Mortal Bulwark}
 
@@ -81,5 +81,5 @@
 3 | Oath Spells | Always prepared. 3rd: Hellish Rebuke, Inflict Wounds. 5th: Crown of Madness, Darkness. 9th: Animate Dead, Bestow Curse. 13th: Blight, Confusion. 17th: Contagion, Dominate Person.
 3 | Channel Divinity | Control Undead (control an undead for 24 hours) or Dreadful Aspect (frighten creatures within 30 feet). {res short 1 Channel Divinity}
 7 | Aura of Hate | You and fiends and undead within 10 feet add your Charisma modifier to melee weapon damage (30 feet at 18th).
-15 | Supernatural Resistance | Resistance to nonmagical bludgeoning, piercing and slashing damage.
+15 | Supernatural Resistance | Resistance to nonmagical bludgeoning, piercing and slashing damage. {resist bludgeoning (nonmagical), piercing (nonmagical), slashing (nonmagical)}
 20 | Dread Lord | For 1 minute, a 30-foot aura of gloom reduces bright light, frightened enemies take psychic damage, and you can make shadowy necrotic attacks as a bonus action. Once per long rest. {res long 1 Dread Lord}

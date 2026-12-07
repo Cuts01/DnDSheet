@@ -18,7 +18,7 @@
 @sub Arcana Domain | Arcana Unleashed
 3 | Arcana Domain Spells | Always prepared. Level 3: Detect Magic, Magic Missile, Magic Weapon, Nystul's Magic Aura. Level 5: Counterspell, Dispel Magic. Level 7: Arcane Eye, Leomund's Secret Chest. Level 9: Bigby's Hand, Teleportation Circle.
 3 | Modify Magic | When you cast a spell, spend Channel Divinity to grant 2d8 + Cleric level temp HP, or make a target subtract 1d6 from its first save.
-3 | Student of Arcana | Gain Arcana or another Cleric skill and learn two Wizard cantrips, swapping one when you gain a Cleric level. {skillpick 1 prof Arcana, History, Insight, Medicine, Persuasion, Religion}
+3 | Student of Arcana | Gain Arcana or another Cleric skill and learn two Wizard cantrips, swapping one when you gain a Cleric level. {skillpick 1 prof Arcana, History, Insight, Medicine, Persuasion, Religion} {spells pick 2 L0 list:Wizard}
 6 | Dispelling Recovery | After casting a healing or condition-ending spell with a slot, cast Dispel Magic without a slot once per rest or by spending Channel Divinity. {res long 1 Dispelling Recovery}
 17 | Magical Mastery | Learn one Wizard spell of each level 6 to 9; they are always prepared.
 
@@ -64,4 +64,4 @@
 3 | War Domain Spells | Always prepared. Level 3: Guiding Bolt, Magic Weapon, Shield of Faith, Spiritual Weapon. Level 5: Crusader's Mantle, Spirit Guardians. Level 7: Fire Shield, Freedom of Movement. Level 9: Hold Monster, Steel Wind Strike.
 3 | War Priest | As a Bonus Action, make one weapon attack or Unarmed Strike. Wisdom modifier uses per Short or Long Rest. {res short wis War Priest}
 6 | War God's Blessing | Spend Channel Divinity to cast Shield of Faith or Spiritual Weapon without a slot or Concentration for 1 minute.
-17 | Avatar of Battle | Resistance to Bludgeoning, Piercing and Slashing damage.
+17 | Avatar of Battle | Resistance to Bludgeoning, Piercing and Slashing damage. {resist bludgeoning, piercing, slashing}

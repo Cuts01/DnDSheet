@@ -101,3 +101,51 @@ Darkvision 60 feet, or +60 feet if you already have it.
 A Climb Speed equal to your Speed.
 @option aspect-of-the-wilds | Salmon | listname Aspect of the Wilds
 A Swim Speed equal to your Speed.
+
+# ---------- Draconic Sorcery: Elemental Affinity ----------
+@option draconic-affinity | Acid | listname Elemental Affinity
+Resistance to Acid damage, and add your Charisma modifier to one damage roll of a spell that deals Acid damage. {resist acid}
+@option draconic-affinity | Cold | listname Elemental Affinity
+Resistance to Cold damage, and add your Charisma modifier to one damage roll of a spell that deals Cold damage. {resist cold}
+@option draconic-affinity | Fire | listname Elemental Affinity
+Resistance to Fire damage, and add your Charisma modifier to one damage roll of a spell that deals Fire damage. {resist fire}
+@option draconic-affinity | Lightning | listname Elemental Affinity
+Resistance to Lightning damage, and add your Charisma modifier to one damage roll of a spell that deals Lightning damage. {resist lightning}
+@option draconic-affinity | Poison | listname Elemental Affinity
+Resistance to Poison damage, and add your Charisma modifier to one damage roll of a spell that deals Poison damage. {resist poison}
+
+# ---------- Fiend Patron: Fiendish Resilience ----------
+@option fiendish-resilience | Acid | listname Fiendish Resilience
+Resistance to Acid damage until you choose another type after a Short or Long Rest. {resist acid}
+@option fiendish-resilience | Bludgeoning | listname Fiendish Resilience
+Resistance to Bludgeoning damage until you choose another type after a Short or Long Rest. {resist bludgeoning}
+@option fiendish-resilience | Cold | listname Fiendish Resilience
+Resistance to Cold damage until you choose another type after a Short or Long Rest. {resist cold}
+@option fiendish-resilience | Fire | listname Fiendish Resilience
+Resistance to Fire damage until you choose another type after a Short or Long Rest. {resist fire}
+@option fiendish-resilience | Lightning | listname Fiendish Resilience
+Resistance to Lightning damage until you choose another type after a Short or Long Rest. {resist lightning}
+@option fiendish-resilience | Necrotic | listname Fiendish Resilience
+Resistance to Necrotic damage until you choose another type after a Short or Long Rest. {resist necrotic}
+@option fiendish-resilience | Piercing | listname Fiendish Resilience
+Resistance to Piercing damage until you choose another type after a Short or Long Rest. {resist piercing}
+@option fiendish-resilience | Poison | listname Fiendish Resilience
+Resistance to Poison damage until you choose another type after a Short or Long Rest. {resist poison}
+@option fiendish-resilience | Psychic | listname Fiendish Resilience
+Resistance to Psychic damage until you choose another type after a Short or Long Rest. {resist psychic}
+@option fiendish-resilience | Radiant | listname Fiendish Resilience
+Resistance to Radiant damage until you choose another type after a Short or Long Rest. {resist radiant}
+@option fiendish-resilience | Slashing | listname Fiendish Resilience
+Resistance to Slashing damage until you choose another type after a Short or Long Rest. {resist slashing}
+@option fiendish-resilience | Thunder | listname Fiendish Resilience
+Resistance to Thunder damage until you choose another type after a Short or Long Rest. {resist thunder}
+
+# ---------- Circle of the Land: Nature's Ward ----------
+@option natures-ward | Arid | listname Nature's Ward
+Resistance to Fire damage while your Circle of the Land Spells use the Arid land. {resist fire}
+@option natures-ward | Polar | listname Nature's Ward
+Resistance to Cold damage while your Circle of the Land Spells use the Polar land. {resist cold}
+@option natures-ward | Temperate | listname Nature's Ward
+Resistance to Lightning damage while your Circle of the Land Spells use the Temperate land. {resist lightning}
+@option natures-ward | Tropical | listname Nature's Ward
+Resistance to Poison damage while your Circle of the Land Spells use the Tropical land. {resist poison}

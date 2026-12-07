@@ -7,7 +7,7 @@
     "name": "Wiki 5e 2024 (resumen)",
     "ruleset": "2024",
     "homebrew": false,
-    "built": "2026-12-06T21:48:18Z"
+    "built": "2026-12-07T19:14:38Z"
   },
   "classes": [
     {
@@ -2199,7 +2199,19 @@
         {
           "level": 15,
           "name": "Chemical Mastery",
-          "text": "Resistance to Acid and Poison and immunity to Poisoned; your Acid, Fire or Poison spells deal an extra 2d8 Force once per turn; cast Tasha's Bubbling Cauldron free once per Long Rest."
+          "text": "Resistance to Acid and Poison and immunity to Poisoned; your Acid, Fire or Poison spells deal an extra 2d8 Force once per turn; cast Tasha's Bubbling Cauldron free once per Long Rest.",
+          "grants": {
+            "resistances": [
+              "acid",
+              "poison"
+            ]
+          },
+          "resource": {
+            "name": "Tasha's Bubbling Cauldron (free)",
+            "uses": "1",
+            "recharge": "long",
+            "die": ""
+          }
         }
       ],
       "spells": [
@@ -2583,7 +2595,13 @@
         {
           "level": 15,
           "name": "Superior Atlas",
-          "text": "A map holder that drops to 0 HP can destroy the map to return with twice your Artificer level in HP, and you can cast Find the Path free once per Long Rest."
+          "text": "A map holder that drops to 0 HP can destroy the map to return with twice your Artificer level in HP, and you can cast Find the Path free once per Long Rest.",
+          "resource": {
+            "name": "Find the Path (free)",
+            "uses": "1",
+            "recharge": "long",
+            "die": ""
+          }
         }
       ],
       "spells": [
@@ -2678,7 +2696,13 @@
         {
           "level": 15,
           "name": "Superior Reanimation",
-          "text": "Companions get three modifications, you can cast Raise Dead once per Long Rest without a slot, and you can sacrifice your companion to heal yourself."
+          "text": "Companions get three modifications, you can cast Raise Dead once per Long Rest without a slot, and you can sacrifice your companion to heal yourself.",
+          "resource": {
+            "name": "Raise Dead (free)",
+            "uses": "1",
+            "recharge": "long",
+            "die": ""
+          }
         }
       ],
       "spells": [
@@ -2880,7 +2904,15 @@
         {
           "level": 3,
           "name": "Dazzling Footwork",
-          "text": "While unarmored and without a shield: advantage on dancing Performance checks, AC of 10 + Dexterity modifier + Charisma modifier, Dexterity unarmed strikes using your Bardic Inspiration die for damage, and an Unarmed Strike when you spend Bardic Inspiration."
+          "text": "While unarmored and without a shield: advantage on dancing Performance checks, AC of 10 + Dexterity modifier + Charisma modifier, Dexterity unarmed strikes using your Bardic Inspiration die for damage, and an Unarmed Strike when you spend Bardic Inspiration.",
+          "effects": [
+            {
+              "target": "ac-unarmored-noshield",
+              "value": 10,
+              "conditional": false,
+              "scale": "cha"
+            }
+          ]
         },
         {
           "level": 6,
@@ -3071,7 +3103,20 @@
                 "tools": []
               }
             ]
-          }
+          },
+          "spells": [
+            {
+              "count": 1,
+              "level": 0,
+              "uses": "none",
+              "schools": [],
+              "lists": [
+                "Druid"
+              ],
+              "attackOnly": false,
+              "ritualOnly": false
+            }
+          ]
         },
         {
           "level": 6,
@@ -3163,7 +3208,20 @@
                 "tools": []
               }
             ]
-          }
+          },
+          "spells": [
+            {
+              "count": 2,
+              "level": 0,
+              "uses": "none",
+              "schools": [],
+              "lists": [
+                "Wizard"
+              ],
+              "attackOnly": false,
+              "ritualOnly": false
+            }
+          ]
         },
         {
           "level": 6,
@@ -3661,7 +3719,14 @@
         {
           "level": 17,
           "name": "Avatar of Battle",
-          "text": "Resistance to Bludgeoning, Piercing and Slashing damage."
+          "text": "Resistance to Bludgeoning, Piercing and Slashing damage.",
+          "grants": {
+            "resistances": [
+              "bludgeoning",
+              "piercing",
+              "slashing"
+            ]
+          }
         }
       ],
       "spells": [
@@ -3718,10 +3783,10 @@
         {
           "level": 6,
           "name": "Natural Recovery",
-          "text": "Cast one prepared Circle spell without a slot once per Long Rest, and recover spell slots on a Short Rest up to half your Druid level.",
+          "text": "Cast one prepared Circle spell of level 1+ without a slot once per Long Rest, and once per Long Rest recover spell slots on a Short Rest with combined level up to half your Druid level (rounded up, none of level 6+).",
           "resource": {
-            "name": "Natural Recovery",
-            "uses": "1",
+            "name": "Natural Recovery (spell and slots)",
+            "uses": "2",
             "recharge": "long",
             "die": ""
           }
@@ -3729,7 +3794,12 @@
         {
           "level": 10,
           "name": "Nature's Ward",
-          "text": "Immune to Poisoned and resistant to your current land's damage type."
+          "text": "Immune to Poisoned and resistant to your current land's damage type (Arid Fire, Polar Cold, Temperate Lightning, Tropical Poison); pick the land you're using.",
+          "choose": {
+            "list": "natures-ward",
+            "count": "1",
+            "label": "Nature's Ward"
+          }
         },
         {
           "level": 14,
@@ -4081,7 +4151,23 @@
                 "tools": []
               }
             ]
-          }
+          },
+          "spells": [
+            {
+              "count": 1,
+              "level": 0,
+              "uses": "none",
+              "schools": [],
+              "lists": [],
+              "attackOnly": false,
+              "ritualOnly": false,
+              "names": [
+                "Druidcraft",
+                "Prestidigitation"
+              ]
+            }
+          ],
+          "spellAbility": "int"
         },
         {
           "level": 3,
@@ -4373,7 +4459,12 @@
         {
           "level": 10,
           "name": "Guarded Mind",
-          "text": "Resistance to Psychic damage, and you can spend a die to end Charmed or Frightened on yourself."
+          "text": "Resistance to Psychic damage, and you can spend a die to end Charmed or Frightened on yourself.",
+          "grants": {
+            "resistances": [
+              "psychic"
+            ]
+          }
         },
         {
           "level": 15,
@@ -4435,7 +4526,13 @@
         {
           "level": 15,
           "name": "Grim Constitution",
-          "text": "Resistance to Necrotic and Psychic damage, and a Constitution save can stop effects that reduce your HP maximum."
+          "text": "Resistance to Necrotic and Psychic damage, and a Constitution save can stop effects that reduce your HP maximum.",
+          "grants": {
+            "resistances": [
+              "necrotic",
+              "psychic"
+            ]
+          }
         },
         {
           "level": 18,
@@ -4508,7 +4605,10 @@
         {
           "level": 3,
           "name": "Shadow Arts",
-          "text": "Spend 1 Focus Point to cast Darkness without components (you see through it and can move it), gain Darkvision 60 feet, and learn Minor Illusion with Wisdom."
+          "text": "Spend 1 Focus Point to cast Darkness without components (you see through it and can move it), and gain Darkvision 60 feet (or +60). You know Minor Illusion, cast with Wisdom.",
+          "alwaysSpells": [
+            "Minor Illusion"
+          ]
         },
         {
           "level": 6,
@@ -4826,7 +4926,14 @@
         {
           "level": 7,
           "name": "Aura of Warding",
-          "text": "You and allies in your aura resist Necrotic, Psychic and Radiant damage."
+          "text": "You and allies in your aura resist Necrotic, Psychic and Radiant damage.",
+          "grants": {
+            "resistances": [
+              "necrotic",
+              "psychic",
+              "radiant"
+            ]
+          }
         },
         {
           "level": 15,
@@ -4912,6 +5019,14 @@
           "level": 3,
           "name": "Genie's Splendor",
           "text": "Without armor, your AC is 10 + Dexterity modifier + Charisma modifier (shields still apply), and you gain one of Acrobatics, Intimidation, Performance or Persuasion.",
+          "effects": [
+            {
+              "target": "ac-unarmored",
+              "value": 10,
+              "conditional": false,
+              "scale": "cha"
+            }
+          ],
           "grants": {
             "skillChoices": [
               {
@@ -5211,8 +5326,14 @@
         {
           "level": 3,
           "name": "Dread Ambusher",
-          "text": "Add Wisdom modifier to Initiative; on your first turn of combat your Speed increases by 10 feet; once per turn add Dreadful Strike psychic damage (Wisdom modifier uses per Long Rest).",
+          "text": "Add your Wisdom modifier to Initiative; on your first turn of combat your Speed increases by 10 feet; once per turn add Dreadful Strike psychic damage (2d6; Wisdom modifier uses per Long Rest).",
           "effects": [
+            {
+              "target": "initiative",
+              "value": 1,
+              "conditional": false,
+              "scale": "wis"
+            },
             {
               "target": "speed",
               "value": 10,
@@ -5439,7 +5560,12 @@
         {
           "level": 3,
           "name": "Frigid Explorer",
-          "text": "Your Ranger attacks and spells ignore Cold resistance, you resist Cold, and once per turn your weapon hits add Cold damage (1d4, 1d6 at 11th)."
+          "text": "Your Ranger attacks and spells ignore Cold resistance, you resist Cold, and once per turn your weapon hits add Cold damage (1d4, 1d6 at 11th).",
+          "grants": {
+            "resistances": [
+              "cold"
+            ]
+          }
         },
         {
           "level": 3,
@@ -5811,7 +5937,12 @@
         {
           "level": 6,
           "name": "Psychic Defenses",
-          "text": "Resistance to Psychic damage and advantage on saves to avoid or end Charmed and Frightened."
+          "text": "Resistance to Psychic damage and advantage on saves to avoid or end Charmed and Frightened.",
+          "grants": {
+            "resistances": [
+              "psychic"
+            ]
+          }
         },
         {
           "level": 14,
@@ -5960,13 +6091,19 @@
         {
           "level": 3,
           "name": "Draconic Resilience",
-          "text": "Your HP maximum increases by 3 plus 1 per later Sorcerer level, and without armor your AC is 10 + Dexterity modifier + Charisma modifier.",
+          "text": "Your HP maximum increases by 3 plus 1 per later Sorcerer level, and while not wearing armor your AC is 10 + Dexterity modifier + Charisma modifier.",
           "effects": [
             {
               "target": "hp",
               "value": 1,
               "conditional": false,
               "scale": "level"
+            },
+            {
+              "target": "ac-unarmored",
+              "value": 10,
+              "conditional": false,
+              "scale": "cha"
             }
           ]
         },
@@ -5978,7 +6115,12 @@
         {
           "level": 6,
           "name": "Elemental Affinity",
-          "text": "Choose a dragon damage type: gain resistance to it and add your Charisma modifier to one damage roll of spells that deal it."
+          "text": "Choose Acid, Cold, Fire, Lightning or Poison: gain resistance to it and add your Charisma modifier to one damage roll of spells that deal it.",
+          "choose": {
+            "list": "draconic-affinity",
+            "count": "1",
+            "label": "Elemental Affinity"
+          }
         },
         {
           "level": 14,
@@ -6346,7 +6488,12 @@
         {
           "level": 6,
           "name": "Radiant Soul",
-          "text": "Resistance to Radiant damage. Once per turn, add your Charisma modifier to a spell's Radiant or Fire damage against one target."
+          "text": "Resistance to Radiant damage. Once per turn, add your Charisma modifier to a spell's Radiant or Fire damage against one target.",
+          "grants": {
+            "resistances": [
+              "radiant"
+            ]
+          }
         },
         {
           "level": 10,
@@ -6432,7 +6579,12 @@
         {
           "level": 10,
           "name": "Fiendish Resilience",
-          "text": "After a Short or Long Rest, choose one damage type other than Force to resist."
+          "text": "After a Short or Long Rest, choose one damage type other than Force to resist until you choose another.",
+          "choose": {
+            "list": "fiendish-resilience",
+            "count": "1",
+            "label": "Fiendish Resilience"
+          }
         },
         {
           "level": 14,
@@ -6524,7 +6676,12 @@
         {
           "level": 10,
           "name": "Thought Shield",
-          "text": "Your thoughts can't be read unless you allow it, you resist Psychic damage, and creatures that deal Psychic damage to you take the same amount."
+          "text": "Your thoughts can't be read unless you allow it, you resist Psychic damage, and creatures that deal Psychic damage to you take the same amount.",
+          "grants": {
+            "resistances": [
+              "psychic"
+            ]
+          }
         },
         {
           "level": 14,
@@ -6602,7 +6759,12 @@
         {
           "level": 10,
           "name": "Necrotic Resilience",
-          "text": "Resistance to Necrotic damage, immunity while transformed."
+          "text": "Resistance to Necrotic damage, immunity while transformed.",
+          "grants": {
+            "resistances": [
+              "necrotic"
+            ]
+          }
         },
         {
           "level": 10,
@@ -6680,12 +6842,24 @@
         {
           "level": 10,
           "name": "Vestige Recovery",
-          "text": "Once per Long Rest, when your companion would drop to 0 HP, spend a Reaction and a Pact slot to restore it to full HP and teleport it near you."
+          "text": "Once per Long Rest, when your companion would drop to 0 HP, spend a Reaction and a Pact slot to restore it to full HP and teleport it near you.",
+          "resource": {
+            "name": "Vestige Recovery",
+            "uses": "1",
+            "recharge": "long",
+            "die": ""
+          }
         },
         {
           "level": 14,
           "name": "Semblance of Life",
-          "text": "Once per Long Rest, as a Magic action, transform your companion into an empowered spirit form for 1 hour, with temp HP equal to its HP."
+          "text": "Once per Long Rest, as a Magic action, transform your companion into an empowered spirit form for 1 hour, with temp HP equal to its HP.",
+          "resource": {
+            "name": "Semblance of Life",
+            "uses": "1",
+            "recharge": "long",
+            "die": ""
+          }
         }
       ]
     },
@@ -6737,6 +6911,12 @@
               "target": "speed",
               "value": 10,
               "conditional": true
+            },
+            {
+              "target": "ac",
+              "value": 1,
+              "conditional": true,
+              "scale": "int"
             }
           ],
           "resource": {
@@ -6989,6 +7169,12 @@
           "level": 6,
           "name": "Phantasmal Creatures",
           "text": "Summon Beast and Summon Fey are always prepared; once per Long Rest each, cast an illusory version without a slot at half HP.",
+          "resource": {
+            "name": "Phantasmal Creatures (one each)",
+            "uses": "2",
+            "recharge": "long",
+            "die": ""
+          },
           "alwaysSpells": [
             "Summon Beast",
             "Summon Fey"
@@ -7024,7 +7210,12 @@
         {
           "level": 3,
           "name": "Necrotic Resistance",
-          "text": "You have resistance to Necrotic damage."
+          "text": "You have resistance to Necrotic damage.",
+          "grants": {
+            "resistances": [
+              "necrotic"
+            ]
+          }
         },
         {
           "level": 3,
@@ -14786,6 +14977,237 @@
       "name": "Salmon",
       "listName": "Aspect of the Wilds",
       "text": "A Swim Speed equal to your Speed."
+    },
+    {
+      "list": "draconic-affinity",
+      "name": "Acid",
+      "listName": "Elemental Affinity",
+      "text": "Resistance to Acid damage, and add your Charisma modifier to one damage roll of a spell that deals Acid damage.",
+      "grants": {
+        "resistances": [
+          "acid"
+        ]
+      }
+    },
+    {
+      "list": "draconic-affinity",
+      "name": "Cold",
+      "listName": "Elemental Affinity",
+      "text": "Resistance to Cold damage, and add your Charisma modifier to one damage roll of a spell that deals Cold damage.",
+      "grants": {
+        "resistances": [
+          "cold"
+        ]
+      }
+    },
+    {
+      "list": "draconic-affinity",
+      "name": "Fire",
+      "listName": "Elemental Affinity",
+      "text": "Resistance to Fire damage, and add your Charisma modifier to one damage roll of a spell that deals Fire damage.",
+      "grants": {
+        "resistances": [
+          "fire"
+        ]
+      }
+    },
+    {
+      "list": "draconic-affinity",
+      "name": "Lightning",
+      "listName": "Elemental Affinity",
+      "text": "Resistance to Lightning damage, and add your Charisma modifier to one damage roll of a spell that deals Lightning damage.",
+      "grants": {
+        "resistances": [
+          "lightning"
+        ]
+      }
+    },
+    {
+      "list": "draconic-affinity",
+      "name": "Poison",
+      "listName": "Elemental Affinity",
+      "text": "Resistance to Poison damage, and add your Charisma modifier to one damage roll of a spell that deals Poison damage.",
+      "grants": {
+        "resistances": [
+          "poison"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Acid",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Acid damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "acid"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Bludgeoning",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Bludgeoning damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "bludgeoning"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Cold",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Cold damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "cold"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Fire",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Fire damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "fire"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Lightning",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Lightning damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "lightning"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Necrotic",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Necrotic damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "necrotic"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Piercing",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Piercing damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "piercing"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Poison",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Poison damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "poison"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Psychic",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Psychic damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "psychic"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Radiant",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Radiant damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "radiant"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Slashing",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Slashing damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "slashing"
+        ]
+      }
+    },
+    {
+      "list": "fiendish-resilience",
+      "name": "Thunder",
+      "listName": "Fiendish Resilience",
+      "text": "Resistance to Thunder damage until you choose another type after a Short or Long Rest.",
+      "grants": {
+        "resistances": [
+          "thunder"
+        ]
+      }
+    },
+    {
+      "list": "natures-ward",
+      "name": "Arid",
+      "listName": "Nature's Ward",
+      "text": "Resistance to Fire damage while your Circle of the Land Spells use the Arid land.",
+      "grants": {
+        "resistances": [
+          "fire"
+        ]
+      }
+    },
+    {
+      "list": "natures-ward",
+      "name": "Polar",
+      "listName": "Nature's Ward",
+      "text": "Resistance to Cold damage while your Circle of the Land Spells use the Polar land.",
+      "grants": {
+        "resistances": [
+          "cold"
+        ]
+      }
+    },
+    {
+      "list": "natures-ward",
+      "name": "Temperate",
+      "listName": "Nature's Ward",
+      "text": "Resistance to Lightning damage while your Circle of the Land Spells use the Temperate land.",
+      "grants": {
+        "resistances": [
+          "lightning"
+        ]
+      }
+    },
+    {
+      "list": "natures-ward",
+      "name": "Tropical",
+      "listName": "Nature's Ward",
+      "text": "Resistance to Poison damage while your Circle of the Land Spells use the Tropical land.",
+      "grants": {
+        "resistances": [
+          "poison"
+        ]
+      }
     }
   ],
   "spells": [

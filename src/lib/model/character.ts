@@ -126,7 +126,9 @@ export const EFFECT_TARGETS = [
   /* hp: HP máximo extra. ac-armor: solo con armadura (Defense). El resto ajusta los ataques (fighting styles). */
   'hp', 'ac-armor', 'attack-ranged', 'damage-dueling', 'damage-thrown', 'unarmed-die', 'great-weapon-fighting', 'two-weapon-fighting',
   /* score-<ability>: sube el score por encima de 20 hasta "max" (Primal Champion). */
-  'score-str', 'score-dex', 'score-con', 'score-int', 'score-wis', 'score-cha'
+  'score-str', 'score-dex', 'score-con', 'score-int', 'score-wis', 'score-cha',
+  /* AC sin armadura de un feature: value es la base (10 o 13) + DEX + la ability de "scale" (Draconic Resilience, Dazzling Footwork). */
+  'ac-unarmored', 'ac-unarmored-noshield'
 ] as const;
 export type EffectTarget = (typeof EFFECT_TARGETS)[number];
 export const EFFECT_LABEL: Record<EffectTarget, string> = {
@@ -138,6 +140,8 @@ export const EFFECT_LABEL: Record<EffectTarget, string> = {
   'passive-insight': 'Passive Insight',
   hp: 'HP max',
   'ac-armor': 'AC (armor)',
+  'ac-unarmored': 'AC without armor',
+  'ac-unarmored-noshield': 'AC without armor or shield',
   'attack-ranged': 'Ranged attack',
   'damage-dueling': 'Dueling damage',
   'damage-thrown': 'Thrown damage',

@@ -447,3 +447,54 @@ describe.skipIf(!p24)('Weapon Mastery (2024)', () => {
     expect(names).not.toContain('Longbow');
   });
 });
+
+describe('Revisión de subclases: lo que la app automatiza', () => {
+  const sub = (cl: string, level: number, id: string, ruleset: Character['ruleset'] = '2024'): Character => {
+    const k = cls(cl, level);
+    k.subclassId = id;
+    return { ...blankCharacter(), ruleset, classes: [k] };
+  };
+  it('Draconic Sorcery: AC sin armadura 10 + DEX + CHA', async () => {
+    const { grantedEffects } = await import('./features');
+    const { armorClassInfo } = await import('./derive');
+    const c = sub('Sorcerer', 3, 'wiki-2024:sorcerer/draconic-sorcery');
+    c.abilities = { ...c.abilities, dex: 14, cha: 18 };
+    const info = armorClassInfo(c, grantedEffects(c, [p24!]));
+    expect(info.total).toBe(16);
+    expect(info.label).toContain('Draconic Resilience');
+  });
+  it('2014 Draconic Bloodline: 13 + DEX', async () => {
+    const { grantedEffects } = await import('./features');
+    const { armorClassInfo } = await import('./derive');
+    const c = sub('Sorcerer', 1, 'wiki-2014:sorcerer/draconic-bloodline', '2014');
+    c.abilities = { ...c.abilities, dex: 16 };
+    expect(armorClassInfo(c, grantedEffects(c, [p14!])).total).toBe(16);
+  });
+  it('Gloom Stalker suma WIS a la iniciativa', async () => {
+    const { grantedEffects } = await import('./features');
+    const { initiative } = await import('./derive');
+    const c = sub('Ranger', 3, 'wiki-2024:ranger/gloom-stalker');
+    c.abilities = { ...c.abilities, dex: 14, wis: 16 };
+    expect(initiative(c, grantedEffects(c, [p24!]))).toBe(2 + 3);
+  });
+  it('College of the Moon da un cantrip de Druid para elegir', async () => {
+    const { featSpells } = await import('./spells');
+    const c = sub('Bard', 3, 'wiki-2024:bard/college-of-the-moon');
+    const slot = featSpells(c, [p24!]).slots.find((s) => s.name === 'Primal Lore');
+    expect(slot?.lists).toEqual(['Druid']);
+    expect(slot?.ability).toBe('cha');
+    expect(slot?.picks.length).toBe(1);
+  });
+  it('Fiendish Resilience: la resistencia elegida se aplica', async () => {
+    const { featureChoiceSlots, resistances } = await import('./grants');
+    const c = sub('Warlock', 10, 'wiki-2024:warlock/fiend-patron');
+    const slot = featureChoiceSlots(c, [p24!]).find((s) => s.featureName === 'Fiendish Resilience')!;
+    expect(slot.options.map((o) => o.name)).not.toContain('Force');
+    c.featureChoices[slot.featureId] = ['Fire'];
+    expect(resistances(c, [p24!])).toContain('fire');
+  });
+  it('War Domain 17: resistencias fijas', async () => {
+    const { resistances } = await import('./grants');
+    expect(resistances(sub('Cleric', 17, 'wiki-2024:cleric/war-domain'), [p24!])).toEqual(expect.arrayContaining(['bludgeoning', 'piercing', 'slashing']));
+  });
+});

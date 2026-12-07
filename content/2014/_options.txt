@@ -263,3 +263,31 @@ Aura deals fire damage to creatures when you activate it; later, resistance to f
 Aura strikes one creature with lightning on a failed Dexterity save; later, resistance to lightning.
 @option storm-aura | Tundra | listname Storm Aura
 Aura gives temp HP to you and allies; later, resistance to cold.
+
+# ---------- Fiend: Fiendish Resilience ----------
+@option fiendish-resilience | Acid | listname Fiendish Resilience
+Resistance to Acid damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist acid}
+@option fiendish-resilience | Bludgeoning | listname Fiendish Resilience
+Resistance to Bludgeoning damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist bludgeoning}
+@option fiendish-resilience | Cold | listname Fiendish Resilience
+Resistance to Cold damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist cold}
+@option fiendish-resilience | Fire | listname Fiendish Resilience
+Resistance to Fire damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist fire}
+@option fiendish-resilience | Force | listname Fiendish Resilience
+Resistance to Force damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist force}
+@option fiendish-resilience | Lightning | listname Fiendish Resilience
+Resistance to Lightning damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist lightning}
+@option fiendish-resilience | Necrotic | listname Fiendish Resilience
+Resistance to Necrotic damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist necrotic}
+@option fiendish-resilience | Piercing | listname Fiendish Resilience
+Resistance to Piercing damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist piercing}
+@option fiendish-resilience | Poison | listname Fiendish Resilience
+Resistance to Poison damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist poison}
+@option fiendish-resilience | Psychic | listname Fiendish Resilience
+Resistance to Psychic damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist psychic}
+@option fiendish-resilience | Radiant | listname Fiendish Resilience
+Resistance to Radiant damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist radiant}
+@option fiendish-resilience | Slashing | listname Fiendish Resilience
+Resistance to Slashing damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist slashing}
+@option fiendish-resilience | Thunder | listname Fiendish Resilience
+Resistance to Thunder damage until you choose another type after a short or long rest; magical and silvered weapons ignore it. {resist thunder}

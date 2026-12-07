@@ -46,7 +46,7 @@
 14 | Retaliation | When a creature within 5 feet damages you, use your reaction to make a melee attack against it.
 
 @sub Path of the Giant | BGG
-3 | Giant's Power | You learn Druidcraft or Thaumaturgy and one language (Giant). {lang Giant}
+3 | Giant's Power | You learn Druidcraft or Thaumaturgy (Wisdom) and Giant, or another language if you already know Giant. {lang Giant} {spells pick 1 L0 names:Druidcraft,Thaumaturgy} {castwith wis}
 3 | Giant's Havoc | While raging, your reach increases by 5 feet, you can become Large, and you can use rage damage with thrown weapons and Strength checks.
 6 | Elemental Cleaver | When you rage, infuse a weapon with acid, cold, fire, lightning or thunder: extra 1d6 damage, it gains thrown and returns to your hand.
 10 | Mighty Impel | As a bonus action while raging, hurl a Medium or smaller creature within reach up to 30 feet.

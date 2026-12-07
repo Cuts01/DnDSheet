@@ -16,7 +16,7 @@
 19 | Ability Score Improvement | Raise one ability score by 2, or two scores by 1 each, to a maximum of 20.
 
 @sub Arcane Archer | XGtE
-3 | Arcane Archer Lore | Proficiency in Arcana or Nature, and learn Prestidigitation or Druidcraft. {skillpick 1 prof Arcana, Nature}
+3 | Arcane Archer Lore | Proficiency in Arcana or Nature, and learn Prestidigitation or Druidcraft. {skillpick 1 prof Arcana, Nature} {spells pick 1 L0 names:Druidcraft,Prestidigitation} {castwith int}
 3 | Arcane Shot | Learn two Arcane Shot options; once per turn, apply one when you hit with a bow. Two uses per short or long rest; more options at 7th, 10th, 15th and 18th level, and damage grows at 18th. {res short 2 Arcane Shot} {pick arcane-shots 2@3,3@7,4@10,5@15,6@18 Arcane Shots}
 7 | Magic Arrow | Arrows you fire from a bow count as magical.
 7 | Curving Shot | When you miss with a magic arrow, use a bonus action to reroll the attack against another target within 60 feet.
@@ -24,7 +24,7 @@
 
 @sub Banneret (Purple Dragon Knight) | SCAG
 3 | Rallying Cry | When you use Second Wind, up to three allies within 60 feet regain HP equal to your fighter level.
-7 | Royal Envoy | Proficiency in Persuasion (or another social skill), with double proficiency on Persuasion checks. {expertise Persuasion}
+7 | Royal Envoy | Proficiency in Persuasion (or Animal Handling, Insight, Intimidation or Performance if you already had it), with double proficiency on Persuasion checks. {skill Persuasion} {expertise Persuasion}
 10 | Inspiring Surge | When you use Action Surge, an ally within 60 feet can use its reaction to make a melee or ranged attack (two allies at 18th level).
 15 | Bulwark | When you use Indomitable on an Intelligence, Wisdom or Charisma save, an ally within 60 feet who failed the same save can reroll it.
 
@@ -70,7 +70,7 @@
 @sub Psi Warrior | TCoE
 3 | Psionic Power | Psionic Energy dice (twice your proficiency bonus) fuel Protective Field (reduce damage), Psionic Strike (extra force damage) and Telekinetic Movement. Dice return on a long rest, one on a short rest. {res short1 pb*2 die:d6@3,d8@5,d10@11,d12@17 Psionic Energy Dice}
 7 | Telekinetic Adept | Psi-Powered Leap gives a flying speed of twice your walking speed for the turn, and Telekinetic Thrust can knock targets prone or push them.
-10 | Guarded Mind | Resistance to psychic damage, and you can spend a die to end charmed or frightened on yourself.
+10 | Guarded Mind | Resistance to psychic damage, and you can spend a die to end charmed or frightened on yourself. {resist psychic}
 15 | Bulwark of Force | As a bonus action, give up to Intelligence modifier creatures half cover for 1 minute. Once per long rest or a die. {res long 1 Bulwark of Force}
 18 | Telekinetic Master | Cast Telekinesis without a slot once per long rest (or by spending a die), and make a weapon attack as a bonus action while concentrating on it. {res long 1 Telekinesis (free)}
 

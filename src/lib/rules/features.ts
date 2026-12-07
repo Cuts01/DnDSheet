@@ -1,7 +1,7 @@
 import { ABILITIES, CLASS_PRESETS, uid, type Ability, type Character, type ClassEntry, type ClassPreset, type Effect, type ItemEntry } from '../model/character';
 import { sameName, slug, type Feature, type Pack, type PackBackground, type PackClass, type PackFeat, type PackItem, type PackSpecies, type PackSubclass } from '../model/pack';
 
-import { asiSlots, featSource, pb, skillSources, totalLevel, type SkillMode } from './derive';
+import { abilityMod, asiSlots, featSource, pb, skillSources, totalLevel, type SkillMode } from './derive';
 import { SKILLS } from './tables';
 import { t as tr } from '../i18n.svelte';
 import { chosenOptionEffects, featureProficiencies, featureSkillSlots } from './grants';
@@ -115,9 +115,17 @@ export function characterFeatures(c: Character, packs: Pack[]): ClassFeatures[] 
 }
 
 /* Valor de un efecto con escala: level usa el nivel de la clase (class features) o el total (feats, raza). */
-type ScaledEffect = { value: number; scale?: 'none' | 'level' | 'pb'; max?: number };
-export const scaled = (c: Character, e: ScaledEffect, level = totalLevel(c)) =>
-  e.scale === 'level' ? e.value * level : e.scale === 'pb' ? e.value * pb(c) : e.value;
+type ScaledEffect = { value: number; scale?: string; max?: number; target?: string };
+export function scaled(c: Character, e: ScaledEffect, level = totalLevel(c)): number {
+  if (e.scale === 'level') return e.value * level;
+  if (e.scale === 'pb') return e.value * pb(c);
+  if (e.scale && (ABILITIES as readonly string[]).includes(e.scale)) {
+    const mod = abilityMod(c, e.scale as Ability);
+    // AC sin armadura: base + la ability (DEX se suma al calcular la AC).
+    return e.target?.startsWith('ac-unarmored') ? e.value + mod : e.value * mod;
+  }
+  return e.value;
+}
 
 /* Efectos de los features que ya tienes. Los condicionales leen su estado de c.toggles. */
 export function grantedEffects(c: Character, packs: Pack[]): Effect[] {

@@ -39,14 +39,14 @@
 @sub Oath of the Ancients | PHB 2024
 3 | Oath of the Ancients Spells | Always prepared. Level 3: Ensnaring Strike, Speak with Animals. Level 5: Misty Step, Moonbeam. Level 9: Plant Growth, Protection from Energy. Level 13: Ice Storm, Stoneskin. Level 17: Commune with Nature, Tree Stride.
 3 | Nature's Wrath | Spend Channel Divinity: creatures of your choice within 15 feet make a Strength save or are Restrained by vines for 1 minute.
-7 | Aura of Warding | You and allies in your aura resist Necrotic, Psychic and Radiant damage.
+7 | Aura of Warding | You and allies in your aura resist Necrotic, Psychic and Radiant damage. {resist necrotic, psychic, radiant}
 15 | Undying Sentinel | When you drop to 0 HP, drop to 1 HP instead and heal. Once per Long Rest. You also stop showing signs of age. {res long 1 Undying Sentinel}
 20 | Elder Champion | As a Bonus Action, for 1 minute regain 10 HP each turn, cast action spells as Bonus Actions, and enemies in your aura have disadvantage on saves against your spells. Once per Long Rest or a level 5 slot. {res long 1 Elder Champion}
 
 @sub Oath of the Noble Genies | Heroes of Faerun
 3 | Oath of the Noble Genies Spells | Always prepared. Level 3: Chromatic Orb, Elementalism, Thunderous Smite. Level 5: Mirror Image, Phantasmal Force. Level 9: Fly, Gaseous Form. Level 13: Conjure Minor Elementals, Summon Elemental. Level 17: Banishing Smite, Contact Other Plane.
 3 | Elemental Smite | After casting Divine Smite, spend Channel Divinity to add an elemental effect: restrain, teleport, burn nearby foes, or push.
-3 | Genie's Splendor | Without armor, your AC is 10 + Dexterity modifier + Charisma modifier (shields still apply), and you gain one of Acrobatics, Intimidation, Performance or Persuasion. {skillpick 1 prof Acrobatics, Intimidation, Performance, Persuasion}
+3 | Genie's Splendor | Without armor, your AC is 10 + Dexterity modifier + Charisma modifier (shields still apply), and you gain one of Acrobatics, Intimidation, Performance or Persuasion. {skillpick 1 prof Acrobatics, Intimidation, Performance, Persuasion} {acu +10 cha}
 7 | Aura of Elemental Shielding | Choose acid, cold, fire, lightning or thunder each turn; you and allies in your aura resist it.
 15 | Elemental Rebuke | As a Reaction, halve an attack's damage and force a Dexterity save or the attacker takes 2d10 + Charisma modifier elemental damage. Charisma modifier uses per Long Rest. {res long cha Elemental Rebuke}
 20 | Noble Scion | As a Bonus Action, for 10 minutes gain a 60-foot Fly Speed with hover and turn a failed d20 Test of yours or an ally's into a success with a Reaction. Once per Long Rest. {res long 1 Noble Scion}

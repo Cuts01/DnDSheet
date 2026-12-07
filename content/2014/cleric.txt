@@ -17,7 +17,7 @@
 
 @sub Arcana Domain | SCAG
 1 | Domain Spells | Always prepared. 1st: Detect Magic, Magic Missile. 3rd: Magic Weapon, Nystul's Magic Aura. 5th: Dispel Magic, Magic Circle. 7th: Arcane Eye, Leomund's Secret Chest. 9th: Planar Binding, Teleportation Circle.
-1 | Arcane Initiate | Gain proficiency in Arcana and learn two wizard cantrips that count as cleric cantrips. {skill Arcana}
+1 | Arcane Initiate | Gain proficiency in Arcana and learn two wizard cantrips that count as cleric cantrips. {skill Arcana} {spells pick 2 L0 list:Wizard} {castwith wis}
 2 | Channel Divinity: Arcane Abjuration | As an action, a celestial, elemental, fey or fiend within 30 feet makes a Wisdom save or is turned for 1 minute; at 5th level, low-CR creatures are banished.
 6 | Spell Breaker | When you heal an ally with a slot spell, you can also end one spell on them of a level up to the slot you used.
 8 | Potent Spellcasting | Add your Wisdom modifier to damage of cleric cantrips.
@@ -26,7 +26,7 @@
 @sub Death Domain | DMG
 1 | Domain Spells | Always prepared. 1st: False Life, Ray of Sickness. 3rd: Blindness/Deafness, Ray of Enfeeblement. 5th: Animate Dead, Vampiric Touch. 7th: Blight, Death Ward. 9th: Antilife Shell, Cloudkill.
 1 | Bonus Proficiency | Proficiency with martial weapons. {weapons martial}
-1 | Reaper | Learn a necromancy cantrip; your single-target necromancy cantrips can target two creatures within 5 feet of each other.
+1 | Reaper | Learn a necromancy cantrip; your single-target necromancy cantrips can target two creatures within 5 feet of each other. {spells pick 1 L0 Necromancy} {castwith wis}
 2 | Channel Divinity: Touch of Death | When you hit with a melee attack, deal extra necrotic damage equal to 5 + twice your cleric level.
 6 | Inescapable Destruction | Your necrotic damage from cleric spells and Channel Divinity ignores resistance.
 8 | Divine Strike | Once per turn, a weapon hit deals an extra 1d8 necrotic damage (2d8 at 14th).
@@ -37,13 +37,13 @@
 1 | Bonus Proficiencies | Proficiency with heavy armor and smith's tools. {armor heavy} {tools Smith's Tools}
 1 | Blessing of the Forge | After a long rest, touch a nonmagical weapon or armor to give it +1 to attack and damage or +1 AC until your next long rest.
 2 | Channel Divinity: Artisan's Blessing | In a 1-hour ritual, craft a nonmagical metal item worth up to 100 gp using metal of equal value.
-6 | Soul of the Forge | Resistance to fire damage and +1 AC while wearing heavy armor.
+6 | Soul of the Forge | Resistance to fire damage and +1 AC while wearing heavy armor. {resist fire} {ac +1 cond}
 8 | Divine Strike | Once per turn, a weapon hit deals an extra 1d8 fire damage (2d8 at 14th).
 17 | Saint of Forge and Fire | Immunity to fire damage and, in heavy armor, resistance to nonmagical bludgeoning, piercing and slashing.
 
 @sub Grave Domain | XGtE
 1 | Domain Spells | Always prepared. 1st: Bane, False Life. 3rd: Gentle Repose, Ray of Enfeeblement. 5th: Revivify, Vampiric Touch. 7th: Blight, Death Ward. 9th: Antilife Shell, Raise Dead.
-1 | Circle of Mortality | Healing dice on creatures at 0 HP use their maximum, and you can cast Spare the Dying as a bonus action at 30 feet.
+1 | Circle of Mortality | Healing dice on creatures at 0 HP use their maximum. You learn Spare the Dying, and can cast it as a bonus action at 30 feet.
 1 | Eyes of the Grave | As an action, sense undead within 60 feet. Wisdom modifier uses per long rest. {res long wis Eyes of the Grave}
 2 | Channel Divinity: Path to the Grave | As an action, curse a creature within 30 feet so the next attack against it deals double damage.
 6 | Sentinel at Death's Door | As a reaction, turn a critical hit against you or an ally within 30 feet into a normal hit. Wisdom modifier uses per long rest. {res long wis Sentinel at Death's Door}
@@ -78,7 +78,7 @@
 
 @sub Nature Domain | PHB
 1 | Domain Spells | Always prepared. 1st: Animal Friendship, Speak with Animals. 3rd: Barkskin, Spike Growth. 5th: Plant Growth, Wind Wall. 7th: Dominate Beast, Grasping Vine. 9th: Insect Plague, Tree Stride.
-1 | Acolyte of Nature | Learn a druid cantrip and gain proficiency in Animal Handling, Nature or Survival. {skillpick 1 prof Animal Handling, Nature, Survival}
+1 | Acolyte of Nature | Learn a druid cantrip and gain proficiency in Animal Handling, Nature or Survival. {skillpick 1 prof Animal Handling, Nature, Survival} {spells pick 1 L0 list:Druid} {castwith wis}
 1 | Bonus Proficiency | Proficiency with heavy armor. {armor heavy}
 2 | Channel Divinity: Charm Animals and Plants | As an action, beasts and plants within 30 feet make a Wisdom save or are charmed for 1 minute.
 6 | Dampen Elements | As a reaction, give a creature within 30 feet resistance to acid, cold, fire, lightning or thunder damage against one hit.
@@ -137,4 +137,4 @@
 2 | Channel Divinity: Guided Strike | Add +10 to one of your attack rolls after seeing the roll.
 6 | Channel Divinity: War God's Blessing | As a reaction, add +10 to the attack roll of a creature within 30 feet.
 8 | Divine Strike | Once per turn, a weapon hit deals an extra 1d8 damage of the weapon's type (2d8 at 14th).
-17 | Avatar of Battle | Resistance to nonmagical bludgeoning, piercing and slashing damage.
+17 | Avatar of Battle | Resistance to nonmagical bludgeoning, piercing and slashing damage. {resist bludgeoning (nonmagical), piercing (nonmagical), slashing (nonmagical)}

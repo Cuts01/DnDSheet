@@ -82,7 +82,7 @@
 17 | Quivering Palm | Spend 3 ki on an unarmed hit to set lethal vibrations; later, as an action, the target makes a Constitution save or drops to 0 HP (10d10 necrotic on a success).
 
 @sub Way of Shadow | PHB
-3 | Shadow Arts | Spend 2 ki to cast Darkness, Darkvision, Pass without Trace or Silence; you also learn Minor Illusion.
+3 | Shadow Arts | Spend 2 ki to cast Darkness, Darkvision, Pass without Trace or Silence without material components. You know Minor Illusion.
 6 | Shadow Step | As a bonus action in dim light or darkness, teleport up to 60 feet to another dim or dark space and gain advantage on your next melee attack.
 11 | Cloak of Shadows | As an action in dim light or darkness, become invisible until you attack, cast a spell or enter bright light.
 17 | Opportunist | When a creature within 5 feet is hit by someone else, use your reaction to make a melee attack against it.

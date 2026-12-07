@@ -20,14 +20,14 @@
 
 @sub Bladesinging | TCoE
 2 | Training in War and Song | Proficiency with light armor, one one-handed melee weapon, and Performance. {armor light} {skill Performance}
-2 | Bladesong | As a bonus action without medium or heavy armor or a shield, for 1 minute: add Intelligence modifier to AC and concentration saves, +10 feet walking speed, and advantage on Acrobatics. Proficiency bonus uses per long rest. {speed +10 cond} {res long pb Bladesong}
+2 | Bladesong | As a bonus action without medium or heavy armor or a shield, for 1 minute: add Intelligence modifier to AC and concentration saves, +10 feet walking speed, and advantage on Acrobatics. Proficiency bonus uses per long rest. {speed +10 cond} {res long pb Bladesong} {ac +1 int cond}
 6 | Extra Attack | Attack twice when you take the Attack action, and one attack can be replaced with a cantrip.
 10 | Song of Defense | While Bladesong is active, use your reaction and a spell slot to reduce damage by five times the slot's level.
 14 | Song of Victory | While Bladesong is active, add your Intelligence modifier to melee weapon damage.
 
 @sub Chronurgy Magic | EGtW
 2 | Chronal Shift | As a reaction, force a creature within 30 feet to reroll an attack, check or save. Twice per long rest. {res long 2 Chronal Shift}
-2 | Temporal Awareness | Add your Intelligence modifier to initiative rolls.
+2 | Temporal Awareness | Add your Intelligence modifier to initiative rolls. {init +1 int}
 6 | Momentary Stasis | As an action, a Large or smaller creature within 60 feet makes a Constitution save or is incapacitated with speed 0 until your next turn. Intelligence modifier uses per long rest. {res long int Momentary Stasis}
 10 | Arcane Abeyance | When you cast a 4th-level or lower spell, store it in a bead for 1 hour so another creature can release it. Once per short or long rest. {res short 1 Arcane Abeyance}
 14 | Convergent Future | As a reaction, make an attack, check or save near you succeed or fail; you gain a level of exhaustion.
@@ -43,7 +43,7 @@
 2 | Divination Savant | Copying divination spells costs half the gold and time.
 2 | Portent | After a long rest, roll two d20s and record them; replace any attack roll, check or save you can see with one of them. Three dice at 14th level. {res long 2@2,3@14 Portent}
 6 | Expert Divination | When you cast a divination spell of 2nd level or higher, regain a lower-level spell slot (up to 5th).
-10 | The Third Eye | As an action, gain darkvision, ethereal sight, the ability to read any language, or see invisibility until your next rest.
+10 | The Third Eye | As an action, gain darkvision, ethereal sight, the ability to read any language, or see invisibility until your next rest. {res short 1 The Third Eye}
 14 | Greater Portent | Roll three d20s for Portent.
 
 @sub School of Enchantment | PHB
@@ -77,7 +77,7 @@
 2 | Necromancy Savant | Copying necromancy spells costs half the gold and time.
 2 | Grim Harvest | When you kill a creature with a spell, regain HP equal to twice the spell's level (three times for necromancy).
 6 | Undead Thralls | Animate Dead creates one extra undead, and your undead get extra HP and add your proficiency bonus to damage.
-10 | Inured to Undeath | Resistance to necrotic damage, and your HP maximum can't be reduced.
+10 | Inured to Undeath | Resistance to necrotic damage, and your HP maximum can't be reduced. {resist necrotic}
 14 | Command Undead | As an action, take control of an undead within 60 feet on a failed Charisma save.
 
 @sub Order of Scribes | TCoE
@@ -96,7 +96,7 @@
 
 @sub War Magic | XGtE
 2 | Arcane Deflection | When hit or failing a save, use your reaction to gain +2 AC or +4 to the save; afterward you can only cast cantrips until the end of your next turn.
-2 | Tactical Wit | Add your Intelligence modifier to initiative rolls.
+2 | Tactical Wit | Add your Intelligence modifier to initiative rolls. {init +1 int}
 6 | Power Surge | Store power surges when you counter or dispel; once per turn, spend one to add half your wizard level as force damage to a spell.
-10 | Durable Magic | While concentrating, +2 to AC and all saving throws.
+10 | Durable Magic | While concentrating, +2 to AC and all saving throws. {ac +2 cond}
 14 | Deflecting Shroud | When you use Arcane Deflection, deal force damage equal to half your wizard level to up to three creatures within 60 feet.

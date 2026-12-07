@@ -36,7 +36,7 @@
 15 | Misty Wanderer | Cast Misty Step without a slot Wisdom modifier times per Long Rest, and bring a willing creature with you. {res long wis Misty Step (Misty Wanderer)}
 
 @sub Gloom Stalker | PHB 2024
-3 | Dread Ambusher | Add Wisdom modifier to Initiative; on your first turn of combat your Speed increases by 10 feet; once per turn add Dreadful Strike psychic damage (Wisdom modifier uses per Long Rest). {speed +10 cond} {res long wis Dreadful Strike}
+3 | Dread Ambusher | Add your Wisdom modifier to Initiative; on your first turn of combat your Speed increases by 10 feet; once per turn add Dreadful Strike psychic damage (2d6; Wisdom modifier uses per Long Rest). {init +1 wis} {speed +10 cond} {res long wis Dreadful Strike}
 3 | Gloom Stalker Spells | Always prepared. Level 3: Disguise Self. Level 5: Rope Trick. Level 9: Fear. Level 13: Greater Invisibility. Level 17: Seeming.
 3 | Umbral Sight | Gain Darkvision 60 feet (or +60), and you are invisible to creatures relying on Darkvision to see you in darkness.
 7 | Iron Mind | Proficiency in Wisdom saves, or Intelligence or Charisma if you already have it. {savepick 1 wis, int, cha}
@@ -61,7 +61,7 @@
 15 | Superior Hunter's Defense | When you take damage, use a Reaction to gain resistance to that damage type for the rest of the turn.
 
 @sub Winter Walker | Heroes of Faerun
-3 | Frigid Explorer | Your Ranger attacks and spells ignore Cold resistance, you resist Cold, and once per turn your weapon hits add Cold damage (1d4, 1d6 at 11th).
+3 | Frigid Explorer | Your Ranger attacks and spells ignore Cold resistance, you resist Cold, and once per turn your weapon hits add Cold damage (1d4, 1d6 at 11th). {resist cold}
 3 | Hunter's Rime | When you cast Hunter's Mark, gain 1d10 + Ranger level temp HP, and the marked creature can't Disengage.
 3 | Winter Walker Spells | Always prepared. Level 3: Ice Knife. Level 5: Hold Person. Level 9: Remove Curse. Level 13: Ice Storm. Level 17: Cone of Cold.
 7 | Fortifying Soul | As a Magic action, heal up to Wisdom modifier allies 1d10 + Ranger level and give them advantage against Frightened for 1 hour. Once per Long Rest. {res long 1 Fortifying Soul}

@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 # {speed +10} {hp +2 level} {init +1 pb} {ac +1 cond}. level = nivel total (o de la clase en class features); pb = proficiency bonus.
 # Abilities: {str +4 max24} sube el score sobre el límite normal de 20 (Primal Champion, Body and Mind).
-EFFECT = re.compile(r"\{(speed|init|ac|pperc|pinv|pins|hp|acarmor|atkranged|dmgduel|dmgthrown|unarmed|gwf|twf|str|dex|con|int|wis|cha)\s*([+-]\d+)(\s+(?:level|pb))?(\s+max\d+)?(\s+cond)?\}")
-TARGET = {"speed": "speed", "init": "initiative", "ac": "ac", "pperc": "passive-perception", "pinv": "passive-investigation", "pins": "passive-insight",
+EFFECT = re.compile(r"\{(speed|init|acuns|acu|ac|pperc|pinv|pins|hp|acarmor|atkranged|dmgduel|dmgthrown|unarmed|gwf|twf|str|dex|con|int|wis|cha)\s*([+-]\d+)(\s+(?:level|pb|str|dex|con|int|wis|cha))?(\s+max\d+)?(\s+cond)?\}")
+TARGET = {"speed": "speed", "init": "initiative", "ac": "ac", "acu": "ac-unarmored", "acuns": "ac-unarmored-noshield", "pperc": "passive-perception", "pinv": "passive-investigation", "pins": "passive-insight",
           "hp": "hp", "acarmor": "ac-armor", "atkranged": "attack-ranged", "dmgduel": "damage-dueling", "dmgthrown": "damage-thrown",
           "unarmed": "unarmed-die", "gwf": "great-weapon-fighting", "twf": "two-weapon-fighting",
           **{a: f"score-{a}" for a in ("str", "dex", "con", "int", "wis", "cha")}}
@@ -125,7 +125,19 @@ def feature(line: str, where: str) -> dict:
     text = re.sub(r"\{lists [^}]+\}", "", text)
     effects = effects_of(text)
     text = EFFECT.sub("", text)
+    # {spells pick 1 L0 list:Druid} {castwith cha}: spells a elegir que da el feature.
+    fspells, fability = [], ""
+    m = SPELLTOK.search(text)
+    if m:
+        fspells = [feat_spell(x.strip()) for x in m.group(1).split(";") if x.strip()]
+        text = SPELLTOK.sub("", text)
+    m = CASTWITH.search(text)
+    if m:
+        fability = m.group(1)
+        text = CASTWITH.sub("", text)
     grants, resources, choose, text = grant_tokens(text, where)
+    if len(resources) > 1:
+        raise SystemExit(f"{where}: un feature solo puede tener un {{res}}: {line!r}")
     resource = resources[0] if resources else None
     text = re.sub(r"\s{2,}", " ", text).strip()
     f = {"level": level, "name": parts[1], "text": text}
@@ -141,6 +153,10 @@ def feature(line: str, where: str) -> dict:
         f["resource"] = resource
     if choose:
         f["choose"] = choose
+    if fspells:
+        f["spells"] = fspells
+    if fability:
+        f["spellAbility"] = fability
     return f
 
 

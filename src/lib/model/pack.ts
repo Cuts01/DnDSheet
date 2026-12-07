@@ -25,9 +25,9 @@ export const PackEffectSchema = z.object({
     .describe('true si se activa y desactiva en juego (ej. Bladesong). false si aplica siempre'),
   max: z.number().int().min(1).max(30).optional().describe('Abilities: tope del score (Primal Champion: 24)'),
   scale: z
-    .enum(['none', 'level', 'pb'])
+    .enum(['none', 'level', 'pb', 'str', 'dex', 'con', 'int', 'wis', 'cha'])
     .default('none')
-    .describe('Multiplica el valor: level = nivel total (o de la clase en class features), pb = proficiency bonus. Ej. Tough: hp 2 por level')
+    .describe('Multiplica el valor: level = nivel total (o de la clase en class features), pb = proficiency bonus, una ability = su modificador (Dread Ambusher: initiative 1 wis). En ac-unarmored la ability se suma a la base. Ej. Tough: hp 2 por level')
 });
 export type PackEffect = z.infer<typeof PackEffectSchema>;
 
@@ -91,6 +91,23 @@ export const FeatureChooseSchema = z
   .nullable()
   .default(null);
 
+const strings = z.array(z.string()).default([]);
+export const GrantSpellSchema = z.object({
+  spell: z.string().default('').describe('Spell fija por nombre. Vacío = a elegir'),
+  count: z.number().int().min(1).max(10).default(1),
+  level: z.number().int().min(0).max(9).default(0),
+  schools: strings.describe('Schools permitidas al elegir'),
+  lists: strings.describe('Listas de clase permitidas; si hay varias, se pide elegir una'),
+  attackOnly: z.boolean().default(false).describe('Solo cantrips con attack roll (Spell Sniper)'),
+  ritualOnly: z.boolean().default(false).describe('Solo spells ritual (Pact of the Tome 2024)'),
+  names: strings.describe('Solo estas spells (ej. cantrips del Strixhaven Initiate)'),
+  minLevel: z.number().int().min(1).max(20).default(1).describe('Nivel total desde el que se tiene (spells de raza: nivel 3 y 5)'),
+  uses: z
+    .enum(['none', 'long', 'short', 'will'])
+    .default('none')
+    .describe('none: con slots. long/short: una vez gratis por descanso. will: sin slot cuando quieras')
+});
+
 export const FeatureSchema = z.object({
   id: z.string().optional().describe('Opcional. Si falta se genera desde el nivel y el nombre'),
   level: z.number().int().min(1).max(20),
@@ -102,7 +119,9 @@ export const FeatureSchema = z.object({
   choose: FeatureChooseSchema,
   variant: z.string().default('').describe('Subclass: solo aplica si se eligió esta opción (ej. el tipo de genie)'),
   alwaysSpells: strs.describe('Spells que este feature deja siempre preparadas desde su nivel (ej. Divine Smite)'),
-  spellLists: strs.describe('Listas de otras clases que se suman a la de esta clase desde su nivel (ej. Divine Soul: Cleric)')
+  spellLists: strs.describe('Listas de otras clases que se suman a la de esta clase desde su nivel (ej. Divine Soul: Cleric)'),
+  spells: z.array(GrantSpellSchema).default([]).describe('Spells a elegir que da el feature (un cantrip de Druid, dos de Wizard...)'),
+  spellAbility: z.string().default('').describe('Ability para esas spells: int, wis, cha o "pick"')
 });
 
 /* Opciones elegibles por features: maneuvers, fighting styles, metamagic, arcane shots, runes... */
@@ -118,7 +137,6 @@ export const PackOptionSchema = z.object({
 });
 export type Feature = z.infer<typeof FeatureSchema> & { id: string };
 
-const strings = z.array(z.string()).default([]);
 
 /* Eleccion de N skills de una lista. from vacio = cualquiera. Usa nombres de skill (Animal Handling, etc.). */
 export const SkillChoiceSchema = z
@@ -135,21 +153,6 @@ export const ProfSetSchema = z
   })
   .default({ armor: [], weapons: [], tools: [], skills: null });
 
-export const GrantSpellSchema = z.object({
-  spell: z.string().default('').describe('Spell fija por nombre. Vacío = a elegir'),
-  count: z.number().int().min(1).max(10).default(1),
-  level: z.number().int().min(0).max(9).default(0),
-  schools: strings.describe('Schools permitidas al elegir'),
-  lists: strings.describe('Listas de clase permitidas; si hay varias, se pide elegir una'),
-  attackOnly: z.boolean().default(false).describe('Solo cantrips con attack roll (Spell Sniper)'),
-  ritualOnly: z.boolean().default(false).describe('Solo spells ritual (Pact of the Tome 2024)'),
-  names: strings.describe('Solo estas spells (ej. cantrips del Strixhaven Initiate)'),
-  minLevel: z.number().int().min(1).max(20).default(1).describe('Nivel total desde el que se tiene (spells de raza: nivel 3 y 5)'),
-  uses: z
-    .enum(['none', 'long', 'short', 'will'])
-    .default('none')
-    .describe('none: con slots. long/short: una vez gratis por descanso. will: sin slot cuando quieras')
-});
 
 const TraitSchema = z.object({
   name: z.string().min(1),

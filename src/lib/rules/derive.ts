@@ -324,7 +324,7 @@ export interface AcBreakdown {
   total: number;
 }
 
-function autoArmorClass(c: Character): AcBreakdown {
+function autoArmorClass(c: Character, granted: Effect[] = []): AcBreakdown {
   const dex = abilityMod(c, 'dex');
   const armor = equippedArmor(c);
   const shield = equippedShield(c);
@@ -339,6 +339,9 @@ function autoArmorClass(c: Character): AcBreakdown {
     const options: [number, string][] = [[10 + dex, tr('Sin armadura')]];
     if (classLevel(c, 'barbarian') > 0) options.push([10 + dex + abilityMod(c, 'con'), 'Unarmored Defense (Barbarian)']);
     if (classLevel(c, 'monk') > 0 && !shield) options.push([10 + dex + abilityMod(c, 'wis'), 'Unarmored Defense (Monk)']);
+    // Features de subclase o raza con su propia AC sin armadura (Draconic Resilience, Dazzling Footwork, Genie's Splendor...).
+    for (const e of granted)
+      if (e.active && (e.target === 'ac-unarmored' || (e.target === 'ac-unarmored-noshield' && !shield))) options.push([e.value + dex, e.source]);
     options.sort((x, y) => y[0] - x[0]);
     [base, label] = options[0];
   }
@@ -364,7 +367,7 @@ export const activeAcSpells = (c: Character) =>
 export function armorClassInfo(c: Character, granted: Effect[] = [], opts: { spells?: boolean } = {}): AcBreakdown {
   // Defense (fighting style) solo cuenta con armadura puesta.
   const extra = effectSum(c, granted, 'ac') + (wearingArmor(c) ? effectSum(c, granted, 'ac-armor') : 0);
-  let base = AUTO(c) ? autoArmorClass(c) : { label: 'Manual', total: manualArmorClass(c) };
+  let base = AUTO(c) ? autoArmorClass(c, granted) : { label: 'Manual', total: manualArmorClass(c) };
   if (extra) base = { label: `${base.label} ${extra > 0 ? '+' : ''}${extra} (features)`, total: base.total + extra };
   if (!opts.spells) return base;
   // Spells activas (solo en Combate; la hoja y el PDF muestran la AC base).

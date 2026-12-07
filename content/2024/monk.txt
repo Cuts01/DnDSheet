@@ -35,7 +35,7 @@
 17 | Hand of Ultimate Mercy | Spend 5 Focus Points to revive a creature that died within 24 hours with 4d10 + Wisdom modifier HP. Once per Long Rest. {res long 1 Hand of Ultimate Mercy}
 
 @sub Warrior of Shadow | PHB 2024
-3 | Shadow Arts | Spend 1 Focus Point to cast Darkness without components (you see through it and can move it), gain Darkvision 60 feet, and learn Minor Illusion with Wisdom.
+3 | Shadow Arts | Spend 1 Focus Point to cast Darkness without components (you see through it and can move it), and gain Darkvision 60 feet (or +60). You know Minor Illusion, cast with Wisdom.
 6 | Shadow Step | While in dim light or darkness, as a Bonus Action, teleport up to 60 feet to another dim or dark space and gain advantage on your next melee attack.
 11 | Improved Shadow Step | Spend 1 Focus Point to Shadow Step without the light requirement and make an Unarmed Strike right after.
 17 | Cloak of Shadows | As a Magic action in dim light or darkness, spend 3 Focus Points to become Invisible and partly incorporeal for 1 minute, using Flurry of Blows for free.

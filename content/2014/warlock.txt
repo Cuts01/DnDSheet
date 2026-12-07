@@ -24,7 +24,7 @@
 1 | Expanded Spell List | 1st: Cure Wounds, Guiding Bolt. 2nd: Flaming Sphere, Lesser Restoration. 3rd: Daylight, Revivify. 4th: Guardian of Faith, Wall of Fire. 5th: Flame Strike, Greater Restoration.
 1 | Bonus Cantrips | You learn Light and Sacred Flame; they count as warlock cantrips but not against your cantrips known.
 1 | Healing Light | You have a pool of d6s equal to 1 + your warlock level. As a bonus action, heal a creature within 60 feet by spending dice, up to your Charisma modifier per use. Recharges on a long rest. {res long 1+level die:d6 Healing Light}
-6 | Radiant Soul | You gain resistance to radiant damage. Add your Charisma modifier to one radiant or fire damage roll of your spells against one target.
+6 | Radiant Soul | You gain resistance to radiant damage. Add your Charisma modifier to one radiant or fire damage roll of your spells against one target. {resist radiant}
 10 | Celestial Resilience | When you finish a short or long rest, gain temp HP equal to warlock level + Charisma modifier, and up to five creatures gain half that.
 14 | Searing Vengeance | When you make a death save at the start of your turn, you can instead rise with half your HP max and blast nearby enemies with radiant damage, blinding them. Once per long rest. {res long 1 Searing Vengeance}
 
@@ -32,7 +32,7 @@
 1 | Expanded Spell List | 1st: Create or Destroy Water, Thunderwave. 2nd: Gust of Wind, Silence. 3rd: Lightning Bolt, Sleet Storm. 4th: Control Water, Summon Elemental (water only). 5th: Bigby's Hand, Cone of Cold.
 1 | Tentacle of the Deep | As a bonus action, summon a spectral tentacle that makes a cold-damage spell attack and reduces the target's speed. Uses equal your proficiency bonus per long rest. {res long pb Tentacle of the Deep}
 1 | Gift of the Sea | You gain a 40-foot swimming speed and can breathe underwater.
-6 | Oceanic Soul | You gain resistance to cold damage. While fully submerged, you and other submerged creatures understand each other.
+6 | Oceanic Soul | You gain resistance to cold damage. While fully submerged, you and other submerged creatures understand each other. {resist cold}
 6 | Guardian Coil | Use your reaction to reduce damage dealt to a creature near your tentacle by 1d8 (2d8 at 10th level).
 10 | Grasping Tentacles | You learn Evard's Black Tentacles and can cast it once per long rest without a slot. Casting it grants temp HP and damage can't break its concentration. {res long 1 Grasping Tentacles}
 14 | Fathomless Plunge | As an action, teleport yourself and up to five willing creatures to a body of water you've seen within 1 mile. Once per short or long rest. {res short 1 Fathomless Plunge}
@@ -41,7 +41,7 @@
 1 | Expanded Spell List | 1st: Burning Hands, Command. 2nd: Blindness/Deafness, Scorching Ray. 3rd: Fireball, Stinking Cloud. 4th: Fire Shield, Wall of Fire. 5th: Flame Strike, Hallow.
 1 | Dark One's Blessing | When you reduce a hostile creature to 0 HP, gain temp HP equal to your Charisma modifier + warlock level (minimum 1).
 6 | Dark One's Own Luck | Add a d10 to an ability check or saving throw after seeing the roll but before the outcome. Once per short or long rest. {res short 1 Dark One's Own Luck}
-10 | Fiendish Resilience | After a rest, choose a damage type to resist until you choose another. Magical or silvered weapons ignore it.
+10 | Fiendish Resilience | After a short or long rest, choose a damage type to resist until you choose another. Magical or silvered weapons ignore it. {pick fiendish-resilience 1 Fiendish Resilience}
 14 | Hurl Through Hell | When you hit a creature, send it through the lower planes until the end of your next turn; non-fiends take 10d10 psychic damage. Once per long rest. {res long 1 Hurl Through Hell}
 
 @sub The Genie | TCoE | variant Genie kind
@@ -68,7 +68,7 @@
 1 | Expanded Spell List | 1st: Dissonant Whispers, Tasha's Hideous Laughter. 2nd: Detect Thoughts, Phantasmal Force. 3rd: Clairvoyance, Sending. 4th: Dominate Beast, Evard's Black Tentacles. 5th: Dominate Person, Telekinesis.
 1 | Awakened Mind | Speak telepathically with any creature you can see within 30 feet, as long as it knows at least one language.
 6 | Entropic Ward | Use your reaction to impose disadvantage on an attack against you; if it misses, you have advantage on your next attack against that creature. Once per short or long rest. {res short 1 Entropic Ward}
-10 | Thought Shield | Your thoughts can't be read without permission, you resist psychic damage, and a creature that deals psychic damage to you takes the same amount.
+10 | Thought Shield | Your thoughts can't be read without permission, you resist psychic damage, and a creature that deals psychic damage to you takes the same amount. {resist psychic}
 14 | Create Thrall | As an action, touch an incapacitated humanoid to charm it until Remove Curse or you use this again. You can talk to it telepathically on the same plane.
 
 @sub Hexblade | XGtE
@@ -83,7 +83,7 @@
 1 | Expanded Spell List | 1st: Bane, False Life. 2nd: Blindness/Deafness, Phantasmal Force. 3rd: Phantom Steed, Speak with Dead. 4th: Death Ward, Greater Invisibility. 5th: Antilife Shell, Cloudkill.
 1 | Form of Dread | As a bonus action, transform for 1 minute: gain temp HP, immunity to frightened, and once per turn a hit can frighten the target on a failed Wisdom save. Proficiency bonus uses per long rest. {res long pb Form of Dread}
 6 | Grave Touched | You don't need to eat, drink or breathe. Once per turn, an attack can deal necrotic damage instead, with an extra die while in Form of Dread.
-10 | Necrotic Husk | Gain necrotic resistance (immunity in Form of Dread). When reduced to 0 HP, you can drop to 1 HP instead and burst necrotic energy, gaining exhaustion. Recharges after 1d4 long rests.
+10 | Necrotic Husk | Gain necrotic resistance (immunity in Form of Dread). When reduced to 0 HP, you can drop to 1 HP instead and burst necrotic energy, gaining exhaustion. Recharges after 1d4 long rests. {resist necrotic}
 14 | Spirit Projection | As an action, project your spirit from your body for up to 1 hour, gaining resistance to physical damage, flying, and other benefits. Once per long rest. {res long 1 Spirit Projection}
 
 @sub Undying | SCAG

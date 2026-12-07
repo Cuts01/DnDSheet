@@ -17,7 +17,7 @@
 20 | Words of Creation | Power Word Heal and Power Word Kill are always prepared, and each can affect a second creature within 10 feet of the first.
 
 @sub College of Dance | PHB 2024
-3 | Dazzling Footwork | While unarmored and without a shield: advantage on dancing Performance checks, AC of 10 + Dexterity modifier + Charisma modifier, Dexterity unarmed strikes using your Bardic Inspiration die for damage, and an Unarmed Strike when you spend Bardic Inspiration.
+3 | Dazzling Footwork | While unarmored and without a shield: advantage on dancing Performance checks, AC of 10 + Dexterity modifier + Charisma modifier, Dexterity unarmed strikes using your Bardic Inspiration die for damage, and an Unarmed Strike when you spend Bardic Inspiration. {acuns +10 cha}
 6 | Inspiring Movement | When an enemy ends its turn within 5 feet of you, spend a Reaction and a Bardic Inspiration use to move half your Speed, and an ally can do the same.
 6 | Tandem Footwork | When you roll Initiative, spend a Bardic Inspiration use to add the die to the Initiative of you and allies within 30 feet.
 14 | Leading Evasion | On Dexterity saves for half damage, take none on a success and half on a failure; nearby creatures making the same save share it.
@@ -45,7 +45,7 @@
 @sub College of the Moon | Heroes of Faerun
 3 | Inspired Eclipse | When you give Bardic Inspiration, you can also turn Invisible and teleport 30 feet.
 3 | Lunar Vitality | Once per turn, when a spell restores HP, spend a Bardic Inspiration die to add healing and give the target +10 feet of Speed.
-3 | Primal Lore | Learn Druidic and one Druid cantrip, and gain proficiency in one nature-related skill. {lang Druidic} {skillpick 1 prof Animal Handling, Insight, Medicine, Nature, Perception, Survival}
+3 | Primal Lore | Learn Druidic and one Druid cantrip, and gain proficiency in one nature-related skill. {lang Druidic} {skillpick 1 prof Animal Handling, Insight, Medicine, Nature, Perception, Survival} {spells pick 1 L0 list:Druid}
 6 | Blessing of Moonlight | Moonbeam is always prepared; once per Long Rest, your Moonbeam can also heal an ally when an enemy fails its save. {res long 1 Blessing of Moonlight}
 14 | Eclipse and Full Moon | Inspired Eclipse also lets the ally turn Invisible and teleport, and Lunar Vitality can use a d6 instead of spending a die.
 

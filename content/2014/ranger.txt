@@ -33,7 +33,7 @@
 15 | Share Spells | Spells you cast on yourself can also affect your beast within 30 feet.
 
 @sub Drakewarden | FToD
-3 | Draconic Gift | Learn Thaumaturgy and Draconic. {lang Draconic}
+3 | Draconic Gift | You learn Thaumaturgy and Draconic. {lang Draconic}
 3 | Drake Companion | As an action, summon a drake companion that acts on your turn and gives Infused Strikes; once per long rest or a slot. {res long 1 Drake Companion}
 7 | Bond of Fang and Scale | The drake grows Medium, can be ridden, gains a flying speed, resistance to its element, and extra bite damage.
 11 | Drake's Breath | As an action, you or the drake exhale a 30-foot cone of elemental damage. Once per long rest or a 3rd-level slot. {res long 1 Drake's Breath}
@@ -49,7 +49,7 @@
 
 @sub Gloom Stalker | XGtE
 3 | Gloom Stalker Magic | Always prepared. 3rd: Disguise Self. 5th: Rope Trick. 9th: Fear. 13th: Greater Invisibility. 17th: Seeming.
-3 | Dread Ambusher | Add your Wisdom modifier to initiative; on your first turn of combat your walking speed increases by 10 feet and an Attack can make one extra attack dealing 1d8 more. {speed +10 cond}
+3 | Dread Ambusher | Add your Wisdom modifier to initiative; on your first turn of combat your walking speed increases by 10 feet and an Attack can make one extra attack dealing 1d8 more. {speed +10 cond} {init +1 wis}
 3 | Umbral Sight | Darkvision 60 feet (or +30), and you're invisible to creatures relying on darkvision to see you in darkness.
 7 | Iron Mind | Proficiency in Wisdom saves (or Intelligence or Charisma if you have it). {savepick 1 wis, int, cha}
 11 | Stalker's Flurry | Once per turn, when you miss with a weapon attack, make another attack.

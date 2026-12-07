@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   base: './',
   // Versión visible en Datos para saber qué código está corriendo.
-  define: { __APP_VERSION__: JSON.stringify('2026-12-06 · Weapon Mastery para elegir (2024)') },
+  define: { __APP_VERSION__: JSON.stringify('2026-12-07 · revisión de todas las subclases') },
   plugins: [
     svelte(),
     VitePWA({

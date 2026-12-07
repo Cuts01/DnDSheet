@@ -20,8 +20,8 @@
 @sub Circle of the Land | PHB 2024 | variant Land
 3 | Circle of the Land Spells | After each Long Rest, choose a land; its spells are always prepared. Arid: Blur, Burning Hands, Fire Bolt / Fireball / Blight / Wall of Stone. Polar: Fog Cloud, Hold Person, Ray of Frost / Sleet Storm / Ice Storm / Cone of Cold. Temperate: Misty Step, Shocking Grasp, Sleep / Lightning Bolt / Freedom of Movement / Tree Stride. Tropical: Acid Splash, Ray of Sickness, Web / Stinking Cloud / Polymorph / Insect Plague (levels 3, 5, 7, 9).
 3 | Land's Aid | As a Magic action, spend a Wild Shape use to make a 10-foot burst that damages foes (Constitution save) and heals one creature. Scales at 10th and 14th level.
-6 | Natural Recovery | Cast one prepared Circle spell without a slot once per Long Rest, and recover spell slots on a Short Rest up to half your Druid level. {res long 1 Natural Recovery}
-10 | Nature's Ward | Immune to Poisoned and resistant to your current land's damage type.
+6 | Natural Recovery | Cast one prepared Circle spell of level 1+ without a slot once per Long Rest, and once per Long Rest recover spell slots on a Short Rest with combined level up to half your Druid level (rounded up, none of level 6+). {res long 2 Natural Recovery (spell and slots)}
+10 | Nature's Ward | Immune to Poisoned and resistant to your current land's damage type (Arid Fire, Polar Cold, Temperate Lightning, Tropical Poison); pick the land you're using. {pick natures-ward 1 Nature's Ward}
 14 | Nature's Sanctuary | Spend a Wild Shape use to raise a 15-foot cube of spectral trees for 1 minute that grants Half Cover and your Nature's Ward resistance to allies.
 
 @sub Circle of the Moon | PHB 2024

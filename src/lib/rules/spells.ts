@@ -1,7 +1,7 @@
 import { uid, type Ability, type Character, type ClassEntry, type SpellEntry } from '../model/character';
 import type { Pack, PackFeat, PackSpell } from '../model/pack';
 import { abilityMod, pactSlots, pb, slotMax, spellcasting, type CastingLine } from './derive';
-import { featInstances, findBackground, findClass, findRef, findSubclass, subclassVariant, type Ref } from './features';
+import { characterFeatures, featInstances, findBackground, findClass, findRef, findSubclass, subclassVariant, type Ref } from './features';
 import { t as tr } from '../i18n.svelte';
 
 /* Mecánicas genéricas de spellcasting: cuántos cantrips y spells corresponden por nivel de clase. */
@@ -401,6 +401,11 @@ export function featSpells(c: Character, packs: Pack[]): { slots: FeatSpellSlot[
     chain: [{ spell: 'Find Familiar', count: 1, level: 1, schools: [], lists: [], attackOnly: false, ritualOnly: false, names: [], uses: 'none', minLevel: 1 }],
     tome: [{ spell: '', count: 3, level: 0, schools: [], lists: [], attackOnly: false, ritualOnly: false, names: [], uses: 'none', minLevel: 1 }]
   };
+  // Features de clase o subclase con spells a elegir (Primal Lore: un cantrip de Druid; Arcana Domain: dos de Wizard).
+  for (const group of characterFeatures(c, packs))
+    for (const own of group.features)
+      if (own.owned && own.feature.spells.length)
+        sources.push({ key: `cf:${own.feature.id}`, ability: null, feat: { name: own.feature.name, spells: own.feature.spells, spellAbility: own.feature.spellAbility || group.entry.spellAbility || 'pick' } });
   // Rasgos de raza con spells (Light Bearer, Infernal Legacy, Drow Magic...).
   const sp = findRef(packs, c.species.ref, (p) => p.species);
   sp?.item.traits.forEach((tr, i) => {

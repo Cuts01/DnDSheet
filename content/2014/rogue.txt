@@ -58,7 +58,7 @@
 
 @sub Scout | XGtE
 3 | Skirmisher | When an enemy ends its turn within 5 feet, use your reaction to move half your speed without provoking opportunity attacks.
-3 | Survivalist | Proficiency and expertise in Nature and Survival. {expertise Nature, Survival}
+3 | Survivalist | Proficiency and expertise in Nature and Survival. {expertise Nature, Survival} {skill Nature, Survival}
 9 | Superior Mobility | Your walking speed increases by 10 feet, along with your climbing and swimming speeds. {speed +10}
 13 | Ambush Master | Advantage on initiative, and the first creature you hit in the first round gives allies advantage against it.
 17 | Sudden Strike | When you take the Attack action, make a bonus action attack that can also deal Sneak Attack, against a different target.
@@ -72,7 +72,7 @@
 
 @sub Swashbuckler | XGtE
 3 | Fancy Footwork | When you make a melee attack against a creature, it can't make opportunity attacks against you for the rest of the turn.
-3 | Rakish Audacity | Add your Charisma modifier to initiative, and you can Sneak Attack a creature when no other creature is within 5 feet of you.
+3 | Rakish Audacity | Add your Charisma modifier to initiative, and you can Sneak Attack a creature when no other creature is within 5 feet of you. {init +1 cha}
 9 | Panache | Use Persuasion against Insight to charm a non-hostile creature or make a hostile one focus on you.
 13 | Elegant Maneuver | As a bonus action, gain advantage on your next Acrobatics or Athletics check this turn.
 17 | Master Duelist | When you miss an attack, reroll it with advantage. Once per short or long rest. {res short 1 Master Duelist}

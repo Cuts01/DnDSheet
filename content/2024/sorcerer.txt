@@ -17,7 +17,7 @@
 3 | Psionic Spells | Always prepared. Level 3: Arms of Hadar, Calm Emotions, Detect Thoughts, Dissonant Whispers, Mind Sliver. Level 5: Hunger of Hadar, Sending. Level 7: Evard's Black Tentacles, Summon Aberration. Level 9: Rary's Telepathic Bond, Telekinesis.
 3 | Telepathic Speech | As a Bonus Action, link minds with a creature within 30 feet for minutes equal to your Sorcerer level.
 6 | Psionic Sorcery | Cast your Psionic Spells by spending Sorcery Points equal to the spell's level instead of a slot, with no Verbal, Somatic or most Material components.
-6 | Psychic Defenses | Resistance to Psychic damage and advantage on saves to avoid or end Charmed and Frightened.
+6 | Psychic Defenses | Resistance to Psychic damage and advantage on saves to avoid or end Charmed and Frightened. {resist psychic}
 14 | Revelation in Flesh | As a Bonus Action, spend Sorcery Points for 10 minutes of bodily changes: flying, swimming and water breathing, seeing invisible creatures, or squeezing through tight spaces.
 18 | Warping Implosion | As a Magic action, teleport up to 120 feet and pull nearby creatures toward the spot you left, damaging them on a failed Strength save. Once per Long Rest or 5 Sorcery Points. {res long 1 Warping Implosion}
 
@@ -29,9 +29,9 @@
 18 | Clockwork Cavalcade | As a Magic action, summon spirits of order in a 30-foot cube that heal up to 100 HP, repair objects and end spells of level 6 or lower. Once per Long Rest or 7 Sorcery Points. {res long 1 Clockwork Cavalcade}
 
 @sub Draconic Sorcery | PHB 2024
-3 | Draconic Resilience | Your HP maximum increases by 3 plus 1 per later Sorcerer level, and without armor your AC is 10 + Dexterity modifier + Charisma modifier. {hp +1 level}
+3 | Draconic Resilience | Your HP maximum increases by 3 plus 1 per later Sorcerer level, and while not wearing armor your AC is 10 + Dexterity modifier + Charisma modifier. {hp +1 level} {acu +10 cha}
 3 | Draconic Spells | Always prepared. Level 3: Alter Self, Chromatic Orb, Command, Dragon's Breath. Level 5: Fear, Fly. Level 7: Arcane Eye, Charm Monster. Level 9: Legend Lore, Summon Dragon.
-6 | Elemental Affinity | Choose a dragon damage type: gain resistance to it and add your Charisma modifier to one damage roll of spells that deal it.
+6 | Elemental Affinity | Choose Acid, Cold, Fire, Lightning or Poison: gain resistance to it and add your Charisma modifier to one damage roll of spells that deal it. {pick draconic-affinity 1 Elemental Affinity}
 14 | Dragon Wings | As a Bonus Action, sprout wings for 1 hour and gain a 60-foot Fly Speed. Once per Long Rest or 3 Sorcery Points. {res long 1 Dragon Wings}
 18 | Dragon Companion | Cast Summon Dragon without material components, once per Long Rest without a slot, optionally without Concentration for 1 minute. {res long 1 Summon Dragon (free)}
 
