@@ -31,7 +31,7 @@
 @sub Oath of Glory | PHB 2024
 3 | Oath of Glory Spells | Always prepared. Level 3: Guiding Bolt, Heroism. Level 5: Enhance Ability, Magic Weapon. Level 9: Haste, Protection from Energy. Level 13: Compulsion, Freedom of Movement. Level 17: Legend Lore, Yolande's Regal Presence.
 3 | Inspiring Smite | After casting Divine Smite, spend Channel Divinity to share 2d8 + Paladin level temp HP among creatures within 30 feet.
-3 | Peerless Athlete | As a Bonus Action, spend Channel Divinity for 1 hour of advantage on Athletics and Acrobatics and longer jumps.
+3 | Peerless Athlete | As a Bonus Action, spend Channel Divinity for 1 hour of advantage on Athletics and Acrobatics and longer jumps. {adv Athletics; Acrobatics cond}
 7 | Aura of Alacrity | Your Speed increases by 10 feet, and allies who start their turn in your aura gain the same bonus. {speed +10}
 15 | Glorious Defense | As a Reaction, add your Charisma modifier to AC for you or an ally against an attack; if it misses, you can attack the attacker. Charisma modifier uses per Long Rest. {res long cha Glorious Defense}
 20 | Living Legend | As a Bonus Action, for 10 minutes gain advantage on Charisma checks, turn a miss into a hit once per turn, and reroll failed saves. Once per Long Rest or a level 5 slot. {res long 1 Living Legend}

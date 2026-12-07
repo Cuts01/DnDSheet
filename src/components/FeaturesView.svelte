@@ -197,7 +197,7 @@
           {#if f.feature.effects.length}
             <ul class="fx-list small">
               {#each f.feature.effects as e, i (i)}
-                <li>{EFFECT_LABEL[e.target]} {e.value >= 0 ? '+' : ''}{e.value}{e.target === 'speed' ? ' ft' : ''}{e.conditional ? ` (${t('se activa desde Combate')})` : ''}</li>
+                <li>{#if e.target === 'advantage'}{t('Ventaja en {what}', { what: e.note ?? '' })}{:else if e.target.startsWith('ac-unarmored')}{EFFECT_LABEL[e.target]} {e.value}{e.scale && e.scale !== 'none' ? ` + DEX + ${e.scale.toUpperCase()}` : ' + DEX'}{:else}{EFFECT_LABEL[e.target]} {e.value >= 0 ? '+' : ''}{e.value}{e.scale && !['none', 'level', 'pb'].includes(e.scale) ? ` × ${e.scale.toUpperCase()}` : ''}{e.target === 'speed' ? ' ft' : ''}{/if}{e.conditional ? ` (${t('se activa desde Combate')})` : ''}</li>
               {/each}
             </ul>
           {/if}

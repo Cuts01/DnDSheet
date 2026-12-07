@@ -77,7 +77,7 @@
 @sub Rune Knight | TCoE
 3 | Bonus Proficiencies | Proficiency with smith's tools and the Giant language. {tools Smith's Tools} {lang Giant}
 3 | Rune Carver | Learn two runes and inscribe them on gear; each gives a passive benefit and an activated effect once per short or long rest. More runes at 7th, 10th and 15th level. {pick runes 2@3,3@7,4@10,5@15 Runes}
-3 | Giant's Might | As a bonus action, become Large for 1 minute: advantage on Strength checks and saves and an extra 1d6 damage once per turn. Proficiency bonus uses per long rest. {res long pb Giant's Might}
+3 | Giant's Might | As a bonus action, become Large for 1 minute: advantage on Strength checks and saves and an extra 1d6 damage once per turn. Proficiency bonus uses per long rest. {res long pb Giant's Might} {adv Strength checks; Strength saves cond}
 7 | Runic Shield | As a reaction, force a creature to reroll an attack against an ally within 60 feet. Proficiency bonus uses per long rest. {res long pb Runic Shield}
 10 | Great Stature | You grow 3d4 inches, and Giant's Might deals an extra 1d8 instead.
 15 | Master of Runes | You can use each rune's activated effect twice per short or long rest.

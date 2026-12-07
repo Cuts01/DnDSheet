@@ -24,6 +24,7 @@ export const PackEffectSchema = z.object({
     .default(false)
     .describe('true si se activa y desactiva en juego (ej. Bladesong). false si aplica siempre'),
   max: z.number().int().min(1).max(30).optional().describe('Abilities: tope del score (Primal Champion: 24)'),
+  note: z.string().optional().describe('advantage: en qué se tiene (Acrobatics, Initiative, Constitution saves...)'),
   scale: z
     .enum(['none', 'level', 'pb', 'str', 'dex', 'con', 'int', 'wis', 'cha'])
     .default('none')

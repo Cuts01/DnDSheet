@@ -12,6 +12,11 @@
   const c = $derived(store.c);
   const granted = $derived(allGrantedEffects(c, compendium.packs));
   const mark = { none: '', prof: '●', expertise: '◆' } as const;
+  // Ventajas activas (de features siempre activos o encendidos en Combate, como Bladesong).
+  const advantages = $derived(granted.filter((e) => e.target === 'advantage' && e.active && e.note));
+  const advOn = (name: string) => advantages.filter((e) => e.note!.toLowerCase() === name.toLowerCase());
+  const SKILL_NAMES = new Set(SKILLS.map((s) => s.name.toLowerCase()));
+  const otherAdv = $derived(advantages.filter((e) => !SKILL_NAMES.has(e.note!.toLowerCase())));
 </script>
 
 <section class="sheet">
@@ -49,13 +54,19 @@
         {@const half = isHalfSkill(c, s)}
         <li class:active={lvl !== 'none' || half}>
           <span class="mark" aria-label={half ? 'half' : lvl}>{half ? '◐' : mark[lvl]}</span>
-          <span class="sk-name">{s.name}</span>
+          <span class="sk-name">{s.name}{#if advOn(s.name).length}<span class="adv" title={advOn(s.name).map((e) => e.source).join(', ')}>{t('ventaja')}</span>{/if}</span>
           <span class="sk-ab muted">{ABILITY_LABEL[s.ability]}</span>
           <b class="num">{fmt(skillBonus(c, s))}</b>
         </li>
       {/each}
     </ul>
     <p class="muted small legend">{#if SKILLS.some((s) => isHalfSkill(c, s))}◐ {t('media proficiency')} · {/if}● proficient · ◆ expertise</p>
+    {#if otherAdv.length}
+      <div class="adv-list">
+        <span class="small muted">{t('También con ventaja')}:</span>
+        {#each otherAdv as e (e.id)}<span class="small"><b>{e.note}</b> <span class="muted">({e.source})</span></span>{/each}
+      </div>
+    {/if}
   </div>
   {#if store.c.strixhaven.enabled}<StrixhavenCard />{/if}
   <div class="pdf-row"><PdfButton /></div>
@@ -130,6 +141,22 @@
     justify-content: space-between;
   }
 
+  .adv {
+    margin-left: 6px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0 6px;
+    border-radius: 999px;
+    border: 1px solid var(--good);
+    color: var(--good);
+    vertical-align: 2px;
+  }
+  .adv-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-top: 6px;
+  }
   .skills {
     list-style: none;
     margin: 0;

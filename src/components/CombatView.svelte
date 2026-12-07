@@ -129,6 +129,12 @@
       <button onclick={() => store.apply(endConcentration)}>{t('Terminar')}</button>
     </div>
   {/if}
+  {#each toggles.filter((x) => x.active) as tg (tg.key)}
+    <div class="card conc on-fx">
+      <span><small class="muted">{t('Activo')}</small> <b>{tg.label}</b>{#if tg.detail} <span class="num muted">{tg.detail}</span>{/if}</span>
+      <button onclick={() => flip(tg)}>{t('Terminar')}</button>
+    </div>
+  {/each}
   {#if c.activeEffects.length}
     <div class="card active-fx">
       <small class="muted">{t('Activas')}</small>
@@ -420,6 +426,9 @@
     gap: 10px;
     padding: 8px 14px;
     border-color: color-mix(in srgb, var(--pact) 60%, var(--line));
+  }
+  .conc.on-fx {
+    border-color: color-mix(in srgb, var(--good) 60%, var(--line));
   }
   .rests {
     display: grid;

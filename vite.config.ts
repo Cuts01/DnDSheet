@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   base: './',
   // Versión visible en Datos para saber qué código está corriendo.
-  define: { __APP_VERSION__: JSON.stringify('2026-12-07 · un botón por feature en Combate (Bladesong)') },
+  define: { __APP_VERSION__: JSON.stringify('2026-12-07 · features activos arriba y ventajas en la hoja') },
   plugins: [
     svelte(),
     VitePWA({

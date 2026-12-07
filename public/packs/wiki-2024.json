@@ -7,7 +7,7 @@
     "name": "Wiki 5e 2024 (resumen)",
     "ruleset": "2024",
     "homebrew": false,
-    "built": "2026-12-07T19:14:38Z"
+    "built": "2026-12-07T19:56:28Z"
   },
   "classes": [
     {
@@ -4369,7 +4369,21 @@
         {
           "level": 3,
           "name": "Remarkable Athlete",
-          "text": "Advantage on Initiative and Athletics checks, and after a Critical Hit you can move half your Speed without provoking Opportunity Attacks."
+          "text": "Advantage on Initiative and Athletics checks, and after a Critical Hit you can move half your Speed without provoking Opportunity Attacks.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "Initiative"
+            },
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "Athletics"
+            }
+          ]
         },
         {
           "level": 7,
@@ -4829,7 +4843,21 @@
         {
           "level": 3,
           "name": "Peerless Athlete",
-          "text": "As a Bonus Action, spend Channel Divinity for 1 hour of advantage on Athletics and Acrobatics and longer jumps."
+          "text": "As a Bonus Action, spend Channel Divinity for 1 hour of advantage on Athletics and Acrobatics and longer jumps.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Athletics"
+            },
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Acrobatics"
+            }
+          ]
         },
         {
           "level": 7,
@@ -5256,7 +5284,15 @@
         {
           "level": 7,
           "name": "Beguiling Twist",
-          "text": "Advantage on saves against Charmed and Frightened, and when a creature near you resists one, use a Reaction to charm or frighten another creature."
+          "text": "Advantage on saves against Charmed and Frightened, and when a creature near you resists one, use a Reaction to charm or frighten another creature.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "saves against Charmed and Frightened"
+            }
+          ]
         },
         {
           "level": 11,
@@ -5695,7 +5731,15 @@
         {
           "level": 3,
           "name": "Assassinate",
-          "text": "Advantage on Initiative, and in the first round you have advantage against creatures that haven't acted, adding your Rogue level to Sneak Attack damage."
+          "text": "Advantage on Initiative, and in the first round you have advantage against creatures that haven't acted, adding your Rogue level to Sneak Attack damage.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "Initiative"
+            }
+          ]
         },
         {
           "level": 3,
@@ -5938,6 +5982,14 @@
           "level": 6,
           "name": "Psychic Defenses",
           "text": "Resistance to Psychic damage and advantage on saves to avoid or end Charmed and Frightened.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "saves against Charmed and Frightened"
+            }
+          ],
           "grants": {
             "resistances": [
               "psychic"
@@ -6894,7 +6946,15 @@
         {
           "level": 14,
           "name": "Spell Resistance",
-          "text": "Advantage on saves against spells and resistance to spell damage."
+          "text": "Advantage on saves against spells and resistance to spell damage.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "saves against spells"
+            }
+          ]
         }
       ]
     },
@@ -6907,6 +6967,12 @@
           "name": "Bladesong",
           "text": "As a Bonus Action while wearing no armor or shield, for 1 minute add Intelligence modifier to AC and Concentration saves, gain +10 feet of Speed and advantage on Acrobatics. Limited uses per Long Rest.",
           "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Acrobatics"
+            },
             {
               "target": "speed",
               "value": 10,

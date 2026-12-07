@@ -16,11 +16,11 @@
 2 | Arcane Ward | When you cast an abjuration spell of 1st level or higher, create a ward with HP equal to twice your wizard level + Intelligence modifier; abjuration casting recharges it. Once per long rest.
 6 | Projected Ward | As a reaction, your Arcane Ward absorbs damage dealt to a creature within 30 feet.
 10 | Improved Abjuration | Add your proficiency bonus to ability checks made as part of abjuration spells, like Counterspell and Dispel Magic.
-14 | Spell Resistance | Advantage on saves against spells and resistance to spell damage.
+14 | Spell Resistance | Advantage on saves against spells and resistance to spell damage. {adv saves against spells}
 
 @sub Bladesinging | TCoE
 2 | Training in War and Song | Proficiency with light armor, one one-handed melee weapon, and Performance. {armor light} {skill Performance}
-2 | Bladesong | As a bonus action without medium or heavy armor or a shield, for 1 minute: add Intelligence modifier to AC and concentration saves, +10 feet walking speed, and advantage on Acrobatics. Proficiency bonus uses per long rest. {speed +10 cond} {res long pb Bladesong} {ac +1 int cond}
+2 | Bladesong | As a bonus action without medium or heavy armor or a shield, for 1 minute: add Intelligence modifier to AC and concentration saves, +10 feet walking speed, and advantage on Acrobatics. Proficiency bonus uses per long rest. {speed +10 cond} {res long pb Bladesong} {ac +1 int cond} {adv Acrobatics cond}
 6 | Extra Attack | Attack twice when you take the Attack action, and one attack can be replaced with a cantrip.
 10 | Song of Defense | While Bladesong is active, use your reaction and a spell slot to reduce damage by five times the slot's level.
 14 | Song of Victory | While Bladesong is active, add your Intelligence modifier to melee weapon damage.

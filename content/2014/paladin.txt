@@ -39,7 +39,7 @@
 3 | Oath Spells | Always prepared. 3rd: Command, Compelled Duel. 5th: Warding Bond, Zone of Truth. 9th: Aura of Vitality, Spirit Guardians. 13th: Banishment, Guardian of Faith. 17th: Circle of Power, Geas.
 3 | Channel Divinity | Champion Challenge (creatures within 30 feet can't move away from you) or Turn the Tide (heal creatures within 30 feet that are at half HP or less). {res short 1 Channel Divinity}
 7 | Divine Allegiance | When a creature within 5 feet takes damage, use your reaction to take it instead.
-15 | Unyielding Spirit | Advantage on saves against paralyzed and stunned.
+15 | Unyielding Spirit | Advantage on saves against paralyzed and stunned. {adv saves against Paralyzed and Stunned}
 20 | Exalted Champion | For 1 hour: resistance to nonmagical weapon damage, and you and allies within 30 feet have advantage on death saves and Wisdom saves. Once per long rest. {res long 1 Exalted Champion}
 
 @sub Oath of Devotion | PHB

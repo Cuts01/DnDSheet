@@ -142,6 +142,7 @@ export function grantedEffects(c: Character, packs: Pack[]): Effect[] {
           target: e.target,
           value: scaled(c, e, group.entry.level),
           max: e.max,
+          note: e.note,
           conditional: e.conditional,
           active: e.conditional ? (c.toggles[id] ?? false) : true
         });
@@ -442,10 +443,10 @@ export function applyBackground(c: Character, ref: Ref<PackBackground> | null, p
 /* Efectos de raza, feats e invocations (por ahora speed). Se suman a los de class features. */
 export function otherGrantedEffects(c: Character, packs: Pack[]): Effect[] {
   const out: Effect[] = [];
-  const push = (prefix: string, source: string, type: Effect['sourceType'], effects: (ScaledEffect & { target: Effect['target']; conditional: boolean })[]) =>
+  const push = (prefix: string, source: string, type: Effect['sourceType'], effects: (ScaledEffect & { target: Effect['target']; conditional: boolean; note?: string })[]) =>
     effects.forEach((e, i) => {
       const id = `${prefix}#${i}`;
-      out.push({ id, source, sourceType: type, target: e.target, value: scaled(c, e), max: e.max, conditional: e.conditional, active: e.conditional ? (c.toggles[id] ?? false) : true });
+      out.push({ id, source, sourceType: type, target: e.target, value: scaled(c, e), max: e.max, note: e.note, conditional: e.conditional, active: e.conditional ? (c.toggles[id] ?? false) : true });
     });
   const sp = findSpecies(packs, c.species.ref);
   sp?.item.traits.forEach((t, i) => push(`${sp.value}/t${i}`, t.name, 'species', t.effects));

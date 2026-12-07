@@ -26,8 +26,15 @@ TARGET = {"speed": "speed", "init": "initiative", "ac": "ac", "acu": "ac-unarmor
           **{a: f"score-{a}" for a in ("str", "dex", "con", "int", "wis", "cha")}}
 
 
+ADV = re.compile(r"\{adv\s+([^}]*?)(\s+cond)?\}")
+
+
 def effects_of(text: str) -> list:
     out = []
+    # {adv Acrobatics; Initiative cond}: ventaja (cond = solo con el feature activado en Combate).
+    for m in ADV.finditer(text):
+        for note in [x.strip() for x in m.group(1).split(";") if x.strip()]:
+            out.append({"target": "advantage", "value": 0, "conditional": bool(m.group(2)), "note": note})
     for m in EFFECT.finditer(text):
         e = {"target": TARGET[m.group(1)], "value": int(m.group(2)), "conditional": bool(m.group(5))}
         if m.group(3):
@@ -124,7 +131,7 @@ def feature(line: str, where: str) -> dict:
     lists = [x.strip() for x in lm.group(1).split(",") if x.strip()] if lm else []
     text = re.sub(r"\{lists [^}]+\}", "", text)
     effects = effects_of(text)
-    text = EFFECT.sub("", text)
+    text = ADV.sub("", EFFECT.sub("", text))
     # {spells pick 1 L0 list:Druid} {castwith cha}: spells a elegir que da el feature.
     fspells, fability = [], ""
     m = SPELLTOK.search(text)
@@ -287,7 +294,7 @@ def entry_body(entry: dict, line: str, where: str):
     if line.startswith("- "):
         name, _, text = line[2:].partition(" | ")
         effects = effects_of(text)
-        text = EFFECT.sub("", text)
+        text = ADV.sub("", EFFECT.sub("", text))
         grants, resources, _, text = grant_tokens(text, where)
         trait = {"name": name.strip(), "effects": effects}
         m = SPELLTOK.search(text)
@@ -308,7 +315,7 @@ def entry_body(entry: dict, line: str, where: str):
         effects = effects_of(line)
         if effects:
             entry.setdefault("effects", []).extend(effects)
-        text = EFFECT.sub("", line).strip()
+        text = ADV.sub("", EFFECT.sub("", line)).strip()
         entry["text"] = (entry.get("text", "") + ("\n\n" if entry.get("text") else "") + text).strip()
 
 

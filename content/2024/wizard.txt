@@ -18,10 +18,10 @@
 3 | Arcane Ward | When you cast an Abjuration spell with a slot, create a ward that absorbs damage. Casting more Abjuration spells or spending a Bonus Action and a slot recharges it. A new ward requires a Long Rest.
 6 | Projected Ward | As a Reaction, your Arcane Ward can absorb damage dealt to a creature you see within 30 feet.
 10 | Spell Breaker | Counterspell and Dispel Magic are always prepared; cast Dispel Magic as a Bonus Action adding your Proficiency Bonus, and a failed attempt doesn't spend the slot.
-14 | Spell Resistance | Advantage on saves against spells and resistance to spell damage.
+14 | Spell Resistance | Advantage on saves against spells and resistance to spell damage. {adv saves against spells}
 
 @sub Bladesinger | Heroes of Faerun
-3 | Bladesong | As a Bonus Action while wearing no armor or shield, for 1 minute add Intelligence modifier to AC and Concentration saves, gain +10 feet of Speed and advantage on Acrobatics. Limited uses per Long Rest. {speed +10 cond} {res long pb Bladesong} {ac +1 int cond}
+3 | Bladesong | As a Bonus Action while wearing no armor or shield, for 1 minute add Intelligence modifier to AC and Concentration saves, gain +10 feet of Speed and advantage on Acrobatics. Limited uses per Long Rest. {speed +10 cond} {res long pb Bladesong} {ac +1 int cond} {adv Acrobatics cond}
 3 | Training in War and Song | Proficiency with one-handed martial melee weapons and one skill; a melee weapon can be your spellcasting focus. {skillpick 1 prof}
 6 | Extra Attack | Attack twice when you take the Attack action, and you can replace one attack with a Wizard cantrip that takes an action.
 10 | Song of Defense | While Bladesong is active, when you take damage spend a Reaction and a slot to reduce it by five times the slot's level.

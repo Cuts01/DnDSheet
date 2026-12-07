@@ -767,6 +767,10 @@ const en: Record<string, string> = {
   "Cada prueba superada da 1 Punto de Preparación (PP); cada {step} PP suman +1 al examen final, hasta +{max}.": "Each passed test gives 1 Preparation Point (PP); every {step} PP add +1 to the final exam, up to +{max}.",
   "Exámenes finales: d20 contra DC {a} en Estudios Generales, {b} en las optativas de colegio y {c} en las de Nivel 2.º año.": "Final exams: d20 against DC {a} in General Studies, {b} in college electives and {c} in 2nd-year level ones.",
   "Exámenes finales: d20 contra DC {a}.": "Final exams: d20 against DC {a}.",
+  "Activo": "Active",
+  "ventaja": "advantage",
+  "También con ventaja": "Also with advantage",
+  "Ventaja en {what}": "Advantage on {what}",
 };
 
 export default en;

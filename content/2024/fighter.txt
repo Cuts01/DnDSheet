@@ -48,7 +48,7 @@
 
 @sub Champion | PHB 2024
 3 | Improved Critical | Your weapon attacks and Unarmed Strikes score a Critical Hit on a 19 or 20.
-3 | Remarkable Athlete | Advantage on Initiative and Athletics checks, and after a Critical Hit you can move half your Speed without provoking Opportunity Attacks.
+3 | Remarkable Athlete | Advantage on Initiative and Athletics checks, and after a Critical Hit you can move half your Speed without provoking Opportunity Attacks. {adv Initiative; Athletics}
 7 | Additional Fighting Style | Gain another Fighting Style feat. {pick feat:fighting-style 1 Fighting Style}
 10 | Heroic Warrior | In combat, gain Heroic Inspiration at the start of your turn if you don't have it.
 15 | Superior Critical | Your attacks score a Critical Hit on an 18 to 20.

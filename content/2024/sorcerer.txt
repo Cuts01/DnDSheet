@@ -17,7 +17,7 @@
 3 | Psionic Spells | Always prepared. Level 3: Arms of Hadar, Calm Emotions, Detect Thoughts, Dissonant Whispers, Mind Sliver. Level 5: Hunger of Hadar, Sending. Level 7: Evard's Black Tentacles, Summon Aberration. Level 9: Rary's Telepathic Bond, Telekinesis.
 3 | Telepathic Speech | As a Bonus Action, link minds with a creature within 30 feet for minutes equal to your Sorcerer level.
 6 | Psionic Sorcery | Cast your Psionic Spells by spending Sorcery Points equal to the spell's level instead of a slot, with no Verbal, Somatic or most Material components.
-6 | Psychic Defenses | Resistance to Psychic damage and advantage on saves to avoid or end Charmed and Frightened. {resist psychic}
+6 | Psychic Defenses | Resistance to Psychic damage and advantage on saves to avoid or end Charmed and Frightened. {resist psychic} {adv saves against Charmed and Frightened}
 14 | Revelation in Flesh | As a Bonus Action, spend Sorcery Points for 10 minutes of bodily changes: flying, swimming and water breathing, seeing invisible creatures, or squeezing through tight spaces.
 18 | Warping Implosion | As a Magic action, teleport up to 120 feet and pull nearby creatures toward the spot you left, damaging them on a failed Strength save. Once per Long Rest or 5 Sorcery Points. {res long 1 Warping Implosion}
 

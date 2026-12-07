@@ -31,7 +31,7 @@
 17 | Spell Thief | When a creature casts a spell targeting or including you, use a Reaction to force an Intelligence save; on a failure the spell fails against you and you can steal it for 8 hours. Once per Long Rest. {res long 1 Spell Thief}
 
 @sub Assassin | PHB 2024
-3 | Assassinate | Advantage on Initiative, and in the first round you have advantage against creatures that haven't acted, adding your Rogue level to Sneak Attack damage.
+3 | Assassinate | Advantage on Initiative, and in the first round you have advantage against creatures that haven't acted, adding your Rogue level to Sneak Attack damage. {adv Initiative}
 3 | Assassin's Tools | You gain a Disguise Kit and a Poisoner's Kit and proficiency with both. {tools Disguise Kit, Poisoner's Kit}
 9 | Infiltration Expertise | Mimic another person's voice and handwriting after studying them for an hour; Steady Aim no longer drops your Speed to 0.
 13 | Envenom Weapons | Cunning Strike's Poison option also deals 2d6 Poison damage that ignores resistance.

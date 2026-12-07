@@ -31,7 +31,7 @@
 3 | Dreadful Strikes | Once per turn, a weapon hit deals extra Psychic damage (1d4, 1d6 from 11th level).
 3 | Fey Wanderer Spells | Always prepared. Level 3: Charm Person. Level 5: Misty Step. Level 9: Summon Fey. Level 13: Dimension Door. Level 17: Mislead.
 3 | Otherworldly Glamour | Add your Wisdom modifier to Charisma checks and gain proficiency in Deception, Performance or Persuasion. {skillpick 1 prof Deception, Performance, Persuasion}
-7 | Beguiling Twist | Advantage on saves against Charmed and Frightened, and when a creature near you resists one, use a Reaction to charm or frighten another creature.
+7 | Beguiling Twist | Advantage on saves against Charmed and Frightened, and when a creature near you resists one, use a Reaction to charm or frighten another creature. {adv saves against Charmed and Frightened}
 11 | Fey Reinforcements | Cast Summon Fey without material components, once per Long Rest without a slot, optionally without Concentration for 1 minute. {res long 1 Summon Fey (free)}
 15 | Misty Wanderer | Cast Misty Step without a slot Wisdom modifier times per Long Rest, and bring a willing creature with you. {res long wis Misty Step (Misty Wanderer)}
 

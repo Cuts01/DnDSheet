@@ -46,7 +46,7 @@
 
 @sub Way of the Astral Self | TCoE
 3 | Arms of the Astral Self | As a bonus action, spend 1 ki to summon astral arms for 10 minutes: use Wisdom for unarmed strikes and Strength checks, 10-foot reach, and force damage. On summoning, nearby creatures take force damage.
-6 | Visage of the Astral Self | Spend 1 ki to summon an astral visage for 10 minutes: see in magical darkness, advantage on Insight and Intimidation, and focused speech.
+6 | Visage of the Astral Self | Spend 1 ki to summon an astral visage for 10 minutes: see in magical darkness, advantage on Insight and Intimidation, and focused speech. {adv Insight; Intimidation cond}
 11 | Body of the Astral Self | With arms and visage summoned, reduce acid, cold, fire, force, lightning or thunder damage by a reaction, and add a Martial Arts die once per turn to arm hits.
 17 | Awakened Astral Self | Spend 5 ki to summon all three: +2 AC, and three arm attacks when you take the Attack action.
 

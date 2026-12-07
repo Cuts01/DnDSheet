@@ -128,7 +128,9 @@ export const EFFECT_TARGETS = [
   /* score-<ability>: sube el score por encima de 20 hasta "max" (Primal Champion). */
   'score-str', 'score-dex', 'score-con', 'score-int', 'score-wis', 'score-cha',
   /* AC sin armadura de un feature: value es la base (10 o 13) + DEX + la ability de "scale" (Draconic Resilience, Dazzling Footwork). */
-  'ac-unarmored', 'ac-unarmored-noshield'
+  'ac-unarmored', 'ac-unarmored-noshield',
+  /* advantage: ventaja en lo que dice note (una skill, Initiative, saves de una ability...). */
+  'advantage'
 ] as const;
 export type EffectTarget = (typeof EFFECT_TARGETS)[number];
 export const EFFECT_LABEL: Record<EffectTarget, string> = {
@@ -142,6 +144,7 @@ export const EFFECT_LABEL: Record<EffectTarget, string> = {
   'ac-armor': 'AC (armor)',
   'ac-unarmored': 'AC without armor',
   'ac-unarmored-noshield': 'AC without armor or shield',
+  advantage: 'Advantage',
   'attack-ranged': 'Ranged attack',
   'damage-dueling': 'Dueling damage',
   'damage-thrown': 'Thrown damage',
@@ -168,7 +171,9 @@ export const EffectSchema = z.object({
   conditional: z.boolean(),
   active: z.boolean(),
   /* Tope del score para efectos de ability (24 o 25 en Primal Champion). */
-  max: z.number().int().optional()
+  max: z.number().int().optional(),
+  /* advantage: en qué (Acrobatics, Initiative...). */
+  note: z.string().optional()
 });
 export type Effect = z.infer<typeof EffectSchema>;
 

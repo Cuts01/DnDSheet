@@ -7,7 +7,7 @@
     "name": "Wiki 5e 2014 (resumen)",
     "ruleset": "2014",
     "homebrew": false,
-    "built": "2026-12-07T19:14:38Z"
+    "built": "2026-12-07T19:56:28Z"
   },
   "classes": [
     {
@@ -5553,6 +5553,20 @@
           "level": 3,
           "name": "Giant's Might",
           "text": "As a bonus action, become Large for 1 minute: advantage on Strength checks and saves and an extra 1d6 damage once per turn. Proficiency bonus uses per long rest.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Strength checks"
+            },
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Strength saves"
+            }
+          ],
           "resource": {
             "name": "Giant's Might",
             "uses": "pb",
@@ -5780,7 +5794,21 @@
         {
           "level": 6,
           "name": "Visage of the Astral Self",
-          "text": "Spend 1 ki to summon an astral visage for 10 minutes: see in magical darkness, advantage on Insight and Intimidation, and focused speech."
+          "text": "Spend 1 ki to summon an astral visage for 10 minutes: see in magical darkness, advantage on Insight and Intimidation, and focused speech.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Insight"
+            },
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Intimidation"
+            }
+          ]
         },
         {
           "level": 11,
@@ -6225,7 +6253,15 @@
         {
           "level": 15,
           "name": "Unyielding Spirit",
-          "text": "Advantage on saves against paralyzed and stunned."
+          "text": "Advantage on saves against paralyzed and stunned.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "saves against Paralyzed and Stunned"
+            }
+          ]
         },
         {
           "level": 20,
@@ -6927,7 +6963,15 @@
         {
           "level": 7,
           "name": "Beguiling Twist",
-          "text": "Advantage on saves against charmed and frightened, and when a creature succeeds against them, use a reaction to charm or frighten another creature."
+          "text": "Advantage on saves against charmed and frightened, and when a creature succeeds against them, use a reaction to charm or frighten another creature.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "saves against Charmed and Frightened"
+            }
+          ]
         },
         {
           "level": 11,
@@ -7488,7 +7532,21 @@
         {
           "level": 9,
           "name": "Steady Eye",
-          "text": "Advantage on Perception and Investigation checks if you move no more than half your speed."
+          "text": "Advantage on Perception and Investigation checks if you move no more than half your speed.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Perception"
+            },
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Investigation"
+            }
+          ]
         },
         {
           "level": 13,
@@ -7646,7 +7704,15 @@
         {
           "level": 13,
           "name": "Ambush Master",
-          "text": "Advantage on initiative, and the first creature you hit in the first round gives allies advantage against it."
+          "text": "Advantage on initiative, and the first creature you hit in the first round gives allies advantage against it.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "Initiative"
+            }
+          ]
         },
         {
           "level": 17,
@@ -7766,7 +7832,15 @@
         {
           "level": 9,
           "name": "Supreme Sneak",
-          "text": "Advantage on Stealth checks if you move no more than half your speed."
+          "text": "Advantage on Stealth checks if you move no more than half your speed.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Stealth"
+            }
+          ]
         },
         {
           "level": 13,
@@ -7803,6 +7877,14 @@
           "level": 6,
           "name": "Psychic Defenses",
           "text": "Resistance to psychic damage and advantage on saves against charmed and frightened.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "saves against Charmed and Frightened"
+            }
+          ],
           "grants": {
             "resistances": [
               "psychic"
@@ -9466,7 +9548,15 @@
         {
           "level": 14,
           "name": "Spell Resistance",
-          "text": "Advantage on saves against spells and resistance to spell damage."
+          "text": "Advantage on saves against spells and resistance to spell damage.",
+          "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": false,
+              "note": "saves against spells"
+            }
+          ]
         }
       ]
     },
@@ -9492,6 +9582,12 @@
           "name": "Bladesong",
           "text": "As a bonus action without medium or heavy armor or a shield, for 1 minute: add Intelligence modifier to AC and concentration saves, +10 feet walking speed, and advantage on Acrobatics. Proficiency bonus uses per long rest.",
           "effects": [
+            {
+              "target": "advantage",
+              "value": 0,
+              "conditional": true,
+              "note": "Acrobatics"
+            },
             {
               "target": "speed",
               "value": 10,

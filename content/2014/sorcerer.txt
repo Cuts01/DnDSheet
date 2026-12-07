@@ -16,7 +16,7 @@
 1 | Psionic Spells | Learn spells at set levels that you can swap for divination or enchantment spells. 1st: Arms of Hadar, Dissonant Whispers, Mind Sliver. 3rd: Calm Emotions, Detect Thoughts. 5th: Hunger of Hadar, Sending. 7th: Evard's Black Tentacles, Summon Aberration. 9th: Rary's Telepathic Bond, Telekinesis.
 1 | Telepathic Speech | As a bonus action, link telepathically with a creature within 30 feet for minutes equal to your sorcerer level.
 6 | Psionic Sorcery | Cast your Psionic Spells with sorcery points equal to their level and without verbal, somatic or most material components.
-6 | Psychic Defenses | Resistance to psychic damage and advantage on saves against charmed and frightened. {resist psychic}
+6 | Psychic Defenses | Resistance to psychic damage and advantage on saves against charmed and frightened. {resist psychic} {adv saves against Charmed and Frightened}
 14 | Revelation in Flesh | As a bonus action, spend sorcery points for 10 minutes of changes: see invisible, fly, swim and breathe water, or squeeze through tight spaces.
 18 | Warping Implosion | As an action, teleport up to 120 feet and pull creatures near your old spot, dealing force damage. Once per long rest or 5 sorcery points. {res long 1 Warping Implosion}
 
