@@ -64,17 +64,35 @@
       dir
     );
   }
-  const toggles = $derived([
-    ...c.effects.filter((e) => e.conditional).map((e) => ({ e, fromFeature: false })),
-    ...granted.filter((e) => e.conditional).map((e) => ({ e, fromFeature: true }))
-  ]);
+  /*
+   * Efectos que se prenden y apagan. Los de un mismo feature (Bladesong: AC y speed) van en un solo botón
+   * con el nombre del feature; los que agregaste a mano siguen uno por uno, con su valor.
+   */
+  type Toggle = { key: string; label: string; detail: string; active: boolean; ids: string[]; fromFeature: boolean };
+  const toggles = $derived.by<Toggle[]>(() => {
+    const out: Toggle[] = c.effects
+      .filter((e) => e.conditional)
+      .map((e) => ({ key: e.id, label: e.source || t('Efecto'), detail: effectText(e), active: e.active, ids: [e.id], fromFeature: false }));
+    const groups = new Map<string, Toggle>();
+    for (const e of granted.filter((x) => x.conditional)) {
+      const key = e.id.split('#')[0];
+      const g = groups.get(key);
+      if (g) {
+        g.ids.push(e.id);
+        g.active = g.active && e.active;
+      } else groups.set(key, { key, label: e.source || t('Efecto'), detail: '', active: e.active, ids: [e.id], fromFeature: true });
+    }
+    return [...out, ...groups.values()];
+  });
+  const effectText = (e: Effect) => `${fmt(e.value)}${e.target === 'speed' ? ' ft' : e.target === 'ac' ? ' AC' : e.target === 'initiative' ? ' init' : ' ' + EFFECT_LABEL[e.target]}`;
 
-  function flip(e: Effect, fromFeature: boolean) {
-    if (fromFeature) {
-      store.c.toggles[e.id] = !e.active;
+  function flip(tg: Toggle) {
+    const on = !tg.active;
+    if (tg.fromFeature) {
+      for (const id of tg.ids) store.c.toggles[id] = on;
     } else {
-      const i = store.c.effects.findIndex((x) => x.id === e.id);
-      if (i >= 0) store.c.effects[i].active = !e.active;
+      const i = store.c.effects.findIndex((x) => x.id === tg.ids[0]);
+      if (i >= 0) store.c.effects[i].active = on;
     }
   }
 
@@ -190,9 +208,9 @@
 
   {#if toggles.length}
     <div class="toggles" role="group" aria-label={t('Efectos condicionales')}>
-      {#each toggles as { e, fromFeature } (e.id)}
-        <button class="toggle" class:on={e.active} aria-pressed={e.active} onclick={() => flip(e, fromFeature)}>
-          {e.source || t('Efecto')} <span class="num">{fmt(e.value)}{e.target === 'speed' ? ' ft' : e.target === 'ac' ? ' AC' : e.target === 'initiative' ? ' init' : ' ' + EFFECT_LABEL[e.target]}</span>
+      {#each toggles as tg (tg.key)}
+        <button class="toggle" class:on={tg.active} aria-pressed={tg.active} onclick={() => flip(tg)}>
+          {tg.label}{#if tg.detail} <span class="num">{tg.detail}</span>{/if}
         </button>
       {/each}
     </div>
